@@ -600,7 +600,7 @@
     var root = $('#heroSlider'); if (!root) return;
     var track = $('#hTrack'), slides = $$('.h-slide', track), dotsBox = $('#hDots');
     if (!track || !slides.length) return;
-    var i = 0, timer = null, hovering = false, W = root.clientWidth || 1;
+    var i = 0, timer = null, W = root.clientWidth || 1;
     dotsBox.innerHTML = slides.map(function (_, k) {
       return '<button type="button" data-hdot="' + k + '" aria-label="سلايد ' + (k + 1) + '"' + (k === 0 ? ' class="is-on"' : '') + '></button>';
     }).join('');
@@ -612,7 +612,7 @@
       if (!anim) requestAnimationFrame(function () { track.classList.remove('no-anim'); });
     }
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
-    function play() { stop(); if (hovering || document.hidden) return; timer = setInterval(function () { set(i + 1, true); }, 6000); }
+    function play() { stop(); if (document.hidden) return; timer = setInterval(function () { set(i + 1, true); }, 6000); }
     var sx = 0, dx = 0, dragging = false;
     root.addEventListener('pointerdown', function (e) {
       if (e.target.closest('a,button')) return;
@@ -635,8 +635,6 @@
     root.addEventListener('pointerup', endDrag);
     root.addEventListener('pointercancel', endDrag);
     window.addEventListener('pointerup', endDrag);
-    root.addEventListener('mouseenter', function () { hovering = true; stop(); });
-    root.addEventListener('mouseleave', function () { hovering = false; play(); });
     root.addEventListener('touchstart', function () { stop(); }, { passive: true });
     root.addEventListener('touchend', function () { play(); }, { passive: true });
     document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else play(); });
