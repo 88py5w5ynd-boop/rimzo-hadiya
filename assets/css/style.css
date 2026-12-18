@@ -544,3 +544,4 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--olive);b
   #related.grid::-webkit-scrollbar{display:none}
   #related .card{scroll-snap-align:start}
 }
+.g-count{direction:ltr;unicode-bidi:isolate}
