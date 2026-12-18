@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#FBF6EF">
-<title>لوحة الإدارة</title>
+<title>لوحة الإدارة | رمزو</title>
 <link rel="icon" href="assets/favicon.svg">
-<link rel="stylesheet" href="assets/css/admin.css?v=3">
+<link rel="stylesheet" href="assets/css/admin.css?v=4">
 </head>
 <body>
 
@@ -16,12 +16,14 @@
   <div class="gate-card">
     <div class="gate-mark">ر</div>
     <h1>لوحة الإدارة</h1>
-    <p class="sub">ادخل بكلمة السر عشان تعدّل المنتجات والأقسام والشحن.</p>
+    <p class="sub">ادخل بإيميل صاحب المحل وكلمة السر عشان تعدّل كل حاجة في الموقع.</p>
     <form id="gateForm" novalidate>
+      <label for="em">الإيميل</label>
+      <input id="em" type="email" inputmode="email" autocomplete="username" enterkeyhint="next" placeholder="owner@example.com">
       <label for="pw">كلمة السر</label>
       <input id="pw" type="password" inputmode="text" autocomplete="current-password" enterkeyhint="go" placeholder="••••••••">
       <p class="err" id="gateErr" role="alert"></p>
-      <button class="btn btn--block" type="submit">دخول</button>
+      <button class="btn btn--block" type="submit" id="gateBtn">دخول</button>
     </form>
     <a class="link-back" href="index.html">رجوع للموقع</a>
   </div>
@@ -32,17 +34,20 @@
     <div class="top-row">
       <b>رمزو · الإدارة</b>
       <div class="top-acts">
-        <a class="icon" href="index.html" aria-label="افتح الموقع" title="افتح الموقع">↗</a>
+        <a class="icon" href="index.html" target="_blank" rel="noopener" aria-label="افتح الموقع" title="افتح الموقع">↗</a>
         <button class="icon" id="logout" type="button" aria-label="خروج" title="خروج">⎋</button>
       </div>
     </div>
     <nav class="tabs" id="tabs" aria-label="أقسام اللوحة">
       <button type="button" data-tab="products" class="on">المنتجات</button>
       <button type="button" data-tab="cats">الأقسام</button>
+      <button type="button" data-tab="slides">السلايدر</button>
+      <button type="button" data-tab="announce">الإعلان</button>
       <button type="button" data-tab="offers">العروض</button>
       <button type="button" data-tab="ship">الشحن</button>
+      <button type="button" data-tab="shop">بيانات المحل</button>
+      <button type="button" data-tab="texts">نصوص الصفحات</button>
       <button type="button" data-tab="orders">الطلبات</button>
-      <button type="button" data-tab="settings">الإعدادات</button>
     </nav>
   </div>
   <main><div class="wrap" id="view"></div></main>
@@ -50,45 +55,18 @@
 
 <div class="sheet" id="sheet" hidden>
   <div class="sheet-hd">
-    <b id="fTitle">منتج جديد</b>
+    <b id="fTitle">تعديل</b>
     <button class="icon" type="button" id="fCancel" aria-label="إلغاء">✕</button>
   </div>
-  <div class="sheet-bd">
-    <label for="fName">اسم المنتج</label>
-    <input id="fName" type="text" placeholder="مثال: بوكس شوكولاتة وسط">
-    <label for="fCat">القسم</label>
-    <select id="fCat"></select>
-    <div class="two">
-      <div><label for="fPrice">السعر (ج.م)</label><input id="fPrice" type="number" inputmode="decimal" min="0" step="1" placeholder="0"></div>
-      <div><label for="fOld">قبل الخصم</label><input id="fOld" type="number" inputmode="decimal" min="0" step="1" placeholder="اختياري"></div>
-    </div>
-    <label for="fSize">المقاس / الكمية</label>
-    <input id="fSize" type="text" placeholder="مثال: 12 قطعة">
-    <label for="fDesc">الوصف</label>
-    <textarea id="fDesc" rows="3" placeholder="سطرين وصف للمنتج"></textarea>
-    <label>صورة المنتج</label>
-    <div class="imgrow">
-      <img id="fImgPrev" alt="صورة المنتج" src="assets/img/1687795097254-f019f9d7fd17-cs.webp">
-      <div class="acts">
-        <label class="filebtn" for="fImg">📷 اختار صورة من الموبايل
-          <input id="fImg" type="file" accept="image/*" aria-label="صورة المنتج">
-        </label>
-        <button class="btn btn--ghost btn--sm" type="button" id="fImgClear">امسح الصورة</button>
-        <span class="muted" id="fImgNote">أفضل مقاس مربع أو طولي، والصور بتتصغّر لوحدها.</span>
-      </div>
-    </div>
-    <label for="fOrder">الترتيب في القسم (رقم)</label>
-    <input id="fOrder" type="number" inputmode="numeric" min="1" step="1">
-    <label class="switch"><input id="fHidden" type="checkbox"> مخفي من الموقع</label>
-  </div>
+  <div class="sheet-bd" id="fBody"></div>
   <div class="sheet-ft">
-    <button class="btn btn--block" type="button" id="fSave">حفظ المنتج</button>
+    <button class="btn btn--block" type="button" id="fSave">حفظ</button>
   </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="confirmHost"></div>
 
-<script src="assets/js/data.js?v=16"></script>
-<script src="assets/js/admin.js?v=3" defer></script>
+<script src="assets/js/admin.js?v=4" defer></script>
 </body>
 </html>
