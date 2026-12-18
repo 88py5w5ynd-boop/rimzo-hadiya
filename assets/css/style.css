@@ -579,3 +579,9 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--olive);b
 .sheet-panel .sheet-hd{position:sticky;top:0;z-index:3;background:var(--cream);padding:6px 0 8px;margin-bottom:2px;border-bottom:1px solid var(--line)}
 .sheet-panel a{padding:11px 12px}
 .sheet-panel hr{margin:8px 0}
+
+/* menu categories: compact 2-col grid so everything fits on small phones */
+.sheet-cats{display:grid;grid-template-columns:1fr 1fr;gap:4px 6px;padding:0 4px}
+.sheet-cats a{padding:9px 10px!important;font-size:13.5px!important;font-weight:600;background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:10px}
+.sheet-cats a:hover{background:#fff}
+@media(max-width:760px){.sheet-panel a{padding:10px 12px}}
