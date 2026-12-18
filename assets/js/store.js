@@ -171,7 +171,7 @@
     var d = String(b.whatsapp || '').replace(/\D/g, '');
     if (d) Array.prototype.forEach.call(document.querySelectorAll('a[href^="https://wa.me/"]'), function (a) { a.setAttribute('href', 'https://wa.me/' + d); });
     if (b.phone) Array.prototype.forEach.call(document.querySelectorAll('a[href^="tel:"]'), function (a) { a.setAttribute('href', 'tel:' + b.phone); });
-    var ph = document.querySelector('[data-t="t.contact.phone.d"]');
+    var ph = document.querySelector('[data-t="brand.phone"]');
     if (ph && b.phone) ph.textContent = b.phone;
     /* سوشيال */
     var soc = [['facebook', 'فيسبوك'], ['instagram', 'انستجرام'], ['tiktok', 'تيك توك']].filter(function (x) { return b[x[0]]; });
