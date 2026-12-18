@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المتجر | ريمزو هدايا</title>
+<meta name="description" content="كل هدايا ريمزو في مكان واحد: فلاتر بالقسم والسعر والمناسبة، وبحث سريع.">
+<meta name="theme-color" content="#FBF6EF">
+<meta property="og:title" content="المتجر | ريمزو هدايا">
+<meta property="og:description" content="كل هدايا ريمزو في مكان واحد: فلاتر بالقسم والسعر والمناسبة، وبحث سريع.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="shop"><div class="bar"><div class="wrap"><div class="bar-track" id="barTrack">
+<span><i>✦</i>شحن مجاني للطلبات فوق 1500 ج.م</span><span><i>✦</i>اطلب قبل 4 العصر ويوصلك بكرة في القاهرة</span><span><i>✦</i>تغليف هدايا وكارت إهداء مجانًا</span>
+</div></div></div>
+<header class="hdr"><div class="wrap">
+<a class="logo" href="index.html" aria-label="ريمزو هدايا هتفرّح">
+  <span class="logo-mark">ر</span>
+  <span class="logo-txt"><b>ريمزو</b><small>هدايا هتفرّح</small></span>
+</a>
+<nav class="nav" aria-label="القائمة الرئيسية">
+  <a href="index.html">الرئيسية</a>
+  <div class="has-drop"><a href="shop.html" class="is-active">المتجر ▾</a><div class="drop"><a href="shop.html?cat=choco">بوكسات شوكولاتة</a><a href="shop.html?cat=flowers">ورد طبيعي</a><a href="shop.html?cat=saboo">توزيعات سبوع</a><a href="shop.html?cat=birthday">توزيعات ميلاد</a><a href="shop.html?cat=grad">هدايا تخرج</a><a href="shop.html?cat=name">هدايا بالاسم</a><a href="shop.html?cat=teddy">دباديب وبالونات</a><a href="shop.html?cat=wrap">كروت وتغليف</a></div></div>
+  <a href="about.html">عننا</a>
+  <a href="contact.html">تواصل معنا</a>
+</nav>
+<div class="hdr-acts">
+  <a class="icon-btn" href="shop.html" aria-label="ابحث عن هدية"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
+  <a class="icon-btn cart-btn" href="cart.html" data-open-cart aria-label="السلة"><svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M6 6 5 3H2"/></svg><span class="cart-count hide">0</span></a>
+  <button class="icon-btn burger" data-menu aria-label="القائمة"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+</div></header>
+<div class="sheet" id="sheet"><div class="sheet-bd" data-close-sheet></div><div class="sheet-panel">
+  <div class="sheet-hd"><b style="font-family:var(--head);font-size:19px">ريمزو</b><button class="icon-btn" data-close-sheet aria-label="قفل">✕</button></div>
+  <a href="index.html">الرئيسية</a><a href="shop.html">المتجر</a><a href="about.html">عننا</a><a href="contact.html">تواصل معنا</a>
+  <hr>
+  <div style="font-size:12px;color:var(--muted);padding:0 12px 6px">الأقسام</div>
+  <a href="shop.html?cat=choco">بوكسات شوكولاتة</a><a href="shop.html?cat=flowers">ورد طبيعي</a><a href="shop.html?cat=saboo">توزيعات سبوع</a><a href="shop.html?cat=birthday">توزيعات ميلاد</a><a href="shop.html?cat=grad">هدايا تخرج</a><a href="shop.html?cat=name">هدايا بالاسم</a><a href="shop.html?cat=teddy">دباديب وبالونات</a><a href="shop.html?cat=wrap">كروت وتغليف</a>
+  <hr>
+  <a href="cart.html">السلة</a>
+  <a href="admin.html" style="color:var(--muted);font-size:14px">لوحة الإدارة</a>
+</div></div>
+<main id="main">
+<div class="wrap">
+  <div class="page-hd">
+    <div class="crumbs"><a href="index.html">الرئيسية</a><span>›</span><span>المتجر</span></div>
+    <h1 id="shopTitle">كل المنتجات</h1>
+    <p>اختار من الأقسام أو استخدم الفلاتر عشان توصل للي يناسب المناسبة وميزانيتك.</p>
+  </div>
+  <div class="shop-layout">
+    <aside class="filters" id="filters">
+      <div class="fgroup"><b>القسم</b><div class="chips" id="fCats"></div></div>
+      <div class="fgroup"><b>المناسبة</b><div class="chips" id="fOcc"></div></div>
+      <div class="fgroup"><b>السعر</b><div class="chips" id="fPrice"></div></div>
+      <button class="btn btn--ghost btn--sm" data-favfilter>المفضلة ♥</button>
+    </aside>
+    <div>
+      <div class="shop-bar">
+        <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="shopSearch" type="search" placeholder="ابحث عن بوكس، ورد، توزيعات..." aria-label="بحث"></div>
+        <select class="sortsel" id="shopSort" aria-label="ترتيب">
+          <option value="best">الأكثر مبيعًا</option>
+          <option value="new">الأحدث</option>
+          <option value="low">السعر: الأقل أولًا</option>
+          <option value="high">السعر: الأعلى أولًا</option>
+        </select>
+        <button class="btn btn--ghost btn--sm filters-toggle" data-ftoggle>الفلاتر</button>
+      </div>
+      <div class="result-line" id="resCount"></div>
+      <div class="grid" id="shopGrid"></div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="ftr"><div class="wrap">
+<div class="ftr-grid">
+  <div>
+    <a class="logo" href="index.html"><span class="logo-mark">ر</span><span class="logo-txt"><b>ريمزو</b><small>هدايا هتفرّح</small></span></a>
+    <p class="ftr-about">هدايا متغلفة بعناية: بوكسات شوكولاتة، ورد طبيعي، توزيعات سبوع وميلاد، وهدايا بالاسم. توصيل لكل محافظات مصر.</p>
+  </div>
+  <div><h5>الأقسام</h5><ul><li><a href="shop.html?cat=choco">بوكسات شوكولاتة</a></li><li><a href="shop.html?cat=flowers">ورد طبيعي</a></li><li><a href="shop.html?cat=saboo">توزيعات سبوع</a></li><li><a href="shop.html?cat=birthday">توزيعات ميلاد</a></li><li><a href="shop.html?cat=grad">هدايا تخرج</a></li></ul></div>
+  <div><h5>روابط</h5><ul>
+    <li><a href="shop.html">كل المنتجات</a></li>
+    <li><a href="about.html">عن المحل</a></li>
+    <li><a href="contact.html">التوصيل</a></li>
+    <li><a href="contact.html#returns">الاستبدال</a></li>
+    <li><a href="admin.html">لوحة الإدارة</a></li>
+  </ul></div>
+  <div><h5>تواصل</h5><ul>
+    <li><a href="contact.html">تواصل معنا</a></li>
+    <li><a href="contact.html">مواعيد التوصيل</a></li>
+    <li><a href="https://wa.me/201000000000" target="_blank" rel="noopener">اطلب على واتساب</a></li>
+  </ul></div>
+</div>
+<div class="ftr-bottom"><span>© <span id="year">2026</span> ريمزو هدايا. كل الحقوق محفوظة.</span><span>الدفع عند الاستلام · انستاباي · فودافون كاش</span></div>
+</div></footer>
+<nav class="tabbar" aria-label="تنقل سريع"><a href="index.html"><svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></a><a href="shop.html" class="is-active"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>المتجر</span></a><a href="shop.html"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>بحث</span></a><a href="cart.html"><svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M6 6 5 3H2"/></svg><span>السلة</span><span class="tab-count hide">0</span></a><a href="contact.html"><svg viewBox="0 0 24 24"><path d="M20 12a7 7 0 0 1-7 7H8l-4 3 1-4.4A7 7 0 0 1 12 5a7 7 0 0 1 8 7z"/></svg><span>تواصل</span></a></nav>
+<a class="wa-float" href="https://wa.me/201000000000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1a11 11 0 0 1-5.5-4.8c-.4-.7-.6-1.4-.5-2 0-.5.4-1.1.8-1.4.2-.2.4-.2.6-.2h.5c.2 0 .4 0 .5.4l.8 1.8c.1.2 0 .4-.1.5l-.4.5c-.1.2-.2.3 0 .5.5.9 1.5 1.8 2.5 2.2.2.1.3.1.5-.1l.6-.7c.2-.2.3-.2.5-.1l1.7.8c.2.1.3.2.3.3 0 .2 0 .8-.1 1z"/></svg> كلّمنا على واتساب</a>
+<div class="drawer" id="drawer"><div class="drawer-bd" data-close-drawer></div><div class="drawer-panel">
+  <div class="drawer-hd"><b>السلة</b><button class="icon-btn" data-close-drawer aria-label="قفل">✕</button></div>
+  <div class="drawer-body"></div><div class="drawer-ft"></div>
+</div></div>
+<div class="toast" id="toast"><span></span></div>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+</body></html>
