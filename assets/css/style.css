@@ -623,3 +623,11 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--olive);b
   .field label{font-size:14px}
   .pay-opt span{font-size:15px}
 }
+
+/* bigger tap targets for secondary links */
+@media(max-width:820px){
+  .crumbs a{min-height:44px;display:inline-flex;align-items:center;padding:0 2px}
+  .ftr a{min-height:44px;display:inline-flex;align-items:center;padding:0}
+  .ftr ul{gap:2px}
+  .li-del{min-height:44px;display:inline-flex;align-items:center}
+}
