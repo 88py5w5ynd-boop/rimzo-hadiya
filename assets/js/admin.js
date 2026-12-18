@@ -139,8 +139,8 @@
       '<div class="pmain">' +
       '<span class="pname">' + esc(p.name) + '</span>' +
       '<div class="pmeta"><span class="pill">' + esc(catName(p.cat)) + '</span>' + (p.hidden ? '<span class="pill pill--off">مخفي</span>' : '') + (deal ? '<span class="pill pill--deal">' + esc(deal) + '</span>' : '') + '</div>' +
-      '<div class="prow">' +
-      '<label class="price"><span>السعر</span><input type="number" inputmode="decimal" min="0" step="1" value="' + (+p.price || 0) + '" data-price="' + esc(p.id) + '" aria-label="سعر ' + esc(p.name) + '"></label>' +
+      '<div class="prow"><label class="price"><span>السعر</span><input type="number" inputmode="decimal" min="0" step="1" value="' + (+p.price || 0) + '" data-price="' + esc(p.id) + '" aria-label="سعر ' + esc(p.name) + '"></label></div>' +
+      '<div class="pacts">' +
       '<button class="btn btn--sm" type="button" data-act="edit" data-id="' + esc(p.id) + '">تعديل</button>' +
       '<button class="btn btn--sm btn--ghost" type="button" data-act="up" data-id="' + esc(p.id) + '" aria-label="طلّع فوق">↑</button>' +
       '<button class="btn btn--sm btn--ghost" type="button" data-act="down" data-id="' + esc(p.id) + '" aria-label="نزّل تحت">↓</button>' +
