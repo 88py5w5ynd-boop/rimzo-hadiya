@@ -40,8 +40,7 @@
   function disc(p) { return p.old && p.old > p.price ? Math.round((1 - p.price / p.old) * 100) : 0; }
   function img(p, kind) { return 'assets/img/' + p.img + '-' + (kind || 'c') + '.webp'; }
   function gallery(p) {
-    var same = catalog().prods.filter(function (x) { return x.cat === p.cat && x.id !== p.id; }).slice(0, 3);
-    return [p].concat(same).map(function (x) { return img(x, 'f'); });
+    return [img(p, 'f'), img(p, 'z1'), img(p, 'z2')];
   }
 
   /* ---------- cart ---------- */
@@ -289,7 +288,7 @@
       g.map(function (u, i) { return '<div class="gal-slide"><img src="' + u + '" alt="' + esc(p.name) + ' صورة ' + (i + 1) + '" width="900" height="1125"' + (i === 0 ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async"></div>'; }).join('') +
       '</div><button type="button" class="g-arrow g-prev" data-gprev aria-label="الصورة السابقة">›</button>' +
       '<button type="button" class="g-arrow g-next" data-gnext aria-label="الصورة التالية">‹</button>' +
-      '<span class="g-count" id="galCount">1 / ' + g.length + '</span></div>' +
+      '<span class="g-count" id="galCount">1 من ' + g.length + '</span></div>' +
       '<div class="gal-thumbs">' + g.map(function (u, i) { return '<button type="button" class="' + (i === 0 ? 'is-on' : '') + '" data-thumb="' + i + '"><img src="' + u + '" alt="' + esc(p.name) + ' صورة ' + (i + 1) + '" loading="lazy" width="220" height="220"></button>'; }).join('') + '</div></div>' +
       '<div class="pdp-info">' +
       '<div class="crumbs"><a href="index.html">الرئيسية</a><span>›</span><a href="shop.html?cat=' + p.cat + '">' + esc(catName(p.cat)) + '</a><span>›</span><span>' + esc(p.name) + '</span></div>' +
@@ -335,7 +334,7 @@
     function galPaint() {
       var k = galIndex();
       gThumbs.forEach(function (b, n) { b.classList.toggle('is-on', n === k); });
-      if (gCount) gCount.textContent = (k + 1) + ' / ' + gSlides.length;
+      if (gCount) gCount.textContent = (k + 1) + ' من ' + gSlides.length;
     }
     function galGo(k) {
       k = Math.max(0, Math.min(gSlides.length - 1, k));
