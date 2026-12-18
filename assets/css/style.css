@@ -481,3 +481,11 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--olive);b
 .wa-float:hover{background:#1EB955}
 .wa-float svg{width:19px;height:19px;fill:#fff;stroke:none}
 @media(max-width:760px){.wa-float{display:none}}
+
+/* admin tables scroll on small screens */
+@media(max-width:860px){
+  #adminBody{overflow-x:auto;padding-bottom:8px}
+  #adminBody .admin-table{min-width:640px}
+  .admin-tabs{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
+  .admin-tabs button{flex:0 0 auto}
+}
