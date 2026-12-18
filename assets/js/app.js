@@ -237,10 +237,7 @@
     if (F.price) params.set('price', F.price); if (F.sort !== 'best') params.set('sort', F.sort); if (F.fav) params.set('fav', '1');
     history.replaceState(null, '', 'shop.html' + (params.toString() ? '?' + params.toString() : ''));
   }
-  function initShop() {
-    var p = new URLSearchParams(location.search);
-    F.cat = p.get('cat') || ''; F.q = p.get('q') || ''; F.occ = p.get('occ') || '';
-    F.price = p.get('price') || ''; F.sort = p.get('sort') || 'best'; F.fav = p.get('fav') === '1';
+  function buildChips() {
     var c = catalog();
     $('#fCats').innerHTML = '<button class="chip' + (!F.cat ? ' is-on' : '') + '" data-fcat="">الكل</button>' +
       c.cats.filter(function (x) { return !x.hidden; }).map(function (x) { return '<button class="chip' + (F.cat === x.id ? ' is-on' : '') + '" data-fcat="' + x.id + '">' + esc(x.name) + '</button>'; }).join('');
@@ -248,17 +245,31 @@
       D.occasions.map(function (o) { return '<button class="chip' + (F.occ === o ? ' is-on' : '') + '" data-focc="' + esc(o) + '">' + esc(o) + '</button>'; }).join('');
     var bands = [['', 'أي سعر'], ['a', 'أقل من 300'], ['b', '300 - 600'], ['c', '600 - 1000'], ['d', 'فوق 1000']];
     $('#fPrice').innerHTML = bands.map(function (b) { return '<button class="chip' + (F.price === b[0] ? ' is-on' : '') + '" data-fprice="' + b[0] + '">' + b[1] + '</button>'; }).join('');
+    var fb = $('[data-favfilter]');
+    if (fb) fb.classList.toggle('btn--olive', F.fav);
+  }
+  function refreshShop() { buildChips(); renderShop(); }
+  function initShop() {
+    var p = new URLSearchParams(location.search);
+    F.cat = p.get('cat') || ''; F.q = p.get('q') || ''; F.occ = p.get('occ') || '';
+    F.price = p.get('price') || ''; F.sort = p.get('sort') || 'best'; F.fav = p.get('fav') === '1';
+    buildChips();
     $('#shopSearch').value = F.q;
     $('#shopSort').value = F.sort;
     $('#shopSearch').addEventListener('input', function (e) { F.q = e.target.value.trim(); renderShop(); });
     $('#shopSort').addEventListener('change', function (e) { F.sort = e.target.value; renderShop(); });
-    $('#shopGrid').addEventListener('click', function (e) { if (e.target.closest('[data-clear]')) { F = { cat: '', occ: '', price: '', q: '', sort: 'best', fav: false }; initShop(); } });
+    $('#shopGrid').addEventListener('click', function (e) {
+      if (e.target.closest('[data-clear]')) { F = { cat: '', occ: '', price: '', q: '', sort: 'best', fav: false }; $('#shopSearch').value = ''; refreshShop(); }
+    });
     document.addEventListener('click', function (e) {
-      var a = e.target.closest('[data-fcat]'); if (a) { F.cat = a.getAttribute('data-fcat'); initShop(); return; }
-      var o = e.target.closest('[data-focc]'); if (o) { F.occ = o.getAttribute('data-focc'); initShop(); return; }
-      var pr = e.target.closest('[data-fprice]'); if (pr) { F.price = pr.getAttribute('data-fprice'); initShop(); return; }
-      if (e.target.closest('[data-ftoggle]')) { $('#filters').classList.toggle('is-open'); }
-      if (e.target.closest('[data-favfilter]')) { F.fav = !F.fav; initShop(); }
+      var a = e.target.closest('[data-fcat]');
+      if (a) { F.cat = a.getAttribute('data-fcat'); refreshShop(); return; }
+      var o = e.target.closest('[data-focc]');
+      if (o) { F.occ = o.getAttribute('data-focc'); refreshShop(); return; }
+      var pr = e.target.closest('[data-fprice]');
+      if (pr) { F.price = pr.getAttribute('data-fprice'); refreshShop(); return; }
+      if (e.target.closest('[data-ftoggle]')) { $('#filters').classList.toggle('is-open'); return; }
+      if (e.target.closest('[data-favfilter]')) { F.fav = !F.fav; refreshShop(); }
     });
     renderShop();
   }
