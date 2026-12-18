@@ -1,4 +1,4 @@
-/* ريمزو هدايا — app */
+/* رمزو هدايا — app */
 (function () {
   'use strict';
   var D = window.RIMZO;
@@ -279,7 +279,7 @@
     var p = id ? findP(id) : null;
     var root = $('#pdp');
     if (!p) { root.innerHTML = '<div class="empty"><p>المنتج مش موجود</p><a class="btn btn--sm mt-2" href="shop.html">رجوع للمتجر</a></div>'; return; }
-    document.title = p.name + ' | ريمزو هدايا';
+    document.title = p.name + ' | رمزو هدايا';
     var g = gallery(p), m = meta(p), d = disc(p);
     var opts = p.opts || null;
     var tomorrow = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
@@ -445,7 +445,7 @@
   }
   function waMessage(o) {
     var lines = [];
-    lines.push('طلب جديد من ريمزو هدايا');
+    lines.push('طلب جديد من رمزو هدايا');
     lines.push('رقم الطلب: ' + o.id);
     lines.push('');
     lines.push('المرسل: ' + o.sender + ' — ' + o.senderPhone);
@@ -475,7 +475,7 @@
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var n = $('#cName').value.trim(), ph = $('#cPhone').value.trim(), m = $('#cMsg').value.trim();
-      var txt = 'استفسار من موقع ريمزو\nالاسم: ' + n + '\nالتليفون: ' + ph + '\nالرسالة: ' + m;
+      var txt = 'استفسار من موقع رمزو\nالاسم: ' + n + '\nالتليفون: ' + ph + '\nالرسالة: ' + m;
       window.open('https://wa.me/' + String(settings().whatsapp).replace(/\D/g, '') + '?text=' + encodeURIComponent(txt), '_blank');
     });
     var z = $('#shipBody');
@@ -611,7 +611,7 @@
       if (!anim) requestAnimationFrame(function () { track.classList.remove('no-anim'); });
     }
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
-    function play() { stop(); if (document.hidden) return; timer = setInterval(function () { set(i + 1, true); }, 6000); }
+    function play() { stop(); if (document.hidden) return; timer = setInterval(function () { set(i + 1, true); }, 5000); }
     var sx = 0, dx = 0, dragging = false;
     root.addEventListener('pointerdown', function (e) {
       if (e.target.closest('a,button')) return;
@@ -644,9 +644,14 @@
       if (d) { set(+d.getAttribute('data-hdot'), true); play(); }
     });
     set(0, false);
+    var started = false;
+    function start() { if (started) return; started = true; play(); }
     var imgs = slides.map(function (sl) { var im = sl.querySelector('img'); return im && im.decode ? im.decode().catch(function () {}) : Promise.resolve(); });
-    Promise.all(imgs).then(function () { play(); }, function () { play(); });
-    setTimeout(function () { if (!timer) play(); }, 1500);
+    Promise.all(imgs).then(start, start);
+    setTimeout(start, 1200);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) play(); else stop(); }); }, { threshold: 0.15 }).observe(root);
+    }
   }
 
   /* ---------- boot ---------- */

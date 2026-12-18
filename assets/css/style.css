@@ -1,4 +1,4 @@
-/* ريمزو هدايا — RIMZO */
+/* رمزو هدايا — RIMZO */
 :root{
   --cream:#FBF6EF;
   --cream-2:#F4E9DC;
@@ -545,3 +545,19 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--olive);b
   #related .card{scroll-snap-align:start}
 }
 .g-count{direction:ltr;unicode-bidi:isolate}
+
+/* hero controls on the image */
+.h-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:6;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.75);color:#2B2320;font-size:24px;line-height:1;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.22);padding:0}
+.h-arrow:active,.h-arrow:focus-visible{background:#fff}
+.h-prev{inset-inline-start:14px}
+.h-next{inset-inline-end:14px}
+.h-dots{position:absolute;z-index:6;bottom:14px;inset-inline:0;display:flex;justify-content:center;gap:8px;pointer-events:none}
+.h-dots button{width:9px;height:9px;padding:0;border-radius:999px;background:rgba(255,255,255,.62);box-shadow:0 1px 4px rgba(0,0,0,.3);pointer-events:auto;transition:width .2s,background .2s}
+.h-dots button.is-on{width:28px;background:var(--copper);box-shadow:0 0 0 2px rgba(255,255,255,.9)}
+.h-ctl{display:none}
+@media(max-width:700px){
+  .h-arrow{width:40px;height:40px;font-size:21px;top:auto;bottom:96px;transform:none}
+  .h-prev{inset-inline-start:12px}
+  .h-next{inset-inline-end:12px}
+  .h-in{padding-bottom:52px}
+}
