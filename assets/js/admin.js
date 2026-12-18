@@ -14,6 +14,18 @@
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   var toastT;
   function toast(m) { var t = $('#toast'); if (!t) return; t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('on'); }, 2400); }
+  function askConfirm(msg, cb) {
+    var d = document.createElement('div');
+    d.className = 'confirm';
+    d.innerHTML = '<div class="confirm-box"><p>' + esc(msg) + '</p><div class="confirm-acts">' +
+      '<button class="btn btn--block" type="button" data-yes>أيوه، كمّل</button>' +
+      '<button class="btn btn--ghost btn--block" type="button" data-no>إلغاء</button></div></div>';
+    document.body.appendChild(d);
+    d.addEventListener('click', function (e) {
+      if (e.target.closest('[data-yes]')) { d.remove(); cb(true); }
+      else if (e.target.closest('[data-no]') || e.target === d) { d.remove(); cb(false); }
+    });
+  }
 
   /* ---------- store ---------- */
   function seed() {
@@ -157,9 +169,11 @@
   }
   function delProd(id) {
     var p = prod(id); if (!p) return;
-    if (!confirm('تمسح «' + p.name + '» من الموقع؟')) return;
-    DB.products.splice(prodIdx(id), 1);
-    save(); toast('المنتج اتمسح'); render();
+    askConfirm('تمسح «' + p.name + '» من الموقع؟', function (ok) {
+      if (!ok) return;
+      DB.products.splice(prodIdx(id), 1);
+      save(); toast('المنتج اتمسح'); render();
+    });
   }
 
   /* ---------- product form ---------- */
@@ -313,9 +327,11 @@
     var c = cat(id); if (!c) return;
     var n = DB.products.filter(function (p) { return p.cat === id; }).length;
     if (n) { toast('فيه ' + n + ' منتج في القسم — انقلهم لقسم تاني الأول'); return; }
-    if (!confirm('تمسح قسم «' + c.name + '»؟')) return;
-    DB.cats = DB.cats.filter(function (x) { return x.id !== id; });
-    save(); toast('القسم اتمسح'); render();
+    askConfirm('تمسح قسم «' + c.name + '»؟', function (ok) {
+      if (!ok) return;
+      DB.cats = DB.cats.filter(function (x) { return x.id !== id; });
+      save(); toast('القسم اتمسح'); render();
+    });
   }
 
   /* ---------- offers ---------- */
@@ -417,10 +433,12 @@
   }
   function delOrder(i) {
     var list = orders(); if (!list[i]) return;
-    if (!confirm('تمسح الطلب ' + list[i].id + '؟')) return;
-    list.splice(i, 1);
-    try { localStorage.setItem(ORD, JSON.stringify(list)); } catch (e) { }
-    toast('الطلب اتمسح'); render();
+    askConfirm('تمسح الطلب ' + list[i].id + '؟', function (ok) {
+      if (!ok) return;
+      list.splice(i, 1);
+      try { localStorage.setItem(ORD, JSON.stringify(list)); } catch (e) { }
+      toast('الطلب اتمسح'); render();
+    });
   }
 
   /* ---------- settings + data ---------- */
@@ -468,8 +486,10 @@
       try {
         var d = JSON.parse(fr.result);
         if (!d || !d.products || !d.cats) throw new Error('bad');
-        if (!confirm('هتستبدل كل البيانات الحالية بالنسخة دي. تمام؟')) return;
-        DB = norm(d); save(); toast('النسخة اترجعت'); render();
+        askConfirm('هتستبدل كل البيانات الحالية بالنسخة دي. تمام؟', function (ok) {
+          if (!ok) return;
+          DB = norm(d); save(); toast('النسخة اترجعت'); render();
+        });
       } catch (e) { toast('الملف مش نسخة صالحة'); }
     };
     fr.onerror = function () { toast('مش قادر أقرا الملف'); };
@@ -477,9 +497,11 @@
     input.value = '';
   }
   function restoreDefaults() {
-    if (!confirm('هترجع المنتجات والأقسام والشحن للبيانات الأصلية، وكل تعديلاتك هتتمسح. تمام؟')) return;
-    try { localStorage.removeItem(KEY); } catch (e) { }
-    DB = seed(); save(); toast('رجعت للبيانات الأصلية'); render();
+    askConfirm('هترجع المنتجات والأقسام والشحن للبيانات الأصلية، وكل تعديلاتك هتتمسح. تمام؟', function (ok) {
+      if (!ok) return;
+      try { localStorage.removeItem(KEY); } catch (e) { }
+      DB = seed(); save(); toast('رجعت للبيانات الأصلية'); render();
+    });
   }
 
   /* ---------- events ---------- */
