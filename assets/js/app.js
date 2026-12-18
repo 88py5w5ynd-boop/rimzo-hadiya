@@ -176,7 +176,7 @@
     var bars = $('#barTrack');
     if (bars) {
       var items = String(st.announce || '').split('|').filter(Boolean);
-      bars.innerHTML = items.concat(items).map(function (t) { return '<span><i>✦</i>' + esc(t) + '</span>'; }).join('');
+      bars.innerHTML = items.map(function (t) { return '<span><i>✦</i>' + esc(t) + '</span>'; }).join('');
     }
     var cats = $('#homeCats');
     if (cats) cats.innerHTML = c.cats.filter(function (x) { return !x.hidden; }).map(function (x) {
