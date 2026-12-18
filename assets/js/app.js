@@ -111,7 +111,7 @@
       saveCart(c); e.preventDefault(); return;
     }
     if (e.target.closest('[data-close-drawer]') || e.target.classList.contains('drawer-bd')) closeDrawer();
-    if (e.target.closest('[data-close-sheet]') || e.target.classList.contains('sheet-bd')) $('#sheet') && $('#sheet').classList.remove('is-open');
+    if (e.target.closest('[data-close-sheet]') || e.target.classList.contains('sheet-bd')) { var sh = $('#sheet'); if (sh) { sh.classList.remove('is-open'); document.body.style.overflow = ''; } }
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeDrawer(); var s = $('#sheet'); if (s) s.classList.remove('is-open'); } });
 
@@ -157,7 +157,10 @@
       window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
     }
     var bg = $('[data-menu]'), sheet = $('#sheet');
-    if (bg && sheet) bg.addEventListener('click', function () { sheet.classList.add('is-open'); });
+    if (bg && sheet) bg.addEventListener('click', function () { sheet.classList.add('is-open'); document.body.style.overflow = 'hidden'; });
+    if (sheet) $$('[data-close-sheet]', sheet).forEach(function (b) {
+      b.addEventListener('click', function () { sheet.classList.remove('is-open'); document.body.style.overflow = ''; });
+    });
     var cs = $('[data-open-cart]');
     if (cs) cs.addEventListener('click', function (e) { e.preventDefault(); openDrawer(); });
     paintCount(); paintDrawer();
