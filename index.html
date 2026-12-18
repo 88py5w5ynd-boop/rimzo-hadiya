@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=4">
+<link rel="stylesheet" href="assets/css/style.css?v=6">
 </head>
 <body data-page="home"><div class="bar"><div class="wrap"><div class="bar-track" id="barTrack">
 <span><i>✦</i>شحن مجاني للطلبات فوق 1500 ج.م</span><span><i>✦</i>اطلب قبل 4 العصر ويوصلك بكرة في القاهرة</span><span><i>✦</i>تغليف هدايا وكارت إهداء مجانًا</span>
@@ -47,17 +47,25 @@
 </div></div>
 <main id="main">
 <section class="hero"><div class="wrap">
-  <div class="hero-card">
-    <img src="assets/img/1777438027310-d35258f77a39-w.webp" alt="بوكسات هدايا متغلفة بعناية" width="1400" height="800" fetchpriority="high" decoding="async">
-    <div class="hero-in">
-      <span class="kicker">✦ هدايا لكل مناسبة</span>
-      <h1>هدية تفرّح اللي بتحبه</h1>
-      <p>بوكسات شوكولاتة وورد طبيعي وتوزيعات سبوع وميلاد، متغلفة بعناية ومعاها كارت إهداء مكتوب بخط اليد.</p>
-      <div class="hero-cta">
-        <a class="btn" href="shop.html">تسوّق الهدايا</a>
-        <a class="btn btn--light" href="shop.html?cat=choco">بوكسات جاهزة</a>
-      </div>
+  <div class="hero-card" id="heroSlider" aria-roledescription="carousel" aria-label="عروض ريمزو">
+    <div class="h-track" id="hTrack">
+      <div class="h-slide"><img src="assets/img/1777438027310-d35258f77a39-w.webp" alt="بوكسات هدايا متغلفة بعناية" width="1400" height="800" fetchpriority="high" decoding="async">
+        <div class="h-in"><span class="kicker">✦ هدايا لكل مناسبة</span><h1>هدية تفرّح اللي بتحبه</h1>
+        <p>بوكسات شوكولاتة وورد طبيعي وتوزيعات سبوع وميلاد، متغلفة بعناية ومعاها كارت إهداء مكتوب بخط اليد.</p>
+        <div class="hero-cta"><a class="btn" href="shop.html">تسوّق الهدايا</a><a class="btn btn--light" href="shop.html?cat=choco">بوكسات جاهزة</a></div></div></div>
+      <div class="h-slide"><img src="assets/img/1771085417618-c69f6209e540-w.webp" alt="بوكس ورد طبيعي" width="1400" height="800" decoding="async">
+        <div class="h-in"><span class="kicker">✦ ورد طبيعي</span><h1>ورد طازة يوصل في نفس اليوم</h1>
+        <p>ورد بلدي وجوري متغلف بعناية، وتقدر تحدد يوم التسليم اللي يناسبك.</p>
+        <div class="hero-cta"><a class="btn" href="shop.html?cat=flowers">اطلب ورد</a><a class="btn btn--light" href="shop.html?cat=flowers&amp;price=c">بوكسات ورد</a></div></div></div>
+      <div class="h-slide"><img src="assets/img/1767510533183-425731f088a7-w.webp" alt="بوكس شوكولاتة فاخر" width="1400" height="800" decoding="async">
+        <div class="h-in"><span class="kicker">✦ بوكسات شوكولاتة</span><h1>بوكسات شوكولاتة تتغلف على مزاجك</h1>
+        <p>من 9 لـ 36 قطعة، ومعاها كارت إهداء مجاني وشنطة هدية.</p>
+        <div class="hero-cta"><a class="btn" href="shop.html?cat=choco">شوف البوكسات</a><a class="btn btn--light" href="product.html?id=c7">بوكس VIP</a></div></div></div>
     </div>
+  </div>
+  <div class="h-ctl">
+    <div class="h-dots" id="hDots"></div>
+    <div class="h-arrows"><button type="button" data-hprev aria-label="السابق">›</button><button type="button" data-hnext aria-label="التالي">‹</button></div>
   </div>
   <div class="trust">
     <div><svg viewBox="0 0 24 24"><path d="M3 7h13v10H3z"/><path d="M16 10h4l1 3v4h-5"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><span>توصيل لكل المحافظات</span></div>
@@ -127,6 +135,6 @@
   <div class="drawer-body"></div><div class="drawer-ft"></div>
 </div></div>
 <div class="toast" id="toast"><span></span></div>
-<script src="assets/js/data.js?v=4" defer></script>
-<script src="assets/js/app.js?v=4" defer></script>
+<script src="assets/js/data.js?v=6" defer></script>
+<script src="assets/js/app.js?v=6" defer></script>
 </body></html>

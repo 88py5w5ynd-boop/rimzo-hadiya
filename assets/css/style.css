@@ -489,3 +489,58 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--olive);b
   .admin-tabs{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
   .admin-tabs button{flex:0 0 auto}
 }
+
+/* ================= hero slider ================= */
+.hero-card{position:relative;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none}
+.hero-card.is-drag{cursor:grabbing}
+.hero-card::after{display:none}
+.h-track{display:flex;will-change:transform;transition:transform .5s cubic-bezier(.22,.61,.36,1)}
+.h-track.no-anim{transition:none}
+.h-slide{flex:0 0 100%;min-width:100%;position:relative}
+.h-slide img{width:100%;height:clamp(430px,58vw,560px);object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.h-slide::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(270deg,rgba(38,27,20,.74),rgba(38,27,20,.5) 44%,rgba(38,27,20,.06) 80%)}
+.h-in{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,4vw,56px);max-width:660px;pointer-events:none}
+.h-in a{pointer-events:auto}
+.h-in h1{color:#fff;font-size:clamp(30px,4.4vw,52px);letter-spacing:-.3px;margin-bottom:12px;text-shadow:0 2px 22px rgba(0,0,0,.28)}
+.h-in p{color:rgba(255,255,255,.92);font-size:clamp(14.5px,1.5vw,17.5px);max-width:44ch;margin-bottom:24px}
+.h-ctl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px 0}
+.h-dots{display:flex;align-items:center;gap:7px}
+.h-dots button{width:9px;height:9px;padding:0;border-radius:999px;background:#DCCBB6;transition:width .2s,background .2s}
+.h-dots button.is-on{width:26px;background:var(--olive)}
+.h-arrows{display:flex;gap:8px}
+.h-arrows button{width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-size:20px;line-height:1;color:var(--ink-2);box-shadow:var(--shadow);transition:.15s}
+.h-arrows button:hover{background:var(--cream-2)}
+@media(max-width:700px){
+  .h-slide img{height:min(74vh,500px);object-position:60% center}
+  .h-slide::after{background:linear-gradient(0deg,rgba(38,27,20,.86) 4%,rgba(38,27,20,.52) 46%,rgba(38,27,20,.12) 84%)}
+  .h-in{justify-content:flex-end;padding:22px 18px 24px;max-width:none}
+  .h-in h1{font-size:clamp(28px,8.4vw,38px)}
+  .h-in p{font-size:14.5px;margin-bottom:18px}
+  .h-in .hero-cta .btn{flex:1 1 auto;height:47px;padding:0 16px;font-size:14.5px}
+}
+
+/* ================= product gallery carousel ================= */
+.gal-main{position:relative;border-radius:var(--r-lg);overflow:hidden;background:var(--cream-2);box-shadow:var(--shadow)}
+.gal-track{position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.gal-track::-webkit-scrollbar{display:none}
+.gal-slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always}
+.gal-slide img{width:100%;aspect-ratio:4/5;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.g-arrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.94);display:none;place-items:center;font-size:21px;line-height:1;color:var(--ink);box-shadow:var(--shadow);z-index:3}
+@media(min-width:901px){.g-arrow{display:grid}}
+.g-prev{inset-inline-start:12px}
+.g-next{inset-inline-end:12px}
+.g-count{position:absolute;bottom:12px;inset-inline-start:12px;background:rgba(43,35,32,.62);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;z-index:3}
+.gal-thumbs button{cursor:pointer}
+@media(max-width:900px){.gal-slide img{aspect-ratio:1/1}}
+
+/* ================= mobile snap strips ================= */
+@media(max-width:820px){
+  .revs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
+  .revs::-webkit-scrollbar{display:none}
+  .rev{scroll-snap-align:start}
+}
+@media(max-width:760px){
+  #related.grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:47%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
+  #related.grid::-webkit-scrollbar{display:none}
+  #related .card{scroll-snap-align:start}
+}
