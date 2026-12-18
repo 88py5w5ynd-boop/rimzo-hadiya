@@ -1,8 +1,8 @@
 /* لوحة إدارة رمزو — Supabase (Auth + Database + Storage) */
 (function () {
   'use strict';
-  var SUPA = '__SUPABASE_URL__';
-  var KEY = '__SUPABASE_ANON_KEY__';
+  var SUPA = 'https://synmqwwtpxarffkrhpkz.supabase.co';
+  var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN5bm1xd3d0cHhhcmZma3JocGt6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1OTgzNzgsImV4cCI6MjExMzE3NDM3OH0.g0cvCsb8FfA7zJPsgdCg65FKiLKEyB9eb1SM6FUKVHQ';
   var BUCKET = 'product-images';
   var SESS_KEY = 'rimzo_sess_v1';
   var $ = function (s, r) { return (r || document).querySelector(s); };

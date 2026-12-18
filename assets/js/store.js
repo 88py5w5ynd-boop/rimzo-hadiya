@@ -1,8 +1,8 @@
 /* رمزو — طبقة البيانات: Supabase، ومعاها fallback للبيانات الثابتة في data.js */
 (function () {
   'use strict';
-  var SUPA = '__SUPABASE_URL__';
-  var KEY = '__SUPABASE_ANON_KEY__';
+  var SUPA = 'https://synmqwwtpxarffkrhpkz.supabase.co';
+  var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN5bm1xd3d0cHhhcmZma3JocGt6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1OTgzNzgsImV4cCI6MjExMzE3NDM3OH0.g0cvCsb8FfA7zJPsgdCg65FKiLKEyB9eb1SM6FUKVHQ';
   var R = null;
   /* data.js بيعمل window.RIMZO من جديد، فبنربط بالكائن النهائي وقت التشغيل */
   function bind() { R = window.RIMZO || (window.RIMZO = {}); }
