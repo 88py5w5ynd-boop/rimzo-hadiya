@@ -260,6 +260,32 @@
     });
   }
 
+
+  /* نصوص جوّه الكروت والزرار اللي app.js بيرسمها: بنبدّلها بعد الرسم من الإعدادات */
+  var UI = [
+    ['أضف للسلة', 't.ui.addcart'], ['أضف للمفضلة', 't.ui.addfav'], ['السلة فاضية', 't.ui.emptycart'],
+    ['شوف السلة', 't.ui.viewcart'], ['مفيش نتايج للفلتر ده', 't.ui.noresults'], ['امسح الفلاتر', 't.ui.clearfilters'],
+    ['كل المنتجات', 't.ui.allproducts'], ['كل المناسبات', 't.ui.alloccs'], ['أي سعر', 't.ui.anyprice'],
+    ['أقل من 300', 't.ui.p1'], ['فوق 1000', 't.ui.p4'], ['اختار المقاس', 't.ui.size'],
+    ['المنتج مش موجود', 't.ui.notfound'], ['رجوع للمتجر', 't.ui.backshop']
+  ];
+  function applyUi() {
+    if (!window.RIMZO_LIVE) return;
+    var T = R.texts || {}, map = {};
+    UI.forEach(function (u) { var v = T[u[1]]; if (v) map[u[0]] = v; });
+    if (!Object.keys(map).length) return;
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    var n;
+    while ((n = walker.nextNode())) {
+      var t = n.nodeValue.trim();
+      if (!t || !map[t]) continue;
+      var p = n.parentNode;
+      if (!p || (p.closest && p.closest('[data-t]'))) continue;
+      if (/^(SCRIPT|STYLE|TEXTAREA|OPTION)$/.test(p.nodeName)) continue;
+      n.nodeValue = n.nodeValue.replace(t, map[t]);
+    }
+  }
+
   window.RIMZO_AFTER = function () {
     bind();
     applyTexts();
@@ -268,6 +294,8 @@
     applyBar();
     applyImgs();
     applyPromos();
+    applyUi();
+    document.addEventListener('click', function () { setTimeout(applyUi, 30); }, true);
   };
 
   /* الطلبات بتتحفظ في قاعدة البيانات كمان */
