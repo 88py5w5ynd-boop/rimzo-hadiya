@@ -135,7 +135,7 @@
     var page = document.body.getAttribute('data-page') || '';
     var hdr = $('#hdr');
     if (hdr) {
-      var ann = String(D.settings['announce.text'] || (SEED.announce || []).join('|')).split('|').filter(Boolean);
+      var ann = String(D.settings['announce.text'] || (SEED.announce || []).join('|')).split(/[|\n\r]+/).map(function (x) { return x.trim(); }).filter(Boolean);
       if (!ann.length) ann = ['شحن مجاني للطلبات فوق 1500 ج.م', 'تغليف هدية وكارت إهداء مجانًا مع كل بوكس', 'توصيل لكل محافظات مصر'];
       hdr.innerHTML =
         (D.settings['announce.on'] === '0' ? '' : '<div class="marquee"><div class="track">' +
