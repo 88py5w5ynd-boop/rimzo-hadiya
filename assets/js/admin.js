@@ -725,6 +725,7 @@
   function normSess(j) {
     return { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Date.now() + (j.expires_in || 3600) * 1000, email: (j.user && j.user.email) || '' };
   }
+  var OWNER_EMAIL = 'owner@rimzo.shop';
   async function signIn(email, pass) {
     var r = await fetch(SUPA + '/auth/v1/token?grant_type=password', {
       method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' },
@@ -1394,11 +1395,11 @@
   }
   $('#gateForm').onsubmit = async function (e) {
     e.preventDefault();
-    var em = $('#em').value.trim(), pw = $('#pw').value;
-    if (!em || !pw) { $('#gateErr').textContent = 'اكتب الإيميل وكلمة السر'; return; }
+    var pw = $('#pw').value;
+    if (!pw) { $('#gateErr').textContent = 'اكتب كلمة السر'; return; }
     $('#gateBtn').disabled = true; $('#gateErr').textContent = '';
-    try { await signIn(em, pw); await enter(); }
-    catch (err) { $('#gateErr').textContent = /Invalid|invalid|credentials/i.test(err.message) ? 'الإيميل أو كلمة السر غلط' : err.message; }
+    try { await signIn(OWNER_EMAIL, pw); await enter(); }
+    catch (err) { $('#gateErr').textContent = /Invalid|invalid|credentials/i.test(err.message) ? 'كلمة السر غلط' : err.message; }
     finally { $('#gateBtn').disabled = false; }
   };
   $('#logout').onclick = function () { clearSess(); location.reload(); };
