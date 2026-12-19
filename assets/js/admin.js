@@ -1129,7 +1129,7 @@
     bindImgBlock('logo');
     bindImgBlock('about');
     $('#saveShop').onclick = async function () {
-      var pairs = SHOP_FIELDS.filter(function (f) { return f.type !== 'images'; }).map(function (f) { return { key: f.k, value: ($('#s_' + f.k) || {}).value || '' }; });
+      var pairs = SHOP_FIELDS.filter(function (f) { return f.type !== 'images'; }).map(function (f) { var el = document.getElementById('s_' + f.k); return { key: f.k, value: el ? el.value : '' }; });
       pairs.push({ key: 'brand.logo', value: tmp.imgs[0] || '' });
       pairs.push({ key: 'img.about', value: (tmp.aboutImgs || [])[0] || '' });
       try { await saveSettings(pairs); toast('اتحفظ'); } catch (e) { toast(e.message); }
@@ -1166,7 +1166,7 @@
     $('#view').innerHTML = html;
     $('#tq').oninput = function () { tmp.tq = this.value; viewTexts(); var f = $('#tq'); f.focus(); f.setSelectionRange(f.value.length, f.value.length); };
     $('#saveTexts').onclick = async function () {
-      var pairs = keys.filter(function (k) { return $('#t_' + k); }).map(function (k) { return { key: k, value: $('#t_' + k).value }; });
+      var pairs = keys.map(function (k) { var el = document.getElementById('t_' + k); return el ? { key: k, value: el.value } : null; }).filter(Boolean);
       try { await saveSettings(pairs); toast('اتحفظ'); } catch (e) { toast(e.message); }
     };
   }
@@ -1307,7 +1307,7 @@
     var box = $('#ib_' + id); if (!box) return;
     var arr = arrOf(id) || [];
     box.innerHTML = arr.map(function (u, i) {
-      return '<div style="position:relative"><img src="' + esc(u) + '" style="width:84px;height:104px;object-fit:cover;border-radius:12px;border:1px solid #EADFD2">' +
+      return '<div style="position:relative"><img src="' + esc(thumb(u)) + '" style="width:84px;height:104px;object-fit:cover;border-radius:12px;border:1px solid #EADFD2">' +
         '<button type="button" data-rm="' + i + '" style="position:absolute;top:-6px;left:-6px;width:28px;height:28px;border-radius:50%;border:0;background:#B23A2E;color:#fff;font-weight:700">✕</button></div>';
     }).join('') || '<span class="muted">مفيش صور لسه</span>';
     $$('[data-rm]', box).forEach(function (b) {
