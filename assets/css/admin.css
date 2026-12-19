@@ -123,3 +123,8 @@ main{padding:14px 0 90px}
 .confirm-box{background:#fff;border-radius:18px;padding:18px;width:100%;max-width:360px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
 .confirm-box p{font-size:16.5px;font-weight:700;margin:0 0 14px;line-height:1.5}
 .confirm-acts{display:flex;flex-direction:column;gap:8px}
+
+/* تاب النصوص */
+.search{width:100%;height:46px;border-radius:12px;border:1.5px solid var(--line);background:#fff;padding:0 12px;font:inherit;font-size:15px;margin-bottom:10px}
+.tgrp{font-size:15px;margin:20px 0 6px;padding:8px 10px;background:var(--cream-2);border-radius:10px;color:var(--copper-2)}
+.tlbl{font-size:13px;color:var(--muted);display:block;margin:10px 0 4px;line-height:1.5}

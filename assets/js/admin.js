@@ -1,6 +1,638 @@
 /* لوحة إدارة رمزو — Supabase (Auth + Database + Storage) */
 (function () {
   'use strict';
+  /* أسماء النصوص اللي بتظهر في تاب النصوص: key -> {g: القسم, l: الوصف} */
+  window.TXT_LABELS = {
+"t.index.1": {
+"g": "الصفحة الرئيسية",
+"l": "عنوان تاب المتصفح: رمزو هدايا | بوكسات وورد وتوزيعات متغلفة"
+},
+"t.head.1": {
+"g": "الهيدر والقائمة",
+"l": "نص: ر"
+},
+"t.head.2": {
+"g": "الهيدر والقائمة",
+"l": "نص: رمزو"
+},
+"t.head.3": {
+"g": "الهيدر والقائمة",
+"l": "نص: هدايا هتفرّح"
+},
+"t.head.4": {
+"g": "الهيدر والقائمة",
+"l": "رابط: الرئيسية"
+},
+"t.head.5": {
+"g": "الهيدر والقائمة",
+"l": "رابط: المتجر ▾"
+},
+"t.head.6": {
+"g": "الهيدر والقائمة",
+"l": "رابط: بوكسات شوكولاتة"
+},
+"t.head.7": {
+"g": "الهيدر والقائمة",
+"l": "رابط: ورد طبيعي"
+},
+"t.head.8": {
+"g": "الهيدر والقائمة",
+"l": "رابط: توزيعات سبوع"
+},
+"t.head.9": {
+"g": "الهيدر والقائمة",
+"l": "رابط: توزيعات ميلاد"
+},
+"t.head.10": {
+"g": "الهيدر والقائمة",
+"l": "رابط: هدايا تخرج"
+},
+"t.head.11": {
+"g": "الهيدر والقائمة",
+"l": "رابط: هدايا بالاسم"
+},
+"t.head.12": {
+"g": "الهيدر والقائمة",
+"l": "رابط: دباديب وبالونات"
+},
+"t.head.13": {
+"g": "الهيدر والقائمة",
+"l": "رابط: كروت وتغليف"
+},
+"t.head.14": {
+"g": "الهيدر والقائمة",
+"l": "رابط: عننا"
+},
+"t.head.15": {
+"g": "الهيدر والقائمة",
+"l": "رابط: تواصل معنا"
+},
+"t.bar.1": {
+"g": "شريط الإعلانات فوق",
+"l": "نص: رمزو"
+},
+"t.bar.2": {
+"g": "شريط الإعلانات فوق",
+"l": "رابط: الرئيسية"
+},
+"t.bar.3": {
+"g": "شريط الإعلانات فوق",
+"l": "رابط: المتجر"
+},
+"t.bar.4": {
+"g": "شريط الإعلانات فوق",
+"l": "نص: الأقسام"
+},
+"t.shared.1": {
+"g": "حاجات مشتركة بين كل الصفحات",
+"l": "رابط: السلة"
+},
+"t.index.2": {
+"g": "الصفحة الرئيسية",
+"l": "نص: ✦ هدايا لكل مناسبة"
+},
+"t.index.3": {
+"g": "الصفحة الرئيسية",
+"l": "عنوان: هدية تفرّح اللي بتحبه"
+},
+"t.index.4": {
+"g": "الصفحة الرئيسية",
+"l": "نص: بوكسات شوكولاتة وورد طبيعي وتوزيعات سبوع وميلاد، متغلفة بعناية ومع"
+},
+"t.index.5": {
+"g": "الصفحة الرئيسية",
+"l": "رابط: تسوّق الهدايا"
+},
+"t.index.6": {
+"g": "الصفحة الرئيسية",
+"l": "رابط: بوكسات جاهزة"
+},
+"t.index.7": {
+"g": "الصفحة الرئيسية",
+"l": "نص: ✦ ورد طبيعي"
+},
+"t.index.8": {
+"g": "الصفحة الرئيسية",
+"l": "عنوان: ورد طازة يوصل في نفس اليوم"
+},
+"t.index.9": {
+"g": "الصفحة الرئيسية",
+"l": "نص: ورد بلدي وجوري متغلف بعناية، وتقدر تحدد يوم التسليم اللي يناسبك."
+},
+"t.index.10": {
+"g": "الصفحة الرئيسية",
+"l": "رابط: اطلب ورد"
+},
+"t.index.11": {
+"g": "الصفحة الرئيسية",
+"l": "رابط: بوكسات ورد"
+},
+"t.index.12": {
+"g": "الصفحة الرئيسية",
+"l": "نص: ✦ بوكسات شوكولاتة"
+},
+"t.index.13": {
+"g": "الصفحة الرئيسية",
+"l": "عنوان: بوكسات شوكولاتة تتغلف على مزاجك"
+},
+"t.index.14": {
+"g": "الصفحة الرئيسية",
+"l": "نص: من 9 لـ 36 قطعة، ومعاها كارت إهداء مجاني وشنطة هدية."
+},
+"t.index.15": {
+"g": "الصفحة الرئيسية",
+"l": "رابط: شوف البوكسات"
+},
+"t.index.16": {
+"g": "الصفحة الرئيسية",
+"l": "رابط: بوكس VIP"
+},
+"t.home.strip.1": {
+"g": "الصفحة الرئيسية",
+"l": "نص: توصيل لكل المحافظات"
+},
+"t.home.strip.2": {
+"g": "الصفحة الرئيسية",
+"l": "نص: دفع عند الاستلام"
+},
+"t.home.strip.3": {
+"g": "الصفحة الرئيسية",
+"l": "نص: تغليف وكارت مجانًا"
+},
+"t.home.strip.4": {
+"g": "الصفحة الرئيسية",
+"l": "نص: طلب قبل 4 العصر يوصلك بكرة"
+},
+"t.home.cats.small": {
+"g": "الصفحة الرئيسية",
+"l": "نص: الأقسام"
+},
+"t.home.cats.title": {
+"g": "الصفحة الرئيسية",
+"l": "عنوان: اختار القسم"
+},
+"t.home.best.small": {
+"g": "الصفحة الرئيسية",
+"l": "نص: الأكثر مبيعًا"
+},
+"t.home.best.title": {
+"g": "الصفحة الرئيسية",
+"l": "عنوان: اللي الناس بتطلبه"
+},
+"t.home.fresh.small": {
+"g": "الصفحة الرئيسية",
+"l": "نص: وصل جديد"
+},
+"t.home.fresh.title": {
+"g": "الصفحة الرئيسية",
+"l": "عنوان: هدايا لسه واصلة"
+},
+"t.home.revs.small": {
+"g": "الصفحة الرئيسية",
+"l": "نص: آراء العملاء"
+},
+"t.home.revs.title": {
+"g": "الصفحة الرئيسية",
+"l": "عنوان: كلام من ناس طلبت"
+},
+"t.home.steps.small": {
+"g": "الصفحة الرئيسية",
+"l": "نص: إزاي تطلب"
+},
+"t.home.steps.title": {
+"g": "الصفحة الرئيسية",
+"l": "عنوان: 3 خطوات وخلاص"
+},
+"t.home.step1.t": {
+"g": "الصفحة الرئيسية",
+"l": "عنوان: اختار الهدية"
+},
+"t.home.step1.d": {
+"g": "الصفحة الرئيسية",
+"l": "نص: اتفرج على الأقسام، اختار المقاس، وأضف كارت الإهداء لو حابب."
+},
+"t.home.step2.t": {
+"g": "الصفحة الرئيسية",
+"l": "عنوان: اكتب بيانات المستلم"
+},
+"t.home.step2.d": {
+"g": "الصفحة الرئيسية",
+"l": "نص: الاسم والتليفون والمحافظة والعنوان، واختار يوم التسليم."
+},
+"t.home.step3.t": {
+"g": "الصفحة الرئيسية",
+"l": "عنوان: ابعت الطلب على واتساب"
+},
+"t.home.step3.d": {
+"g": "الصفحة الرئيسية",
+"l": "نص: بنأكد الطلب معاك، وبنغلف وبنبعت في الميعاد."
+},
+"t.footer.1": {
+"g": "الفوتر",
+"l": "نص: هدايا متغلفة بعناية: بوكسات شوكولاتة، ورد طبيعي، توزيعات سبوع وميل"
+},
+"t.footer.2": {
+"g": "الفوتر",
+"l": "عنوان: الأقسام"
+},
+"t.footer.3": {
+"g": "الفوتر",
+"l": "عنوان: روابط"
+},
+"t.footer.4": {
+"g": "الفوتر",
+"l": "رابط: كل المنتجات"
+},
+"t.footer.5": {
+"g": "الفوتر",
+"l": "رابط: عن المحل"
+},
+"t.footer.6": {
+"g": "الفوتر",
+"l": "رابط: التوصيل"
+},
+"t.footer.7": {
+"g": "الفوتر",
+"l": "رابط: الاستبدال"
+},
+"t.footer.8": {
+"g": "الفوتر",
+"l": "عنوان: تواصل"
+},
+"t.footer.9": {
+"g": "الفوتر",
+"l": "رابط: مواعيد التوصيل"
+},
+"t.footer.10": {
+"g": "الفوتر",
+"l": "رابط: اطلب على واتساب"
+},
+"t.footer.11": {
+"g": "الفوتر",
+"l": "نص: الدفع عند الاستلام · انستاباي · فودافون كاش"
+},
+"t.shared.2": {
+"g": "حاجات مشتركة بين كل الصفحات",
+"l": "نص: الرئيسية"
+},
+"t.shared.3": {
+"g": "حاجات مشتركة بين كل الصفحات",
+"l": "نص: المتجر"
+},
+"t.shared.4": {
+"g": "حاجات مشتركة بين كل الصفحات",
+"l": "نص: بحث"
+},
+"t.shared.5": {
+"g": "حاجات مشتركة بين كل الصفحات",
+"l": "نص: السلة"
+},
+"t.shared.6": {
+"g": "حاجات مشتركة بين كل الصفحات",
+"l": "نص: تواصل"
+},
+"t.shared.7": {
+"g": "حاجات مشتركة بين كل الصفحات",
+"l": "نص: السلة"
+},
+"t.shop.1": {
+"g": "صفحة المتجر",
+"l": "عنوان تاب المتصفح: المتجر | رمزو هدايا"
+},
+"t.head.16": {
+"g": "الهيدر والقائمة",
+"l": "رابط: المتجر ▾"
+},
+"t.shop.title": {
+"g": "صفحة المتجر",
+"l": "عنوان: كل المنتجات"
+},
+"t.shop.intro": {
+"g": "صفحة المتجر",
+"l": "نص: اختار من الأقسام أو استخدم الفلاتر عشان توصل للي يناسب المناسبة وم"
+},
+"t.shop.2": {
+"g": "صفحة المتجر",
+"l": "نص: القسم"
+},
+"t.shop.3": {
+"g": "صفحة المتجر",
+"l": "نص: المناسبة"
+},
+"t.shop.4": {
+"g": "صفحة المتجر",
+"l": "نص: السعر"
+},
+"t.shop.5": {
+"g": "صفحة المتجر",
+"l": "زرار: المفضلة ♥"
+},
+"t.shop.6": {
+"g": "صفحة المتجر",
+"l": "اختيار في قائمة: الأكثر مبيعًا"
+},
+"t.shop.7": {
+"g": "صفحة المتجر",
+"l": "اختيار في قائمة: الأحدث"
+},
+"t.shop.8": {
+"g": "صفحة المتجر",
+"l": "اختيار في قائمة: السعر: الأقل أولًا"
+},
+"t.shop.9": {
+"g": "صفحة المتجر",
+"l": "اختيار في قائمة: السعر: الأعلى أولًا"
+},
+"t.shop.10": {
+"g": "صفحة المتجر",
+"l": "زرار: الفلاتر"
+},
+"t.product.1": {
+"g": "صفحة المنتج",
+"l": "عنوان تاب المتصفح: منتج | رمزو هدايا"
+},
+"t.product.sim.small": {
+"g": "صفحة المنتج",
+"l": "نص: ممكن يعجبك كمان"
+},
+"t.product.sim.title": {
+"g": "صفحة المنتج",
+"l": "عنوان: منتجات مشابهة"
+},
+"t.cart.1": {
+"g": "صفحة السلة",
+"l": "عنوان تاب المتصفح: السلة | رمزو هدايا"
+},
+"t.cart.title": {
+"g": "صفحة السلة",
+"l": "نص: السلة"
+},
+"t.cart.2": {
+"g": "صفحة السلة",
+"l": "عنوان: السلة"
+},
+"t.cart.3": {
+"g": "صفحة السلة",
+"l": "عنوان: المنتجات"
+},
+"t.checkout.1": {
+"g": "إتمام الطلب",
+"l": "عنوان تاب المتصفح: إتمام الطلب | رمزو هدايا"
+},
+"t.checkout.title": {
+"g": "إتمام الطلب",
+"l": "نص: إتمام الطلب"
+},
+"t.checkout.2": {
+"g": "إتمام الطلب",
+"l": "عنوان: إتمام الطلب"
+},
+"t.checkout.intro": {
+"g": "إتمام الطلب",
+"l": "نص: املأ البيانات وبعدها هتطلعلك رسالة واتساب جاهزة فيها كل تفاصيل الط"
+},
+"t.checkout.3": {
+"g": "إتمام الطلب",
+"l": "عنوان: بيانات المرسل"
+},
+"t.checkout.4": {
+"g": "إتمام الطلب",
+"l": "عنوان حقل: اسمك"
+},
+"t.checkout.5": {
+"g": "إتمام الطلب",
+"l": "نص: اكتب الاسم"
+},
+"t.checkout.6": {
+"g": "إتمام الطلب",
+"l": "عنوان حقل: تليفونك"
+},
+"t.checkout.7": {
+"g": "إتمام الطلب",
+"l": "نص: رقم غير صحيح"
+},
+"t.checkout.8": {
+"g": "إتمام الطلب",
+"l": "عنوان: بيانات المستلم"
+},
+"t.checkout.9": {
+"g": "إتمام الطلب",
+"l": "عنوان حقل: اسم المستلم"
+},
+"t.checkout.10": {
+"g": "إتمام الطلب",
+"l": "نص: اكتب اسم المستلم"
+},
+"t.checkout.11": {
+"g": "إتمام الطلب",
+"l": "عنوان حقل: تليفون المستلم"
+},
+"t.checkout.12": {
+"g": "إتمام الطلب",
+"l": "عنوان حقل: محافظة الشحن"
+},
+"t.checkout.13": {
+"g": "إتمام الطلب",
+"l": "نص: اختار المحافظة"
+},
+"t.checkout.14": {
+"g": "إتمام الطلب",
+"l": "عنوان حقل: تاريخ التسليم"
+},
+"t.checkout.15": {
+"g": "إتمام الطلب",
+"l": "عنوان حقل: العنوان بالتفصيل"
+},
+"t.checkout.16": {
+"g": "إتمام الطلب",
+"l": "نص: اكتب العنوان"
+},
+"t.checkout.17": {
+"g": "إتمام الطلب",
+"l": "عنوان حقل: ملاحظات (اختياري)"
+},
+"t.checkout.18": {
+"g": "إتمام الطلب",
+"l": "عنوان: طريقة الدفع"
+},
+"t.checkout.19": {
+"g": "إتمام الطلب",
+"l": "نص: تدفع للمندوب وقت التسليم"
+},
+"t.checkout.20": {
+"g": "إتمام الطلب",
+"l": "نص: هنبعتلك رقم التحويل على واتساب"
+},
+"t.checkout.21": {
+"g": "إتمام الطلب",
+"l": "نص: هنبعتلك رقم المحفظة على واتساب"
+},
+"t.checkout.22": {
+"g": "إتمام الطلب",
+"l": "زرار: تأكيد الطلب وابعت على واتساب"
+},
+"t.checkout.note": {
+"g": "إتمام الطلب",
+"l": "نص: بالضغط على تأكيد الطلب، هنحفظ طلبك في المتصفح ونطلعلك رسالة واتساب"
+},
+"t.about.1": {
+"g": "صفحة عننا",
+"l": "عنوان تاب المتصفح: عننا | رمزو هدايا"
+},
+"t.head.17": {
+"g": "الهيدر والقائمة",
+"l": "رابط: عننا"
+},
+"t.about.2": {
+"g": "صفحة عننا",
+"l": "نص: عننا"
+},
+"t.about.title": {
+"g": "صفحة عننا",
+"l": "عنوان: عن رمزو"
+},
+"t.about.head": {
+"g": "صفحة عننا",
+"l": "عنوان: بنجهز الهدية كأنها رايحة لحد من أهلنا"
+},
+"t.about.p1": {
+"g": "صفحة عننا",
+"l": "نص: رمزو بدأت من فكرة بسيطة: نهتم بالتفاصيل — التغليف، الكارت، والرسال"
+},
+"t.about.p2": {
+"g": "صفحة عننا",
+"l": "نص: بنشتغل على بوكسات الشوكولاتة والورد الطبيعي وتوزيعات السبوع والميل"
+},
+"t.about.p3": {
+"g": "صفحة عننا",
+"l": "نص: بنوصل لكل محافظات مصر، والدفع عند الاستلام متاح في كل المحافظات."
+},
+"t.about.3": {
+"g": "صفحة عننا",
+"l": "رابط: اتفرج على الهدايا"
+},
+"t.about.f1.t": {
+"g": "صفحة عننا",
+"l": "عنوان: تجهيز في نفس اليوم"
+},
+"t.about.f1.d": {
+"g": "صفحة عننا",
+"l": "نص: الطلبات اللي بتوصل قبل 4 العصر بتتجهز وتتبعت في نفس اليوم داخل الق"
+},
+"t.about.f2.t": {
+"g": "صفحة عننا",
+"l": "عنوان: تغليف مضمون"
+},
+"t.about.f2.d": {
+"g": "صفحة عننا",
+"l": "نص: كل بوكس بيتغلف بطبقتين وبيتغطى كويس عشان يوصل سليم."
+},
+"t.about.f3.t": {
+"g": "صفحة عننا",
+"l": "عنوان: توصيل لكل مصر"
+},
+"t.about.f3.d": {
+"g": "صفحة عننا",
+"l": "نص: من 60 ج.م داخل القاهرة والجيزة، ومن 75 لـ 140 ج.م لباقي المحافظات."
+},
+"t.contact.1": {
+"g": "صفحة تواصل معنا",
+"l": "عنوان تاب المتصفح: تواصل وتوصيل | رمزو هدايا"
+},
+"t.head.18": {
+"g": "الهيدر والقائمة",
+"l": "رابط: تواصل معنا"
+},
+"t.contact.2": {
+"g": "صفحة تواصل معنا",
+"l": "نص: تواصل وتوصيل"
+},
+"t.contact.title": {
+"g": "صفحة تواصل معنا",
+"l": "عنوان: تواصل معنا"
+},
+"t.contact.intro": {
+"g": "صفحة تواصل معنا",
+"l": "نص: كل حاجة عن الشحن والاستبدال والمواعيد في صفحة واحدة."
+},
+"t.contact.shop.t": {
+"g": "صفحة تواصل معنا",
+"l": "عنوان: المحل"
+},
+"t.contact.shop.d": {
+"g": "صفحة تواصل معنا",
+"l": "نص: شارع عباس العقاد، مدينة نصر، القاهرة"
+},
+"t.contact.hours.t": {
+"g": "صفحة تواصل معنا",
+"l": "عنوان: المواعيد"
+},
+"t.contact.hours.d": {
+"g": "صفحة تواصل معنا",
+"l": "نص: كل يوم من 11 الصبح لـ 10 بالليل"
+},
+"t.contact.phone.t": {
+"g": "صفحة تواصل معنا",
+"l": "عنوان: تليفون وواتساب"
+},
+"brand.phone": {
+"g": "phone",
+"l": "نص: 01000000000"
+},
+"t.contact.3": {
+"g": "صفحة تواصل معنا",
+"l": "نص: أسرع رد على واتساب"
+},
+"t.contact.form.title": {
+"g": "صفحة تواصل معنا",
+"l": "عنوان: ابعتلنا رسالة"
+},
+"t.contact.4": {
+"g": "صفحة تواصل معنا",
+"l": "عنوان حقل: اسمك"
+},
+"t.contact.5": {
+"g": "صفحة تواصل معنا",
+"l": "عنوان حقل: تليفونك"
+},
+"t.contact.6": {
+"g": "صفحة تواصل معنا",
+"l": "عنوان حقل: رسالتك"
+},
+"t.contact.7": {
+"g": "صفحة تواصل معنا",
+"l": "زرار: ابعت على واتساب"
+},
+"t.contact.ship.title": {
+"g": "صفحة تواصل معنا",
+"l": "عنوان: التوصيل"
+},
+"t.contact.ship.d": {
+"g": "صفحة تواصل معنا",
+"l": "نص: أسعار الشحن لكل محافظة. الشحن مجاني للطلبات فوق 1500 ج.م."
+},
+"t.contact.8": {
+"g": "صفحة تواصل معنا",
+"l": "عنوان جدول: المحافظة"
+},
+"t.contact.9": {
+"g": "صفحة تواصل معنا",
+"l": "عنوان جدول: الشحن"
+},
+"t.contact.10": {
+"g": "صفحة تواصل معنا",
+"l": "عنوان جدول: المدة"
+},
+"t.contact.ret.title": {
+"g": "صفحة تواصل معنا",
+"l": "عنوان: الاستبدال والإرجاع"
+},
+"t.contact.ret.d": {
+"g": "صفحة تواصل معنا",
+"l": "نص: لو الهدية وصلت متضررة أو مش مطابقة للوصف، كلّمنا على واتساب خلال 3"
+}
+};
+
   var SUPA = 'https://synmqwwtpxarffkrhpkz.supabase.co';
   var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN5bm1xd3d0cHhhcmZma3JocGt6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1OTgzNzgsImV4cCI6MjExMzE3NDM3OH0.g0cvCsb8FfA7zJPsgdCg65FKiLKEyB9eb1SM6FUKVHQ';
   var BUCKET = 'product-images';
@@ -99,7 +731,7 @@
   }
 
   /* ---------------- state ---------------- */
-  var DB = { settings: {}, categories: [], products: [], slides: [], offers: [], shipping: [], orders: [] };
+  var DB = { settings: {}, categories: [], products: [], slides: [], offers: [], shipping: [], orders: [], reviews: [], promos: [], occasions: [] };
   var TAB = 'products';
   var tmp = {};
 
@@ -112,12 +744,16 @@
       api('products?select=*&order=sort_order.asc,id.asc'),
       api('slides?select=*&order=sort_order.asc,id.asc'),
       api('offers?select=*&order=sort_order.asc,id.asc'),
-      api('shipping?select=*&order=sort_order.asc,id.asc')
+      api('shipping?select=*&order=sort_order.asc,id.asc'),
+      api('reviews?select=*&order=sort_order.asc,id.asc'),
+      api('promos?select=*&order=sort_order.asc,id.asc'),
+      api('occasions?select=*&order=sort_order.asc,id.asc')
     ]);
     DB.settings = {};
     (res[0] || []).forEach(function (r) { DB.settings[r.key] = r.value == null ? '' : r.value; });
     DB.categories = res[1] || []; DB.products = res[2] || []; DB.slides = res[3] || [];
     DB.offers = res[4] || []; DB.shipping = res[5] || [];
+    DB.reviews = res[6] || []; DB.promos = res[7] || []; DB.occasions = res[8] || [];
   }
   async function reload(t) {
     if (t === 'settings') { DB.settings = {}; (await api('settings?select=*') || []).forEach(function (r) { DB.settings[r.key] = r.value == null ? '' : r.value; }); return; }
@@ -424,43 +1060,158 @@
   ];
   function viewShop() {
     tmp.imgs = sget('brand.logo') ? [sget('brand.logo')] : [];
+    tmp.aboutImgs = sget('img.about') ? [sget('img.about')] : [];
     var html = '<div class="card">' + SHOP_FIELDS.map(function (f) {
       var v = sget(f.k);
       if (f.type === 'images') return imgBlockHTML('logo');
       if (f.type === 'textarea') return '<label for="s_' + f.k + '">' + f.label + '</label><textarea id="s_' + f.k + '" rows="' + (f.rows || 2) + '">' + esc(v) + '</textarea>';
       return '<label for="s_' + f.k + '">' + f.label + '</label><input id="s_' + f.k + '" type="text" value="' + esc(v) + '">';
-    }).join('') + '<button class="btn btn--block" id="saveShop" type="button" style="margin-top:16px">حفظ بيانات المحل</button></div>';
+    }).join('') +
+      '<h3 class="tgrp">صور الصفحات</h3><label>صورة صفحة «عننا»</label>' + imgBlockHTML('about') +
+      '<button class="btn btn--block" id="saveShop" type="button" style="margin-top:16px">حفظ بيانات المحل</button></div>';
     $('#view').innerHTML = html;
     bindImgBlock('logo');
+    bindImgBlock('about');
     $('#saveShop').onclick = async function () {
       var pairs = SHOP_FIELDS.filter(function (f) { return f.type !== 'images'; }).map(function (f) { return { key: f.k, value: ($('#s_' + f.k) || {}).value || '' }; });
       pairs.push({ key: 'brand.logo', value: tmp.imgs[0] || '' });
+      pairs.push({ key: 'img.about', value: (tmp.aboutImgs || [])[0] || '' });
       try { await saveSettings(pairs); toast('اتحفظ'); } catch (e) { toast(e.message); }
     };
   }
 
   function viewTexts() {
-    var keys = Object.keys(DB.settings).filter(function (k) { return k.indexOf('t.') === 0; }).sort();
+    var keys = Object.keys(DB.settings).filter(function (k) { return k.indexOf('t.') === 0; });
+    var q = (tmp.tq || '').trim();
     var groups = {};
     keys.forEach(function (k) {
-      var p = k.split('.')[1] || 'عام';
-      (groups[p] = groups[p] || []).push(k);
+      var meta = (window.TXT_LABELS || {})[k] || {};
+      var g = meta.g || 'نصوص تانية';
+      var lab = meta.l || k;
+      if (q && (lab + ' ' + (DB.settings[k] || '')).indexOf(q) < 0) return;
+      (groups[g] = groups[g] || []).push([k, lab]);
     });
-    var names = { home: 'الرئيسية', shop: 'المتجر', product: 'صفحة المنتج', cart: 'السلة', checkout: 'إتمام الطلب', about: 'عننا', contact: 'تواصل معنا', footer: 'الفوتر' };
-    var html = '<div class="note">دي النصوص الثابتة في الصفحات. لو مسحت النص بيرجع للأصلي بعد ما تحفظ صفحة الموقع من جديد.</div>';
-    Object.keys(groups).forEach(function (p) {
-      html += '<h3 style="margin:18px 0 8px;font-size:16px">' + esc(names[p] || p) + '</h3>';
-      groups[p].forEach(function (k) {
-        html += '<label for="t_' + k + '">' + esc(k) + '</label><textarea id="t_' + k + '" rows="3">' + esc(DB.settings[k]) + '</textarea>';
+    var order = ['شريط الإعلانات فوق', 'الهيدر والقائمة', 'القائمة السفلية', 'زرار واتساب العائم', 'الفوتر',
+      'الصفحة الرئيسية', 'صفحة المتجر', 'صفحة المنتج', 'صفحة السلة', 'إتمام الطلب', 'صفحة عننا', 'صفحة تواصل معنا', 'نصوص تانية'];
+    var html = '<div class="note">كل نص مكتوب في الموقع بيتغير من هنا. غيّر اللي تحبه واضغط «حفظ النصوص» في الآخر — التغيير بيظهر على الموقع على طول.</div>' +
+      '<input class="search" id="tq" type="search" placeholder="دوّر على النص اللي عايز تعدّله" value="' + esc(q) + '">';
+    var shown = 0;
+    order.concat(Object.keys(groups).filter(function (g) { return order.indexOf(g) < 0; })).forEach(function (g) {
+      if (!groups[g]) return;
+      html += '<h3 class="tgrp">' + esc(g) + '</h3>';
+      groups[g].forEach(function (pair) {
+        var k = pair[0], lab = pair[1];
+        shown++;
+        html += '<label class="tlbl" for="t_' + k + '">' + esc(lab) + '</label><textarea id="t_' + k + '" rows="2">' + esc(DB.settings[k] || '') + '</textarea>';
       });
     });
+    if (!shown) html += '<div class="empty"><b>مفيش نتايج</b>جرّب كلمة تانية</div>';
     html += '<button class="btn btn--block" id="saveTexts" type="button" style="margin-top:16px">حفظ النصوص</button>';
     $('#view').innerHTML = html;
+    $('#tq').oninput = function () { tmp.tq = this.value; viewTexts(); var f = $('#tq'); f.focus(); f.setSelectionRange(f.value.length, f.value.length); };
     $('#saveTexts').onclick = async function () {
-      var pairs = keys.map(function (k) { return { key: k, value: $('#t_' + k).value }; });
+      var pairs = keys.filter(function (k) { return $('#t_' + k); }).map(function (k) { return { key: k, value: $('#t_' + k).value }; });
       try { await saveSettings(pairs); toast('اتحفظ'); } catch (e) { toast(e.message); }
     };
   }
+
+  /* ---------------- قوائم بسيطة: تقييمات / بطاقات الرئيسية / مناسبات ---------------- */
+  function listView(cfg) {
+    var rows = DB[cfg.table] || [];
+    var html = '<div class="bar-row"><button class="btn" id="addX" type="button">+ ' + cfg.add + '</button></div>' +
+      '<p class="muted" style="margin:0 0 10px">' + rows.length + ' ' + cfg.unit + ' · الترتيب بالأرقام الأصغر الأول</p>';
+    html += rows.map(function (r, i) {
+      var bits = cfg.summary(r).filter(Boolean).map(function (t) { return '<span class="pill">' + esc(t) + '</span>'; }).join('');
+      return '<div class="pcard"><div class="pmain"><b class="pname">' + esc(cfg.titleOf(r)) + '</b><div class="pmeta">' + bits + '</div>' +
+        '<div class="prow"><button class="btn btn--sm" data-e="' + i + '" type="button">تعديل</button>' +
+        '<button class="btn btn--sm btn--danger" data-d="' + i + '" type="button">مسح</button></div></div></div>';
+    }).join('');
+    if (!rows.length) html += '<div class="empty"><b>مفيش حاجة هنا لسه</b>اضغط «' + cfg.add + '»</div>';
+    $('#view').innerHTML = html;
+    $('#addX').onclick = function () { editRow(cfg, null); };
+    $$('[data-e]').forEach(function (b) { b.onclick = function () { editRow(cfg, rows[Number(b.getAttribute('data-e'))]); }; });
+    $$('[data-d]').forEach(function (b) {
+      b.onclick = async function () {
+        var row = rows[Number(b.getAttribute('data-d'))];
+        if (!await confirmBox('تمسح «' + cfg.titleOf(row) + '»؟')) return;
+        try { await api(cfg.table + '?id=eq.' + row.id, { method: 'DELETE' }); await reload(cfg.table); listView(cfg); toast('اتمسح'); }
+        catch (e) { toast(e.message); }
+      };
+    });
+  }
+
+  function editRow(cfg, row) {
+    tmp.imgs = row && row.image_url ? [row.image_url] : [];
+    openSheet(row ? 'تعديل' : cfg.add, cfg.fields, row || cfg.blank(), async function () {
+      var o = readForm(cfg.fields, row || cfg.blank());
+      var body = cfg.body(o, row || cfg.blank());
+      if (body === false) return false;
+      if (row && row.id) await api(cfg.table + '?id=eq.' + row.id, { method: 'PATCH', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(body) });
+      else await api(cfg.table, { method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(body) });
+      await reload(cfg.table); listView(cfg); toast('اتحفظ');
+      return true;
+    });
+  }
+
+  var REVIEW_CFG = {
+    table: 'reviews', add: 'تقييم جديد', unit: 'تقييم',
+    blank: function () { return { name: '', city: '', body: '', stars: 5, sort_order: 100, hidden: false }; },
+    titleOf: function (r) { return r.name + ' — ' + (r.city || ''); },
+    summary: function (r) { return [r.stars + ' نجوم', r.body, r.hidden ? 'مخفي' : '']; },
+    fields: [
+      { k: 'name', label: 'اسم صاحب التقييم', type: 'text', req: 1 },
+      { k: 'city', label: 'المنطقة / المدينة', type: 'text' },
+      { k: 'body', label: 'نص التقييم', type: 'textarea', rows: 4 },
+      { k: 'stars', label: 'النجوم (1 لـ 5)', type: 'num' },
+      { k: 'sort_order', label: 'الترتيب (رقم)', type: 'num' },
+      { k: 'hidden', label: 'مخفي من الموقع', type: 'check' }
+    ],
+    body: function (o) {
+      if (!o.name) { toast('اكتب الاسم'); return false; }
+      return { name: o.name, city: o.city || '', body: o.body || '', stars: Math.max(1, Math.min(5, Number(o.stars) || 5)), sort_order: Number(o.sort_order) || 100, hidden: !!o.hidden };
+    }
+  };
+
+  var PROMO_CFG = {
+    table: 'promos', add: 'بطاقة جديدة', unit: 'بطاقة',
+    blank: function () { return { small: '', title: '', body: '', href: 'shop.html', image_url: '', sort_order: 100, hidden: false, pink: false }; },
+    titleOf: function (r) { return r.title; },
+    summary: function (r) { return [r.small, r.href, r.hidden ? 'مخفية' : '', r.pink ? 'لون وردي' : '']; },
+    fields: [
+      { k: 'title', label: 'العنوان الكبير', type: 'text', req: 1 },
+      { k: 'small', label: 'السطر الصغير فوق (مثال: عرض الشهر)', type: 'text' },
+      { k: 'body', label: 'الوصف', type: 'textarea', rows: 3 },
+      { k: 'href', label: 'اللينك (مثال: shop.html?cat=choco)', type: 'text' },
+      { k: 'image_url', label: 'الصورة', type: 'images' },
+      { k: 'sort_order', label: 'الترتيب (رقم)', type: 'num' },
+      { k: 'pink', label: 'خليها باللون الوردي', type: 'check' },
+      { k: 'hidden', label: 'مخفية من الموقع', type: 'check' }
+    ],
+    body: function (o) {
+      if (!o.title) { toast('اكتب العنوان'); return false; }
+      return { title: o.title, small: o.small || '', body: o.body || '', href: o.href || 'shop.html', image_url: tmp.imgs[0] || '', sort_order: Number(o.sort_order) || 100, pink: !!o.pink, hidden: !!o.hidden };
+    }
+  };
+
+  var OCC_CFG = {
+    table: 'occasions', add: 'مناسبة جديدة', unit: 'مناسبة',
+    blank: function () { return { name: '', sort_order: 100, hidden: false }; },
+    titleOf: function (r) { return r.name; },
+    summary: function (r) { return [r.hidden ? 'مخفية' : '']; },
+    fields: [
+      { k: 'name', label: 'اسم المناسبة (زي ما هيظهر في فلتر المتجر)', type: 'text', req: 1 },
+      { k: 'sort_order', label: 'الترتيب (رقم)', type: 'num' },
+      { k: 'hidden', label: 'مخفية من الموقع', type: 'check' }
+    ],
+    body: function (o) {
+      if (!o.name) { toast('اكتب اسم المناسبة'); return false; }
+      return { name: o.name, sort_order: Number(o.sort_order) || 100, hidden: !!o.hidden };
+    }
+  };
+
+  function viewReviews() { listView(REVIEW_CFG); }
+  function viewPromos() { listView(PROMO_CFG); }
+  function viewOccasions() { listView(OCC_CFG); }
 
   async function viewOrders() {
     $('#view').innerHTML = '<div class="empty"><b>بنحمّل الطلبات…</b></div>';
@@ -495,14 +1246,16 @@
       '<label class="filebtn" for="fi_' + id + '" style="margin-top:8px">📷 اختار صورة من الموبايل<input id="fi_' + id + '" type="file" accept="image/*" multiple></label>' +
       '<p class="muted" style="margin-top:6px">بتتصغّر لوحدها قبل الرفع. أول صورة هي الصورة الأساسية.</p>';
   }
+  function arrOf(id) { if (id === 'about') { tmp.aboutImgs = tmp.aboutImgs || []; return tmp.aboutImgs; } return tmp.imgs; }
   function paintImgs(id) {
     var box = $('#ib_' + id); if (!box) return;
-    box.innerHTML = tmp.imgs.map(function (u, i) {
+    var arr = arrOf(id) || [];
+    box.innerHTML = arr.map(function (u, i) {
       return '<div style="position:relative"><img src="' + esc(u) + '" style="width:84px;height:104px;object-fit:cover;border-radius:12px;border:1px solid #EADFD2">' +
         '<button type="button" data-rm="' + i + '" style="position:absolute;top:-6px;left:-6px;width:28px;height:28px;border-radius:50%;border:0;background:#B23A2E;color:#fff;font-weight:700">✕</button></div>';
     }).join('') || '<span class="muted">مفيش صور لسه</span>';
     $$('[data-rm]', box).forEach(function (b) {
-      b.onclick = function () { tmp.imgs.splice(Number(b.getAttribute('data-rm')), 1); paintImgs(id); };
+      b.onclick = function () { arr.splice(Number(b.getAttribute('data-rm')), 1); paintImgs(id); };
     });
   }
   function bindImgBlock(id) {
@@ -513,7 +1266,8 @@
       if (!files.length) return;
       toast('بنرفع الصور…');
       try {
-        for (var i = 0; i < files.length; i++) tmp.imgs.push(await upload(files[i]));
+        var arr = arrOf(id);
+        for (var i = 0; i < files.length; i++) arr.push(await upload(files[i]));
         paintImgs(id); toast('الصور اترفعت');
       } catch (e) { toast(e.message); }
       input.value = '';
@@ -568,7 +1322,7 @@
   };
 
   /* ---------------- router ---------------- */
-  var VIEWS = { products: viewProducts, cats: viewCats, slides: viewSlides, announce: viewAnnounce, offers: viewOffers, ship: viewShip, shop: viewShop, texts: viewTexts, orders: viewOrders };
+  var VIEWS = { products: viewProducts, cats: viewCats, slides: viewSlides, promos: viewPromos, reviews: viewReviews, occasions: viewOccasions, announce: viewAnnounce, offers: viewOffers, ship: viewShip, shop: viewShop, texts: viewTexts, orders: viewOrders };
   function go(tab) {
     TAB = tab;
     $$('#tabs button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-tab') === tab); });

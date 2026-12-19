@@ -117,19 +117,40 @@
     }).join('');
   }
 
+  function applyReviews(rows) {
+    if (!rows || !rows.length) return;
+    R.reviews = rows.filter(function (r) { return !r.hidden; }).map(function (r) {
+      return { n: r.name || '', c: r.city || '', t: r.body || '', s: Math.max(1, Math.min(5, num(r.stars) || 5)) };
+    });
+  }
+  function applyOccasions(rows) {
+    if (!rows) return;
+    var list = rows.filter(function (o) { return !o.hidden; }).map(function (o) { return o.name; }).filter(Boolean);
+    if (list.length) R.occasions = list;
+  }
+  function applyPromoRows(rows) {
+    R.promoRows = (rows || []).filter(function (p) { return !p.hidden; });
+  }
+
   window.RIMZO_READY = Promise.all([
     get('categories?select=*&order=sort_order.asc,id.asc'),
     get('products?select=*&order=sort_order.asc,id.asc'),
     get('slides?select=*&order=sort_order.asc,id.asc'),
     get('offers?select=*&order=sort_order.asc,id.asc'),
     get('shipping?select=*&order=sort_order.asc,id.asc'),
-    get('settings?select=*')
+    get('settings?select=*'),
+    get('reviews?select=*&order=sort_order.asc,id.asc'),
+    get('promos?select=*&order=sort_order.asc,id.asc'),
+    get('occasions?select=*&order=sort_order.asc,id.asc')
   ]).then(function (res) {
     bind();
     applyCats(res[0]);
     applyProducts(res[1]);
     applySettings(res[5]);
     applyZones(res[4]);
+    applyReviews(res[6]);
+    applyOccasions(res[8]);
+    applyPromoRows(res[7]);
     applyOffers(res[3]);
     renderSlides(res[2]);
     window.RIMZO_LIVE = 1;
@@ -144,6 +165,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (el) {
       var v = T[el.getAttribute('data-t')];
       if (v == null || v === '') return;
+      if (el.tagName === 'TITLE') { document.title = v; return; }
       if (el.querySelector('svg')) {
         for (var i = 0; i < el.childNodes.length; i++) {
           var n = el.childNodes[i];
@@ -191,6 +213,18 @@
   function applyPromos() {
     var box = document.getElementById('homePromos');
     if (!box || !window.RIMZO_LIVE) return;
+    var rows = R.promoRows || [];
+    if (rows.length) {
+      box.innerHTML = rows.slice(0, 3).map(function (p, i) {
+        var src = img(p.image_url, 'm'), ss = imgset(p.image_url, 'm', 800, 'w', 1200);
+        return '<a class="promo' + (p.pink || i === 1 ? ' promo--pink' : '') + '" href="' + esc(p.href || 'shop.html') + '">' +
+          (src ? '<img src="' + esc(src) + '"' + (ss ? ' srcset="' + ss + '"' : '') + ' sizes="100vw" alt="' + esc(p.title) + '" loading="lazy" decoding="async" width="1200" height="686">' : '') +
+          '<div class="promo-in">' + (p.small ? '<small>' + esc(p.small) + '</small>' : '') +
+          '<h3>' + esc(p.title) + '</h3>' + (p.body ? '<p>' + esc(p.body) + '</p>' : '') +
+          '<span class="btn btn--sm' + (p.pink || i === 1 ? ' btn--light' : '') + '">' + esc(p.btn || 'شوف العرض') + '</span></div></a>';
+      }).join('');
+      return;
+    }
     var pr = R.promos || [];
     if (!pr.length) return; /* مفيش عروض: نسيب عرض الموقع الأصلي زي ما هو */
     box.innerHTML = pr.slice(0, 2).map(function (p) {
@@ -201,13 +235,39 @@
     }).join('');
   }
 
+  /* شريط الإعلانات فوق: كل سطر من الإعدادات */
+  function applyBar() {
+    var bar = document.querySelector('.bar');
+    if (R.announceOn === false) { if (bar) bar.style.display = 'none'; return; }
+    var track = document.getElementById('barTrack');
+    if (!track || !window.RIMZO_LIVE) return;
+    var items = R.announce || [];
+    if (!items.length) { if (bar) bar.style.display = 'none'; return; }
+    track.innerHTML = items.map(function (t) { return '<span><i>✦</i>' + esc(t) + '</span>'; }).join('');
+  }
+
+  /* صور الصفحات من الإعدادات: data-img="img.about" */
+  function applyImgs() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-img]'), function (el) {
+      var v = S[el.getAttribute('data-img')];
+      if (!v) return;
+      var src = isURL(v) ? v : 'assets/img/' + v + (el.tagName === 'IMG' ? '-w.webp' : '');
+      if (el.tagName === 'IMG') {
+        var ss = isURL(v) ? '' : img(v, 'm') + ' 800w, ' + img(v, 'w') + ' 1200w';
+        el.setAttribute('src', src);
+        if (ss) el.setAttribute('srcset', ss);
+      } else { el.style.backgroundImage = 'url(' + src + ')'; }
+    });
+  }
+
   window.RIMZO_AFTER = function () {
     bind();
     applyTexts();
     applyBrand();
     applyNav();
+    applyBar();
+    applyImgs();
     applyPromos();
-    if (R.announceOn === false) { var bar = document.querySelector('.bar'); if (bar) bar.style.display = 'none'; }
   };
 
   /* الطلبات بتتحفظ في قاعدة البيانات كمان */
