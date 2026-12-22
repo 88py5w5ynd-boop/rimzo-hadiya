@@ -1271,27 +1271,63 @@
   function viewOccasions() { listView(OCC_CFG); }
 
   async function viewOrders() {
+    var CFG = window.RIMZO_CONFIG || {};
+    var tbl = CFG.ORDERS_TABLE || 'store_orders';
     $('#view').innerHTML = '<div class="empty"><b>بنحمّل الطلبات…</b></div>';
-    try { DB.orders = await api('orders?select=*&order=created_at.desc&limit=100') || []; }
-    catch (e) { $('#view').innerHTML = '<div class="empty"><b>مش قادر أجيب الطلبات</b>' + esc(e.message) + '</div>'; return; }
+    var rows = null, used = tbl, err1 = null;
+    var code = storeCode();
+    if (code) {
+      try {
+        var res = await adminRpc('store_admin_orders', { passcode: code, max_rows: 100 });
+        if (res && res.ok === true) { rows = res.orders || []; used = 'rpc'; }
+        else { err1 = new Error(res && res.error === 'bad_passcode' ? 'كود الدخول غلط' : 'مش قادر أجيب الطلبات'); }
+      } catch (e) { err1 = e; }
+    }
+    if (rows === null) {
+      try { rows = await api(tbl + '?select=*&order=created_at.desc&limit=100') || []; }
+      catch (e) {
+        err1 = err1 || e;
+        try { rows = await api('orders?select=*&order=created_at.desc&limit=100') || []; used = 'orders'; }
+        catch (e2) { rows = null; }
+      }
+    }
+    if (rows === null) {
+      $('#view').innerHTML = '<div class="empty"><b>مش قادر أجيب الطلبات</b>' + esc(err1 ? err1.message : '') +
+        '<br><br>لو الجدول لسه مش موجود، شغّل ملف <b>supabase-store-setup.sql</b> في Supabase مرة واحدة.</div>';
+      return;
+    }
+    DB.orders = rows;
     if (!DB.orders.length) { $('#view').innerHTML = '<div class="empty"><b>مفيش طلبات لسه</b>أول ما حد يطلب من الموقع هيظهر هنا.</div>'; return; }
     $('#view').innerHTML = DB.orders.map(function (o) {
+      /* store_orders الجديد: customer jsonb — وجدول orders القديم: أعمدة مسطحة */
+      var c = o.customer && typeof o.customer === 'object' ? o.customer : o;
       var items = Array.isArray(o.items) ? o.items.map(function (i) {
         var pr = DB.products.filter(function (x) { return x.id === i.pid; })[0];
         return (pr ? pr.name : (i.name || i.pid || '')) + ' ×' + (i.qty || 1);
       }).join(' · ') : '';
+      var st = o.status || 'new';
+      var stTxt = st === 'done' ? 'اتنفذ' : (st === 'new' ? 'جديد' : st);
       return '<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b>' + esc(o.id) + '</b><span class="pill">' + esc(new Date(o.created_at).toLocaleString('en-GB')) + '</span></div>' +
-        '<div class="oitems">' + esc(o.sender) + ' → ' + esc(o.recipient) + ' · ' + esc(o.governorate) + ' · ' + esc(o.phone) + '</div>' +
+        '<div class="oitems">' + esc(c.sender) + ' → ' + esc(c.recipient) + ' · ' + esc(c.governorate) + ' · ' + esc(c.phone) + '</div>' +
         '<div class="oitems">' + esc(items) + '</div>' +
         '<div class="orow"><span>الإجمالي</span><b>' + money(o.total) + ' ج.م</b></div>' +
-        '<div class="orow"><span>الدفع</span><span>' + esc(o.pay) + '</span></div>' +
-        (o.note ? '<div class="oitems">ملاحظات: ' + esc(o.note) + '</div>' : '') +
-        '<div class="ccard-acts"><a class="btn btn--sm btn--ghost" href="https://wa.me/' + String(o.phone || '').replace(/\D/g, '') + '" target="_blank" rel="noopener">واتساب العميل</a>' +
+        '<div class="orow"><span>الدفع</span><span>' + esc(c.pay) + '</span></div>' +
+        '<div class="orow"><span>الحالة</span><span class="pill' + (st === 'done' ? ' pill--deal' : '') + '">' + esc(stTxt) + '</span></div>' +
+        (c.note ? '<div class="oitems">ملاحظات: ' + esc(c.note) + '</div>' : '') +
+        '<div class="ccard-acts"><a class="btn btn--sm btn--ghost" href="https://wa.me/' + String(c.phone || '').replace(/\D/g, '') + '" target="_blank" rel="noopener">واتساب العميل</a>' +
         '<button class="btn btn--sm" data-st="' + esc(o.id) + '" type="button">تم التنفيذ</button></div></div>';
     }).join('');
     $$('[data-st]').forEach(function (b) {
       b.onclick = async function () {
-        try { await api('orders?id=eq.' + encodeURIComponent(b.getAttribute('data-st')), { method: 'PATCH', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ status: 'done' }) }); toast('اتعلم كمنفذ'); viewOrders(); }
+        try {
+          if (used === 'rpc') {
+            var rr = await adminRpc('store_admin_set_order_status', { passcode: storeCode(), order_id: b.getAttribute('data-st'), new_status: 'done' });
+            if (!rr || rr.ok !== true) throw new Error('مش قادر أعدّل الطلب');
+          } else {
+            await api(used + '?id=eq.' + encodeURIComponent(b.getAttribute('data-st')), { method: 'PATCH', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ status: 'done' }) });
+          }
+          toast('اتعلم كمنفذ'); viewOrders();
+        }
         catch (e) { toast(e.message); }
       };
     });
@@ -1378,8 +1414,140 @@
     finally { btn.disabled = false; }
   };
 
+
+  /* ---------------- المخزون ---------------- */
+  var STQ = { q: '', low: false };
+
+  function stState(cur, LOW) {
+    if (cur === null) return { t: 'مش متتبَّع', c: '' };
+    if (cur <= 0) return { t: 'خلصان', c: ' stk--out' };
+    if (cur <= LOW) return { t: 'قرب يخلص', c: ' stk--low' };
+    return { t: 'متاح', c: '' };
+  }
+
+  function stRow(p) {
+    var SS = window.StockStore;
+    var cur = SS.get(p.id);
+    var lim = SS.lowOf(p.id);
+    var st = stState(cur, lim);
+    var live = SS.mode === 'supabase';
+    return '<div class="stk-row' + st.c + '">' +
+      '<img class="stk-img" src="' + esc(thumb(p.images && p.images[0] || p.image_url)) + '" alt="">' +
+      '<div class="stk-main"><b>' + esc(p.name) + '</b><span>' + esc(catName(p.category_id) || 'بدون قسم') + '</span></div>' +
+      '<span class="pill' + (cur !== null && cur <= 0 ? ' pill--off' : '') + '">' + st.t + '</span>' +
+      '<div class="stk-edit">' +
+        '<button class="btn btn--sm btn--ghost" type="button" data-stk="-1" data-id="' + esc(p.id) + '">−</button>' +
+        '<input class="stk-in" id="stk-' + esc(p.id) + '" data-id="' + esc(p.id) + '" type="number" min="0" step="1" inputmode="numeric" value="' + (cur === null ? '' : cur) + '" placeholder="—">' +
+        '<button class="btn btn--sm btn--ghost" type="button" data-stk="1" data-id="' + esc(p.id) + '">+</button>' +
+        (live ? '<label class="stk-low" title="لما الكمية توصل للرقم ده بيتسجل تنبيه"><span>تنبيه</span>' +
+          '<input class="stk-in stk-in--low" id="stklow-' + esc(p.id) + '" type="number" min="0" step="1" inputmode="numeric" value="' + lim + '"></label>' : '') +
+        '<button class="btn btn--sm" type="button" data-stksave="' + esc(p.id) + '">حفظ</button>' +
+      '</div></div>';
+  }
+
+  async function viewStock() {
+    var host = $('#view');
+    var SS = window.StockStore;
+    if (!SS) {
+      host.innerHTML = '<div class="empty"><b>طبقة المخزون مش محمّلة</b>اتأكد إن assets/js/config.js و assets/js/stock.js متضافين في admin.html قبل admin.js</div>';
+      return;
+    }
+    host.innerHTML = '<div class="empty"><b>لحظة…</b>بنجيب الكميات من قاعدة البيانات</div>';
+    await loadPublicProducts();
+    try { await SS.ready; await SS.refresh(); } catch (e) {}
+
+    var live = SS.mode === 'supabase';
+    var banner = live
+      ? '<div class="note stk-live">متصل بقاعدة البيانات (Supabase) — أي تعديل هنا بيتحفظ للكل على طول.</div>'
+      : '<div class="note stk-local">شغّال بالوضع المحلي (المتصفح) — التعديلات مش هتظهر للزوار. السبب: ' + esc(SS.reason || 'مفيش اتصال') + '</div>';
+
+    var q = (STQ.q || '').trim();
+    var stats = { ok: 0, low: 0, out: 0, none: 0 };
+    DB.products.forEach(function (p) {
+      var c = SS.get(p.id);
+      if (c === null) stats.none++;
+      else if (c <= 0) stats.out++;
+      else if (c <= SS.lowOf(p.id)) stats.low++;
+      else stats.ok++;
+    });
+    var list = DB.products.filter(function (p) {
+      if (q && (p.name + ' ' + (p.category_id || '')).indexOf(q) < 0) return false;
+      if (!STQ.low) return true;
+      var c = SS.get(p.id);
+      return c !== null && c <= SS.lowOf(p.id);
+    });
+
+    host.innerHTML = banner +
+      '<div class="stk-stats">' +
+        '<span class="pill pill--deal">متاح: ' + stats.ok + '</span>' +
+        '<span class="pill">قرب يخلص: ' + stats.low + '</span>' +
+        '<span class="pill pill--off">خلصان: ' + stats.out + '</span>' +
+        (stats.none ? '<span class="pill">مش متتبَّع: ' + stats.none + '</span>' : '') +
+      '</div>' +
+      '<div class="bar-row">' +
+        '<input class="search" id="stq" type="search" placeholder="دوّر على منتج" value="' + esc(q) + '">' +
+        '<button class="btn btn--ghost" id="stlow" type="button">' + (STQ.low ? 'كل المنتجات' : 'اللي قرب يخلص بس') + '</button>' +
+      '</div>' +
+      '<p class="muted" style="margin:0 0 10px">' + list.length + ' منتج · الحقل الفاضي معناه المنتج مش متتبَّع (مفتوح للبيع من غير حد)</p>' +
+      (list.length ? list.map(stRow).join('') : '<div class="empty"><b>مفيش نتايج</b>جرّب بحث تاني</div>');
+
+    function saveRow(id, inp, lowInp) {
+      if (!inp) return;
+      if (inp.value === '' || !isFinite(Number(inp.value))) { toast('اكتب كمية صحيحة'); return; }
+      var val = Math.max(0, Math.round(Number(inp.value)));
+      var low = lowInp && lowInp.value !== '' && isFinite(Number(lowInp.value)) ? Math.max(0, Math.round(Number(lowInp.value))) : null;
+      inp.disabled = true;
+      var code = storeCode();
+      var save = (SS.mode === 'supabase' && code)
+        ? adminRpc('store_admin_set_stock', { passcode: code, product_id: id, stock: val, low_stock_at: low }).then(function (res) {
+            if (!res || res.ok !== true) throw new Error(res && res.error === 'bad_passcode' ? 'كود الدخول غلط' : 'الحفظ فشل');
+            return res.stock;
+          })
+        : SS.set(id, val, { token: (sess() || {}).access_token, low: low });
+      save.then(function (q2) {
+        toast('اتحفظ: ' + q2);
+        var p = DB.products.filter(function (x) { return x.id === id; })[0];
+        SS.notifyLowStock([{ id: id, name: p ? p.name : '', stock: q2, low: low == null ? undefined : low }]);
+        viewStock();
+      }).catch(function (err) {
+        toast(err && err.message ? err.message : 'حفظ فشل');
+        inp.disabled = false;
+      });
+    }
+
+    host.oninput = function (e) {
+      if (e.target && e.target.id === 'stq') {
+        STQ.q = e.target.value;
+        viewStock();
+        var el = $('#stq');
+        if (el) { el.focus(); }
+      }
+    };
+
+    host.onclick = function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var step = t.closest('[data-stk]');
+      if (step) {
+        var id = step.getAttribute('data-id');
+        var inp = document.getElementById('stk-' + id);
+        if (!inp) return;
+        var cur = inp.value === '' ? (SS.get(id) === null ? 0 : SS.get(id)) : Number(inp.value);
+        inp.value = Math.max(0, (isFinite(cur) ? cur : 0) + Number(step.getAttribute('data-stk')));
+        return;
+      }
+      var sv = t.closest('[data-stksave]');
+      if (sv) {
+        var sid = sv.getAttribute('data-stksave');
+        saveRow(sid, document.getElementById('stk-' + sid), document.getElementById('stklow-' + sid));
+        return;
+      }
+      if (t.id === 'stlow') { STQ.low = !STQ.low; viewStock(); }
+    };
+  }
+
   /* ---------------- router ---------------- */
-  var VIEWS = { products: viewProducts, cats: viewCats, slides: viewSlides, promos: viewPromos, reviews: viewReviews, occasions: viewOccasions, announce: viewAnnounce, offers: viewOffers, ship: viewShip, shop: viewShop, texts: viewTexts, orders: viewOrders };
+  var VIEWS = { stock: viewStock, products: viewProducts, cats: viewCats, slides: viewSlides, promos: viewPromos, reviews: viewReviews, occasions: viewOccasions, announce: viewAnnounce, offers: viewOffers, ship: viewShip, shop: viewShop, texts: viewTexts, orders: viewOrders };
   function go(tab) {
     TAB = tab;
     $$('#tabs button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-tab') === tab); });
@@ -1390,9 +1558,75 @@
   /* ---------------- boot ---------------- */
   async function enter() {
     $('#gate').hidden = true; $('#app').hidden = false;
-    try { await loadAll(); go(TAB); }
-    catch (e) { toast(e.message); if (/تدخل/.test(e.message)) { clearSess(); $('#gate').hidden = false; $('#app').hidden = true; } }
+    /* البيانات بتتقرا لو فيه جلسة Supabase؛ تاب المخزون بيجيب المنتجات بنفسه */
+    if (sess() && sess().access_token) {
+      try { await loadAll(); } catch (e) { toast(e.message); }
+    }
+    go(TAB);
   }
+
+  /* ---------------- كود الدخول السري ---------------- */
+  var CODE_KEY = 'rimzo_admin_code';
+  function storeCode() { try { return sessionStorage.getItem(CODE_KEY) || ''; } catch (e) { return ''; } }
+  function setStoreCode(v) { try { sessionStorage.setItem(CODE_KEY, v || ''); } catch (e) {} }
+  function clearStoreCode() { try { sessionStorage.removeItem(CODE_KEY); } catch (e) {} }
+
+  async function checkPasscode(code) {
+    var CFG = window.RIMZO_CONFIG || {};
+    var base = String(CFG.SUPABASE_URL || '').replace(/\/+$/, '');
+    var key = CFG.SUPABASE_ANON_KEY || '';
+    var r = await fetch(base + '/rest/v1/rpc/store_admin_login', {
+      method: 'POST',
+      headers: { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ passcode: code })
+    });
+    if (!r.ok) throw new Error('مش قادر أوصل لقاعدة البيانات (' + r.status + ')');
+    var ok = await r.json();
+    return ok === true;
+  }
+
+  async function loadPublicProducts() {
+    if (DB.products && DB.products.length) return;
+    var CFG = window.RIMZO_CONFIG || {};
+    var base = String(CFG.SUPABASE_URL || '').replace(/\/+$/, '');
+    var key = CFG.SUPABASE_ANON_KEY || '';
+    try {
+      var r = await fetch(base + '/rest/v1/products?select=*&order=sort_order.asc,id.asc', { headers: { apikey: key, Authorization: 'Bearer ' + key } });
+      if (r.ok) DB.products = await r.json() || [];
+    } catch (e) {}
+    if (!DB.products) DB.products = [];
+    if (!DB.categories) DB.categories = [];
+  }
+
+  async function adminRpc(fn, body) {
+    var CFG = window.RIMZO_CONFIG || {};
+    var base = String(CFG.SUPABASE_URL || '').replace(/\/+$/, '');
+    var key = CFG.SUPABASE_ANON_KEY || '';
+    var r = await fetch(base + '/rest/v1/rpc/' + fn, {
+      method: 'POST',
+      headers: { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body || {})
+    });
+    if (!r.ok) throw new Error('خطأ ' + r.status + ': ' + (await r.text()).slice(0, 120));
+    return r.json();
+  }
+  var codeForm = $('#codeForm');
+  if (codeForm) codeForm.onsubmit = async function (e) {
+    e.preventDefault();
+    var code = $('#code').value.trim();
+    if (!code) { $('#gateErr').textContent = 'اكتب كود الدخول'; return; }
+    var btn = $('#codeBtn');
+    btn.disabled = true; $('#gateErr').textContent = '';
+    try {
+      var ok = await checkPasscode(code);
+      if (!ok) { $('#gateErr').textContent = 'الكود غلط'; return; }
+      setStoreCode(code);
+      await enter();
+    } catch (err) {
+      $('#gateErr').textContent = err.message;
+    } finally { btn.disabled = false; }
+  };
+
   $('#gateForm').onsubmit = async function (e) {
     e.preventDefault();
     var pw = $('#pw').value;
@@ -1402,9 +1636,10 @@
     catch (err) { $('#gateErr').textContent = /Invalid|invalid|credentials/i.test(err.message) ? 'كلمة السر غلط' : err.message; }
     finally { $('#gateBtn').disabled = false; }
   };
-  $('#logout').onclick = function () { clearSess(); location.reload(); };
+  $('#logout').onclick = function () { clearSess(); clearStoreCode(); location.reload(); };
   $$('#tabs button').forEach(function (b) { b.onclick = function () { go(b.getAttribute('data-tab')); }; });
 
-  if (sess() && sess().access_token) enter();
+  if (storeCode()) enter();
+  else if (sess() && sess().access_token) enter();
   else { $('#gate').hidden = false; }
 })();

@@ -1,0 +1,109 @@
+/* =========================================================
+   رمزو — ستايل المخزون (stock.css)
+   بيتحمّل بعد الستايل الأساسي، ومش بيلمس أي كلاس قديم.
+   ========================================================= */
+
+/* ---------- بطاقة المنتج ---------- */
+.card--out {
+  opacity: .58;
+}
+
+.card--out .card-media img {
+  filter: grayscale(.35);
+}
+
+.card--out:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* شارة المخزون بتقعد تحت في الصورة عشان ماتتعارضش مع شارة الخصم */
+.card-media .badge--out,
+.card-media .badge--low {
+  top: auto;
+  bottom: 10px;
+}
+
+.badge--out {
+  background: #8A4A38;
+}
+
+.badge--low {
+  background: var(--copper);
+}
+
+.card-add[disabled],
+.card-add[disabled]:hover {
+  background: #D6CCBF;
+  color: #5F564D;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* زرار «أضف للسلة» في صفحة المنتج لما يخلص */
+.buy-row .btn[disabled],
+.sticky-buy .btn[disabled] {
+  background: #D6CCBF;
+  color: #5F564D;
+  opacity: 1;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+/* ---------- صفحة المنتج ---------- */
+.pdp-stock {
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.pdp-stock--low {
+  color: var(--copper-2);
+}
+
+.pdp-stock--out {
+  color: #8A4A38;
+  font-weight: 800;
+}
+
+/* ---------- السلة ---------- */
+.st-warn {
+  margin-top: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #8A4A38;
+  background: #FBEDE8;
+  border: 1px solid #EDD3CA;
+  border-radius: 10px;
+  padding: 6px 10px;
+  display: inline-block;
+}
+
+.notice--err {
+  background: #FBEDE8;
+  border-color: #EDD3CA;
+  color: #8A4A38;
+  font-weight: 700;
+  line-height: 1.9;
+}
+
+/* ---------- المتجر: فلتر «المتاح بس» ---------- */
+.btn--on {
+  background: var(--olive);
+  border-color: var(--olive);
+  color: #fff;
+}
+
+/* ---------- الموبايل ---------- */
+@media (max-width: 760px) {
+  .card-media .badge--out,
+  .card-media .badge--low {
+    font-size: 10.5px;
+    padding: 3px 7px;
+    bottom: 8px;
+  }
+
+  .st-warn {
+    font-size: 11.5px;
+    padding: 5px 8px;
+  }
+}

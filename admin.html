@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#FBF6EF">
 <title>لوحة الإدارة | رمزو</title>
 <link rel="icon" href="assets/favicon.svg">
-<link rel="stylesheet" href="assets/css/admin.css?v=8">
+<link rel="stylesheet" href="assets/css/admin.css?v=9">
 </head>
 <body>
 
@@ -16,13 +16,21 @@
   <div class="gate-card">
     <div class="gate-mark">ر</div>
     <h1>لوحة الإدارة</h1>
-    <p class="sub">اكتب كلمة السر عشان تعدّل كل حاجة في الموقع.</p>
-    <form id="gateForm" novalidate>
-      <label for="pw">كلمة السر</label>
-      <input id="pw" type="password" inputmode="text" autocomplete="current-password" enterkeyhint="go" placeholder="••••••••">
+    <p class="sub">اكتب كود الدخول عشان تدير المخزون والطلبات.</p>
+    <form id="codeForm" novalidate>
+      <label for="code">كود الدخول</label>
+      <input id="code" type="password" inputmode="text" autocomplete="current-password" enterkeyhint="go" placeholder="••••••••••">
       <p class="err" id="gateErr" role="alert"></p>
-      <button class="btn btn--block" type="submit" id="gateBtn">دخول</button>
+      <button class="btn btn--block" type="submit" id="codeBtn">دخول</button>
     </form>
+    <details class="gate-more">
+      <summary>دخول بإيميل Supabase (لتعديل المنتجات والأقسام)</summary>
+      <form id="gateForm" novalidate>
+        <label for="pw">كلمة سر الحساب</label>
+        <input id="pw" type="password" inputmode="text" autocomplete="current-password" enterkeyhint="go" placeholder="••••••••">
+        <button class="btn btn--ghost btn--block" type="submit" id="gateBtn">دخول بالحساب</button>
+      </form>
+    </details>
     <a class="link-back" href="index.html">رجوع للموقع</a>
   </div>
 </section>
@@ -38,6 +46,7 @@
     </div>
     <nav class="tabs" id="tabs" aria-label="أقسام اللوحة">
       <button type="button" data-tab="products" class="on">المنتجات</button>
+      <button type="button" data-tab="stock">المخزون</button>
       <button type="button" data-tab="cats">الأقسام</button>
       <button type="button" data-tab="slides">السلايدر</button>
       <button type="button" data-tab="promos">بطاقات الرئيسية</button>
@@ -68,6 +77,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="confirmHost"></div>
 
-<script src="assets/js/admin.js?v=8" defer></script>
+<script src="assets/js/config.js?v=1" defer></script>
+<script src="assets/js/stock.js?v=1" defer></script>
+<script src="assets/js/admin.js?v=9" defer></script>
 </body>
 </html>

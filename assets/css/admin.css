@@ -128,3 +128,30 @@ main{padding:14px 0 90px}
 .search{width:100%;height:46px;border-radius:12px;border:1.5px solid var(--line);background:#fff;padding:0 12px;font:inherit;font-size:15px;margin-bottom:10px}
 .tgrp{font-size:15px;margin:20px 0 6px;padding:8px 10px;background:var(--cream-2);border-radius:10px;color:var(--copper-2)}
 .tlbl{font-size:13px;color:var(--muted);display:block;margin:10px 0 4px;line-height:1.5}
+
+/* ================= تاب المخزون ================= */
+.stk-stats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.stk-live{background:#E8F1E6;color:#2F6B45}
+.stk-local{background:#FBEDE8;color:#8A4A38}
+.stk-row{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:9px 10px;margin-bottom:9px;flex-wrap:wrap}
+.stk-row.stk--out{border-color:#E7C7C2;background:#FFF8F6}
+.stk-row.stk--low{border-color:#EAD3BE}
+.stk-img{width:46px;height:58px;border-radius:9px;object-fit:cover;background:var(--cream-2);flex:0 0 auto}
+.stk-main{flex:1 1 140px;min-width:110px;display:flex;flex-direction:column}
+.stk-main b{font-size:14.5px;line-height:1.35}
+.stk-main span{font-size:12px;color:var(--muted)}
+.stk-edit{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+.stk-edit .btn{min-height:40px;padding:0 10px;font-size:14px}
+.stk-in{width:74px;min-height:40px;padding:0 8px;text-align:center;font-weight:700;font-size:15px}
+.stk-row.stk--out .stk-in{border-color:#E7C7C2}
+@media(max-width:520px){
+  .stk-main{flex:1 1 100%;order:2}
+  .stk-img{order:1}
+  .stk-row>.pill{order:3}
+  .stk-edit{order:4;flex:1 1 100%;justify-content:flex-end}
+  .stk-in{flex:0 0 84px}
+}
+
+.stk-low{display:flex;align-items:center;gap:4px;margin:0;font-size:11.5px;color:var(--muted);font-weight:700;white-space:nowrap}
+.stk-low span{line-height:1}
+.stk-in--low{width:54px;min-height:40px;padding:0 4px;font-size:14px;text-align:center}

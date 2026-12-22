@@ -298,15 +298,25 @@
     document.addEventListener('click', function () { setTimeout(applyUi, 30); }, true);
   };
 
-  /* الطلبات بتتحفظ في قاعدة البيانات كمان */
+  /* الطلبات بتتحفظ في قاعدة البيانات كمان (جدول store_orders) */
   window.RIMZO_SEND_ORDER = function (o) {
     if (!o || !window.RIMZO_LIVE) return;
+    var C = window.RIMZO_CONFIG || {};
+    var table = C.ORDERS_TABLE || 'store_orders';
+    var base = String(C.SUPABASE_URL || SUPA).replace(/\/+$/, '');
     var row = {
-      id: o.id, sender: o.sender, sender_phone: o.senderPhone, recipient: o.name, phone: o.phone,
-      governorate: o.zone, address: o.addr, delivery_date: o.date || null, pay: o.pay, note: o.note,
-      items: o.items, subtotal: o.subtotal, fee: o.fee, total: o.total
+      id: o.id,
+      customer: {
+        sender: o.sender, sender_phone: o.senderPhone,
+        recipient: o.name, phone: o.phone,
+        governorate: o.zone, address: o.addr,
+        delivery_date: o.date || null, pay: o.pay, note: o.note || ''
+      },
+      items: o.items,
+      total: o.total,
+      status: 'new'
     };
-    fetch(SUPA + '/rest/v1/orders', {
+    fetch(base + '/rest/v1/' + table, {
       method: 'POST',
       headers: Object.assign({ 'Content-Type': 'application/json', Prefer: 'return=minimal' }, H),
       body: JSON.stringify(row)
