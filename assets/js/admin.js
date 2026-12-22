@@ -1286,7 +1286,8 @@
 
     if (rows === null) {
       $('#view').innerHTML = '<div class="empty"><b>مش قادر أجيب الطلبات</b>' + esc(err1 ? err1.message : '') +
-        '<br><br>اتأكد إن ملف <b>supabase-store-setup.sql</b> اتشغّل على المشروع.</div>';
+        '<br><br><button class="btn btn--sm" id="ordRetry" type="button">جرّب تاني</button></div>';
+      var rb = $('#ordRetry'); if (rb) rb.onclick = function () { viewOrders(); };
       return;
     }
     DB.orders = rows;
@@ -1607,9 +1608,37 @@
 
   /* ---------------- كود الدخول السري ---------------- */
   var CODE_KEY = 'rimzo_admin_code';
-  function storeCode() { try { return sessionStorage.getItem(CODE_KEY) || ''; } catch (e) { return ''; } }
-  function setStoreCode(v) { try { sessionStorage.setItem(CODE_KEY, v || ''); } catch (e) {} }
-  function clearStoreCode() { try { sessionStorage.removeItem(CODE_KEY); } catch (e) {} }
+  /* الكود بيتحفظ في الذاكرة الأول، وبعدين sessionStorage، ولو المتصفح مانعها
+     (زي متصفح تليجرام أو الوضع الخاص) بنلجأ لـ localStorage — قبل كده كان
+     الكود بيضيع وكل طلب بيتبعت فاضي فيرجّع «كود الدخول غلط». */
+  var MEM_CODE = '';
+  function storeCode() {
+    if (MEM_CODE) return MEM_CODE;
+    var v = '';
+    try { v = sessionStorage.getItem(CODE_KEY) || ''; } catch (e) {}
+    if (!v) { try { v = localStorage.getItem(CODE_KEY) || ''; } catch (e) {} }
+    MEM_CODE = v;
+    return v;
+  }
+  function setStoreCode(v) {
+    MEM_CODE = v || '';
+    try { sessionStorage.setItem(CODE_KEY, v || ''); }
+    catch (e) { try { localStorage.setItem(CODE_KEY, v || ''); } catch (e2) {} }
+  }
+  function clearStoreCode() {
+    MEM_CODE = '';
+    try { sessionStorage.removeItem(CODE_KEY); } catch (e) {}
+    try { localStorage.removeItem(CODE_KEY); } catch (e) {}
+  }
+  /* لو الكود بقى مش مقبول: نرجّعه لشاشة الدخول بدل رسالة مضللة عن ملف SQL */
+  function backToGate(msg) {
+    clearStoreCode();
+    var app = $('#app'), gate = $('#gate');
+    if (app) app.hidden = true;
+    if (gate) gate.hidden = false;
+    var err = $('#gateErr'); if (err) err.textContent = msg || '';
+    var c = $('#code'); if (c) { c.value = ''; try { c.focus(); } catch (e) {} }
+  }
 
   async function checkPasscode(code) {
     var CFG = window.RIMZO_CONFIG || {};
@@ -1648,7 +1677,9 @@
       body: JSON.stringify(body || {})
     });
     if (!r.ok) throw new Error('خطأ ' + r.status + ': ' + (await r.text()).slice(0, 120));
-    return r.json();
+    var out = await r.json();
+    if (out && out.error === 'bad_passcode') backToGate('اكتب كود الدخول تاني');
+    return out;
   }
   var codeForm = $('#codeForm');
   if (codeForm) codeForm.onsubmit = async function (e) {
