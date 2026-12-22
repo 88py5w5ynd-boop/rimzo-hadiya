@@ -736,25 +736,58 @@
     setSess(normSess(j));
   }
   async function refresh() {
-    var s = sess(); if (!s || !s.refresh_token) throw new Error('لازم تدخل تاني');
+    var s = sess(); if (!s || !s.refresh_token) throw new Error('الدخول انتهى — اكتب كود الدخول تاني');
     var r = await fetch(SUPA + '/auth/v1/token?grant_type=refresh_token', {
       method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' },
       body: JSON.stringify({ refresh_token: s.refresh_token })
     });
     var j = await r.json().catch(function () { return {}; });
-    if (!r.ok) { clearSess(); throw new Error('لازم تدخل تاني'); }
+    if (!r.ok) { clearSess(); throw new Error('الدخول انتهى — اكتب كود الدخول تاني'); }
     setSess(normSess(j));
   }
+  /* قراءة عامة من الجداول (مسموحة للزوار) */
+  async function pubGet(path) {
+    var CFG = window.RIMZO_CONFIG || {};
+    var base = String(CFG.SUPABASE_URL || '').replace(/\/+$/, '');
+    var key = CFG.SUPABASE_ANON_KEY || '';
+    var r = await fetch(base + '/rest/v1/' + path, { headers: { apikey: key, Authorization: 'Bearer ' + key } });
+    if (!r.ok) throw new Error('مش قادر أجيب البيانات (' + r.status + ')');
+    return r.json();
+  }
+
+  function writeErr(res) {
+    var e = res && res.error;
+    if (e === 'bad_passcode') return 'اكتب كود الدخول تاني';
+    if (e === 'bad_table') return 'الجدول ده مش مدعوم';
+    if (e === 'empty') return 'مفيش بيانات تتحفظ';
+    return 'مش قادر أحفظ — جرّب تاني';
+  }
+
+  /* نفس الواجهة القديمة، بس الكتابة بقت بكود الدخول بدل جلسة الحساب */
   async function api(path, opts) {
     opts = opts || {};
-    var s = sess(); if (!s) throw new Error('لازم تدخل تاني');
-    if (s.expires_at && Date.now() > s.expires_at - 60000) { await refresh(); s = sess(); }
-    var h = Object.assign({ apikey: KEY, Authorization: 'Bearer ' + s.access_token }, opts.headers || {});
-    var r = await fetch(SUPA + '/rest/v1/' + path, Object.assign({}, opts, { headers: h }));
-    if (r.status === 401) { await refresh(); s = sess(); h.Authorization = 'Bearer ' + s.access_token; r = await fetch(SUPA + '/rest/v1/' + path, Object.assign({}, opts, { headers: h })); }
-    if (!r.ok) { var tx = await r.text(); throw new Error('خطأ ' + r.status + ': ' + tx.slice(0, 140)); }
-    var ct = r.headers.get('content-type') || '';
-    return ct.indexOf('json') > -1 ? r.json() : null;
+    var method = String(opts.method || 'GET').toUpperCase();
+    var qs = path.indexOf('?') > -1 ? path.slice(path.indexOf('?') + 1) : '';
+    var tbl = path.split('?')[0];
+    var m = /(?:^|&)id=eq\.([^&]+)/.exec(qs);
+    var rowId = m ? decodeURIComponent(m[1]) : '';
+
+    if (method === 'GET') return pubGet(path);
+
+    if (tbl === 'settings') {
+      var pairs = opts.body ? JSON.parse(opts.body) : [];
+      var rs = await adminRpc('store_admin_settings', { passcode: storeCode(), pairs: pairs });
+      if (!rs || rs.ok !== true) throw new Error(writeErr(rs));
+      return null;
+    }
+
+    var body = opts.body ? JSON.parse(opts.body) : null;
+    var op = method === 'DELETE' ? 'delete' : (rowId ? 'update' : 'insert');
+    var res = await adminRpc('store_admin_write', {
+      passcode: storeCode(), tbl: tbl, op: op, row_id: rowId || null, patch: body
+    });
+    if (!res || res.ok !== true) throw new Error(writeErr(res));
+    return null;
   }
 
   /* ---------------- images ---------------- */
@@ -775,6 +808,7 @@
     });
   }
   async function upload(file) {
+    if (!sess() || !sess().access_token) throw new Error('رفع الصور محتاج دخول بحساب المالك — من «دخول بحساب المالك» تحت شاشة الكود');
     var blob = await resize(file, 1400, 0.82);
     var name = Date.now() + '-' + Math.random().toString(36).slice(2, 7) + '.jpg';
     var s = sess();
@@ -872,13 +906,13 @@
     { k: 'name', label: 'اسم المنتج', type: 'text', req: 1 },
     { k: 'category_id', label: 'القسم', type: 'select', opts: function () { return DB.categories.map(function (c) { return [c.id, c.name]; }); } },
     { k: 'price', label: 'السعر (ج.م)', type: 'num' },
-    { k: 'compare_price', label: 'قبل الخصم (اختياري)', type: 'num' },
-    { k: 'size', label: 'المقاس / الكمية', type: 'text' },
+    { k: 'compare_price', label: 'السعر قبل الخصم (اختياري)', type: 'num' },
+    { k: 'size', label: 'المقاس أو الكمية', type: 'text' },
     { k: 'description', label: 'الوصف', type: 'textarea', rows: 4 },
     { k: 'images', label: 'صور المنتج', type: 'images' },
-    { k: 'tags', label: 'المناسبات (بينهم فاصلة)', type: 'text' },
-    { k: 'sort_order', label: 'الترتيب (رقم)', type: 'num' },
-    { k: 'hidden', label: 'مخفي من الموقع', type: 'check' }
+    { k: 'tags', label: 'المناسبات (افصل بينها بفاصلة)', type: 'text' },
+    { k: 'sort_order', label: 'ترتيب الظهور (الأصغر يظهر الأول)', type: 'num' },
+    { k: 'hidden', label: 'إخفاء من الموقع', type: 'check' }
   ];
 
   function formProduct(row) {
@@ -927,8 +961,8 @@
   var CAT_FIELDS = [
     { k: 'name', label: 'اسم القسم', type: 'text', req: 1 },
     { k: 'img', label: 'صورة القسم', type: 'images' },
-    { k: 'sort_order', label: 'الترتيب', type: 'num' },
-    { k: 'hidden', label: 'مخفي من الموقع', type: 'check' }
+    { k: 'sort_order', label: 'ترتيب الظهور', type: 'num' },
+    { k: 'hidden', label: 'إخفاء من الموقع', type: 'check' }
   ];
   function formCat(row) {
     tmp.row = row ? Object.assign({}, row) : { id: '', name: '', img: '', sort_order: 100, hidden: false };
@@ -975,7 +1009,7 @@
     { k: 'btn1_link', label: 'الزرار الأول — اللينك', type: 'text' },
     { k: 'btn2_text', label: 'الزرار التاني — النص', type: 'text' },
     { k: 'btn2_link', label: 'الزرار التاني — اللينك', type: 'text' },
-    { k: 'sort_order', label: 'الترتيب', type: 'num' },
+    { k: 'sort_order', label: 'ترتيب الظهور', type: 'num' },
     { k: 'hidden', label: 'مخفي', type: 'check' }
   ];
   function formSlide(row) {
@@ -1045,7 +1079,7 @@
     { k: 'target_id', label: 'على إيه', type: 'select', opts: targets },
     { k: 'value', label: 'نسبة الخصم % (مش مهمة في عرض الهدية)', type: 'num' },
     { k: 'active', label: 'شغال', type: 'check' },
-    { k: 'sort_order', label: 'الترتيب', type: 'num' }
+    { k: 'sort_order', label: 'ترتيب الظهور', type: 'num' }
   ];
   function formOffer(row) {
     tmp.row = row ? Object.assign({}, row) : { id: '', type: 'product', target_id: '', value: 10, active: true, sort_order: 100 };
@@ -1087,7 +1121,7 @@
     { k: 'governorate', label: 'المحافظة', type: 'text', req: 1 },
     { k: 'price', label: 'سعر الشحن', type: 'num' },
     { k: 'days', label: 'المدة (مثال: 2-3 أيام)', type: 'text' },
-    { k: 'sort_order', label: 'الترتيب', type: 'num' }
+    { k: 'sort_order', label: 'ترتيب الظهور', type: 'num' }
   ];
   function formZone(row) {
     tmp.row = row ? Object.assign({}, row) : { id: '', governorate: '', price: 60, days: '2-3 أيام', sort_order: 100 };
@@ -1150,7 +1184,7 @@
     });
     var order = ['شريط الإعلانات فوق', 'الهيدر والقائمة', 'القائمة السفلية', 'زرار واتساب العائم', 'الفوتر',
       'الصفحة الرئيسية', 'صفحة المتجر', 'صفحة المنتج', 'صفحة السلة', 'إتمام الطلب', 'صفحة عننا', 'صفحة تواصل معنا', 'نصوص تانية'];
-    var html = '<div class="note">كل نص مكتوب في الموقع بيتغير من هنا. غيّر اللي تحبه واضغط «حفظ النصوص» في الآخر — التغيير بيظهر على الموقع على طول.</div>' +
+    var html = '<div class="note">كل نص مكتوب في الموقع بيتغير من هنا. غيّر اللي تحبه واضغط «حفظ النصوص» في الآخر.</div>' +
       '<input class="search" id="tq" type="search" placeholder="دوّر على النص اللي عايز تعدّله" value="' + esc(q) + '">';
     var shown = 0;
     order.concat(Object.keys(groups).filter(function (g) { return order.indexOf(g) < 0; })).forEach(function (g) {
@@ -1220,8 +1254,8 @@
       { k: 'city', label: 'المنطقة / المدينة', type: 'text' },
       { k: 'body', label: 'نص التقييم', type: 'textarea', rows: 4 },
       { k: 'stars', label: 'النجوم (1 لـ 5)', type: 'num' },
-      { k: 'sort_order', label: 'الترتيب (رقم)', type: 'num' },
-      { k: 'hidden', label: 'مخفي من الموقع', type: 'check' }
+      { k: 'sort_order', label: 'ترتيب الظهور (الأصغر يظهر الأول)', type: 'num' },
+      { k: 'hidden', label: 'إخفاء من الموقع', type: 'check' }
     ],
     body: function (o) {
       if (!o.name) { toast('اكتب الاسم'); return false; }
@@ -1240,7 +1274,7 @@
       { k: 'body', label: 'الوصف', type: 'textarea', rows: 3 },
       { k: 'href', label: 'اللينك (مثال: shop.html?cat=choco)', type: 'text' },
       { k: 'image_url', label: 'الصورة', type: 'images' },
-      { k: 'sort_order', label: 'الترتيب (رقم)', type: 'num' },
+      { k: 'sort_order', label: 'ترتيب الظهور (الأصغر يظهر الأول)', type: 'num' },
       { k: 'pink', label: 'خليها باللون الوردي', type: 'check' },
       { k: 'hidden', label: 'مخفية من الموقع', type: 'check' }
     ],
@@ -1257,7 +1291,7 @@
     summary: function (r) { return [r.hidden ? 'مخفية' : '']; },
     fields: [
       { k: 'name', label: 'اسم المناسبة (زي ما هيظهر في فلتر المتجر)', type: 'text', req: 1 },
-      { k: 'sort_order', label: 'الترتيب (رقم)', type: 'num' },
+      { k: 'sort_order', label: 'ترتيب الظهور (الأصغر يظهر الأول)', type: 'num' },
       { k: 'hidden', label: 'مخفية من الموقع', type: 'check' }
     ],
     body: function (o) {
@@ -1499,7 +1533,7 @@
 
     var live = SS.mode === 'supabase';
     var banner = live
-      ? '<div class="note stk-live">متصل بقاعدة البيانات (Supabase) — أي تعديل هنا بيتحفظ للكل على طول.</div>'
+      ? '<div class="note stk-live">الكميات متسجلة على السيرفر — أي تعديل هنا بيظهر للزوار على طول.</div>'
       : '<div class="note stk-local">شغّال بالوضع المحلي (المتصفح) — التعديلات مش هتظهر للزوار. السبب: ' + esc(SS.reason || 'مفيش اتصال') + '</div>';
 
     var q = (STQ.q || '').trim();
@@ -1599,10 +1633,8 @@
   /* ---------------- boot ---------------- */
   async function enter() {
     $('#gate').hidden = true; $('#app').hidden = false;
-    /* البيانات بتتقرا لو فيه جلسة Supabase؛ تاب المخزون بيجيب المنتجات بنفسه */
-    if (sess() && sess().access_token) {
-      try { await loadAll(); } catch (e) { toast(e.message); }
-    }
+    /* البيانات بتتقرا للكل — الجداول مفتوحة للقراءة، والكتابة بكود الدخول */
+    try { await loadAll(); } catch (e) { toast(e.message); }
     go(TAB);
   }
 
