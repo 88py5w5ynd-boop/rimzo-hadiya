@@ -314,7 +314,7 @@
       },
       items: o.items,
       total: o.total,
-      status: 'new'
+      status: 'pending'
     };
     fetch(base + '/rest/v1/' + table, {
       method: 'POST',

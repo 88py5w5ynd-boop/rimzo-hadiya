@@ -706,11 +706,11 @@
     var t = $('#toast'); t.textContent = m; t.classList.add('on');
     clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('on'); }, 2200);
   }
-  function confirmBox(msg) {
+  function confirmBox(msg, okText) {
     return new Promise(function (res) {
       var host = $('#confirmHost');
       host.innerHTML = '<div class="confirm"><div class="confirm-box"><p>' + esc(msg) + '</p><div class="confirm-acts">' +
-        '<button class="btn btn--danger" id="cYes" type="button">أيوه، امسح</button>' +
+        '<button class="btn btn--danger" id="cYes" type="button">' + esc(okText || 'أيوه، امسح') + '</button>' +
         '<button class="btn btn--ghost" id="cNo" type="button">إلغاء</button></div></div></div>';
       $('#cYes').onclick = function () { host.innerHTML = ''; res(true); };
       $('#cNo').onclick = function () { host.innerHTML = ''; res(false); };
@@ -1273,62 +1273,102 @@
   async function viewOrders() {
     var CFG = window.RIMZO_CONFIG || {};
     var tbl = CFG.ORDERS_TABLE || 'store_orders';
-    $('#view').innerHTML = '<div class="empty"><b>بنحمّل الطلبات…</b></div>';
-    var rows = null, used = tbl, err1 = null;
     var code = storeCode();
-    if (code) {
-      try {
-        var res = await adminRpc('store_admin_orders', { passcode: code, max_rows: 100 });
-        if (res && res.ok === true) { rows = res.orders || []; used = 'rpc'; }
-        else { err1 = new Error(res && res.error === 'bad_passcode' ? 'كود الدخول غلط' : 'مش قادر أجيب الطلبات'); }
-      } catch (e) { err1 = e; }
-    }
-    if (rows === null) {
-      try { rows = await api(tbl + '?select=*&order=created_at.desc&limit=100') || []; }
-      catch (e) {
-        err1 = err1 || e;
-        try { rows = await api('orders?select=*&order=created_at.desc&limit=100') || []; used = 'orders'; }
-        catch (e2) { rows = null; }
-      }
-    }
+    $('#view').innerHTML = '<div class="empty"><b>بنحمّل الطلبات…</b></div>';
+    await loadPublicProducts();
+
+    var rows = null, err1 = null;
+    try {
+      var res = await adminRpc('store_admin_orders', { passcode: code, max_rows: 100 });
+      if (res && res.ok === true) rows = res.orders || [];
+      else err1 = new Error(res && res.error === 'bad_passcode' ? 'كود الدخول غلط' : 'مش قادر أجيب الطلبات');
+    } catch (e) { err1 = e; }
+
     if (rows === null) {
       $('#view').innerHTML = '<div class="empty"><b>مش قادر أجيب الطلبات</b>' + esc(err1 ? err1.message : '') +
-        '<br><br>لو الجدول لسه مش موجود، شغّل ملف <b>supabase-store-setup.sql</b> في Supabase مرة واحدة.</div>';
+        '<br><br>اتأكد إن ملف <b>supabase-store-setup.sql</b> اتشغّل على المشروع.</div>';
       return;
     }
     DB.orders = rows;
-    if (!DB.orders.length) { $('#view').innerHTML = '<div class="empty"><b>مفيش طلبات لسه</b>أول ما حد يطلب من الموقع هيظهر هنا.</div>'; return; }
+    if (!DB.orders.length) {
+      $('#view').innerHTML = '<div class="empty"><b>مفيش طلبات لسه</b>أول ما حد يطلب من الموقع هيظهر هنا، والكمية مش بتتخصم غير لما تأكده.</div>';
+      return;
+    }
+
+    var LBL = { pending: 'قيد المراجعة', new: 'قيد المراجعة', confirmed: 'مؤكد', done: 'مؤكد', cancelled: 'ملغي' };
+    var CLS = { pending: '', new: '', confirmed: ' pill--deal', done: ' pill--deal', cancelled: ' pill--off' };
+
     $('#view').innerHTML = DB.orders.map(function (o) {
-      /* store_orders الجديد: customer jsonb — وجدول orders القديم: أعمدة مسطحة */
       var c = o.customer && typeof o.customer === 'object' ? o.customer : o;
       var items = Array.isArray(o.items) ? o.items.map(function (i) {
         var pr = DB.products.filter(function (x) { return x.id === i.pid; })[0];
         return (pr ? pr.name : (i.name || i.pid || '')) + ' ×' + (i.qty || 1);
       }).join(' · ') : '';
-      var st = o.status || 'new';
-      var stTxt = st === 'done' ? 'اتنفذ' : (st === 'new' ? 'جديد' : st);
-      return '<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b>' + esc(o.id) + '</b><span class="pill">' + esc(new Date(o.created_at).toLocaleString('en-GB')) + '</span></div>' +
+      var st = o.status || 'pending';
+      var stTxt = LBL[st] || st;
+      var canConfirm = (st === 'pending' || st === 'new');
+      var canCancel = (st === 'pending' || st === 'new' || st === 'confirmed' || st === 'done');
+      return '<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>' + esc(o.id) + '</b><span class="pill">' + esc(new Date(o.created_at).toLocaleString('en-GB')) + '</span></div>' +
         '<div class="oitems">' + esc(c.sender) + ' → ' + esc(c.recipient) + ' · ' + esc(c.governorate) + ' · ' + esc(c.phone) + '</div>' +
         '<div class="oitems">' + esc(items) + '</div>' +
         '<div class="orow"><span>الإجمالي</span><b>' + money(o.total) + ' ج.م</b></div>' +
         '<div class="orow"><span>الدفع</span><span>' + esc(c.pay) + '</span></div>' +
-        '<div class="orow"><span>الحالة</span><span class="pill' + (st === 'done' ? ' pill--deal' : '') + '">' + esc(stTxt) + '</span></div>' +
+        '<div class="orow"><span>الحالة</span><span class="pill' + (CLS[st] || '') + '">' + esc(stTxt) + '</span></div>' +
         (c.note ? '<div class="oitems">ملاحظات: ' + esc(c.note) + '</div>' : '') +
         '<div class="ccard-acts"><a class="btn btn--sm btn--ghost" href="https://wa.me/' + String(c.phone || '').replace(/\D/g, '') + '" target="_blank" rel="noopener">واتساب العميل</a>' +
-        '<button class="btn btn--sm" data-st="' + esc(o.id) + '" type="button">تم التنفيذ</button></div></div>';
+        (canConfirm ? '<button class="btn btn--sm btn--ok" data-conf="' + esc(o.id) + '" type="button">تأكيد الطلب</button>' : '') +
+        (canCancel ? '<button class="btn btn--sm btn--danger" data-canc="' + esc(o.id) + '" type="button">إلغاء الطلب</button>' : '') +
+        '</div></div>';
     }).join('');
-    $$('[data-st]').forEach(function (b) {
-      b.onclick = async function () {
+
+    function nameOf(pid) {
+      var p = DB.products.filter(function (x) { return x.id === pid; })[0];
+      return p ? p.name : pid;
+    }
+
+    $$('[data-conf]').forEach(function (btn) {
+      btn.onclick = async function () {
+        var id = btn.getAttribute('data-conf');
+        btn.disabled = true;
         try {
-          if (used === 'rpc') {
-            var rr = await adminRpc('store_admin_set_order_status', { passcode: storeCode(), order_id: b.getAttribute('data-st'), new_status: 'done' });
-            if (!rr || rr.ok !== true) throw new Error('مش قادر أعدّل الطلب');
+          var r = await adminRpc('store_admin_confirm_order', { passcode: storeCode(), order_id: id });
+          if (r && r.ok === true) {
+            toast(r.already ? 'الطلب مؤكد أصلًا' : 'اتأكد — الكمية اتخصمت');
+            if (window.StockStore) { try { await StockStore.refresh(); } catch (e) {} }
+            viewOrders();
+          } else if (r && r.error === 'shortage') {
+            toast('الكمية مش كافية: ' + nameOf(r.product_id) + ' — باقي ' + r.available);
+            btn.disabled = false;
+          } else if (r && r.error === 'cancelled') {
+            toast('الطلب ده ملغي — مش هينفع يتأكد');
+            viewOrders();
+          } else if (r && r.error === 'bad_passcode') {
+            toast('كود الدخول غلط');
+            btn.disabled = false;
           } else {
-            await api(used + '?id=eq.' + encodeURIComponent(b.getAttribute('data-st')), { method: 'PATCH', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ status: 'done' }) });
+            toast('مش قادر أأكد الطلب');
+            btn.disabled = false;
           }
-          toast('اتعلم كمنفذ'); viewOrders();
-        }
-        catch (e) { toast(e.message); }
+        } catch (e) { toast(e.message); btn.disabled = false; }
+      };
+    });
+
+    $$('[data-canc]').forEach(function (btn) {
+      btn.onclick = async function () {
+        var id = btn.getAttribute('data-canc');
+        if (!(await confirmBox('تلغي الطلب ' + id + '؟ لو كان مؤكد، الكمية هترجع للمخزون.', 'أيوه، الغي'))) return;
+        btn.disabled = true;
+        try {
+          var r = await adminRpc('store_admin_cancel_order', { passcode: storeCode(), order_id: id });
+          if (r && r.ok === true) {
+            toast(r.restored ? 'اتلغى — الكمية رجعت للمخزون' : 'اتلغى');
+            if (window.StockStore) { try { await StockStore.refresh(); } catch (e) {} }
+            viewOrders();
+          } else {
+            toast('مش قادر ألغي الطلب');
+            btn.disabled = false;
+          }
+        } catch (e) { toast(e.message); btn.disabled = false; }
       };
     });
   }
