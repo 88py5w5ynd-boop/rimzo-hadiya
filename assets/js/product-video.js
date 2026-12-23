@@ -13,6 +13,7 @@
     + '.pv-btn span{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff;color:#17130f;font-size:11px}'
     + '.pv-wrap{position:absolute;inset:0;z-index:5;background:#000;display:grid;place-items:center}'
     + '.pv-wrap video,.pv-wrap iframe{width:100%;height:100%;border:0;display:block;background:#000;object-fit:contain}'
+    + '.gal-main:has(.pv-wrap) .pv-btn{display:none !important}'
     + '.pv-x{position:absolute;top:10px;inset-inline-end:10px;z-index:6;width:38px;height:38px;border-radius:50%;border:0;'
     + 'background:rgba(255,255,255,.9);color:#17130f;font-size:18px;cursor:pointer;line-height:1}';
 
