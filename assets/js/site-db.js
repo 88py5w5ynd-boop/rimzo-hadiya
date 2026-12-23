@@ -46,6 +46,7 @@
           tags: p.tags || [],
           img: p.image_url || '',
           images: p.images || [],
+          video: p.video || '',
           opts: (p.opts && p.opts.length) ? p.opts : null,
           sort: Number(p.sort_order) || 100
         };

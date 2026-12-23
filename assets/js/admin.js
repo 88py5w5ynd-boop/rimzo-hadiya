@@ -910,6 +910,7 @@
     { k: 'size', label: 'المقاس أو الكمية', type: 'text' },
     { k: 'description', label: 'الوصف', type: 'textarea', rows: 4 },
     { k: 'images', label: 'صور المنتج', type: 'images' },
+    { k: 'video', label: 'فيديو المنتج (رابط mp4 أو يوتيوب — اختياري)', type: 'text' },
     { k: 'tags', label: 'المناسبات (افصل بينها بفاصلة)', type: 'text' },
     { k: 'sort_order', label: 'ترتيب الظهور (الأصغر يظهر الأول)', type: 'num' },
     { k: 'hidden', label: 'إخفاء من الموقع', type: 'check' }
@@ -927,6 +928,7 @@
         compare_price: o.compare_price === '' ? null : Number(o.compare_price),
         size: o.size || '', description: o.description || '',
         images: tmp.imgs, image_url: tmp.imgs[0] || '',
+        video: (o.video || '').trim() || null,
         tags: String(o.tags || '').split(/[,،]/).map(function (s) { return s.trim(); }).filter(Boolean),
         sort_order: Number(o.sort_order) || 100, hidden: !!o.hidden
       };
