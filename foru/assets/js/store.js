@@ -80,14 +80,14 @@ const S = {
     L.push('كود الطلب: ' + o.code);
     L.push('الاسم: ' + o.name);
     L.push('الموبايل: ' + o.phone);
-    L.push('منطقة الشحن: ' + o.zoneName);
+    L.push('المحافظة: ' + o.zoneName);
     L.push('العنوان: ' + o.address);
     if(o.notes) L.push('ملاحظات: ' + o.notes);
     L.push('');
     L.push('المنتجات:');
     o.items.forEach(it => L.push('• ' + it.name + ' × ' + it.qty + ' — ' + S.money(it.total)));
     L.push('');
-    L.push('المنتجات: ' + S.money(o.subtotal));
+    L.push('إجمالي المنتجات: ' + S.money(o.subtotal));
     L.push('الشحن: ' + (o.shipping ? S.money(o.shipping) : 'بيتحدد على واتساب'));
     L.push('الإجمالي: ' + S.money(o.total));
     L.push('');
