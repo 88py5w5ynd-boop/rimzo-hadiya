@@ -11,7 +11,8 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/elmessiri-700.woff2" as="font" type="font/woff2" crossorigin>
-<!-- styles inlined from assets/css/style.css --><style>/* =========================================================
+<!-- styles inlined from assets/css/style.css --><style>
+/* =========================================================
    رمزو هدايا — نظام التصميم الجديد (كريمي / عنابي / ذهبي)
    ملف واحد بيغطي كل صفحات المتجر. مفيش أي تغيير في أسماء
    الكلاسات اللي الجافاسكريبت بيستخدمها.
@@ -22,10 +23,10 @@
 
 :root{
   --cream:#FBF4E9; --cream-2:#F4E6D2; --sand:#EAD7BC; --pink-soft:#F7E6E0;
-  --ink:#2B1A15; --ink-2:#5C4033; --muted:#8B6F5E; --line:#E7D3B8;
+  --ink:#2B1A15; --ink-2:#5C4033; --muted:#7A5B49; --line:#E7D3B8;
   --wine:#6B1F2E; --wine-2:#8A2A3C; --wine-deep:#3E0F19;
-  --gold:#C09A4E; --gold-2:#E3C57E; --gold-soft:#F3E6C9; --gold-ink:#8A6520;
-  --olive:#6B1F2E; --olive-2:#8A2A3C; --copper:#8A6520; --copper-2:#6B1F2E;
+  --gold:#C09A4E; --gold-2:#E3C57E; --gold-soft:#F3E6C9; --gold-ink:#7A5A16;
+  --olive:#6B1F2E; --olive-2:#8A2A3C; --copper:#7A5A16; --copper-2:#6B1F2E;
   --ok:#3F7A52; --white:#fff;
   --r:18px; --r-lg:26px; --wrap:1240px;
   --shadow:0 6px 20px rgba(74,45,35,.07); --shadow-2:0 18px 46px rgba(74,45,35,.14);
@@ -287,9 +288,9 @@ svg{display:block}
 
 /* ---------- واتساب + التاب بار ---------- */
 .wa-float{position:fixed;inset-inline-end:18px;bottom:22px;z-index:70;display:inline-flex;align-items:center;gap:9px;
-  padding:12px 18px;border-radius:999px;background:#1FA855;color:#fff;font-weight:700;font-size:13.5px;
-  box-shadow:0 12px 28px rgba(31,168,85,.34);transition:.22s}
-.wa-float:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(31,168,85,.42)}
+  padding:12px 18px;border-radius:999px;background:#14813F;color:#fff;font-weight:700;font-size:13.5px;
+  box-shadow:0 12px 28px rgba(20,129,63,.34);transition:.22s}
+.wa-float:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(20,129,63,.42)}
 .wa-float svg{width:20px;height:20px;fill:currentColor}
 .tabbar{display:none}
 
@@ -361,8 +362,10 @@ svg{display:block}
 .chip:hover{border-color:var(--gold);color:var(--wine)}
 .chip.is-on{background:var(--wine);border-color:var(--wine);color:#fff;font-weight:700}
 .shop-bar{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
-.search{flex:1;min-width:190px}
-.search input{width:100%;padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;
+.search{position:relative;display:flex;align-items:center;flex:1;min-width:190px}
+.search svg{position:absolute;inset-inline-start:16px;width:18px;height:18px;flex:none;pointer-events:none;
+  fill:none;stroke:var(--muted);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.search input{width:100%;min-height:44px;padding:12px 18px;padding-inline-start:44px;border-radius:999px;border:1px solid var(--line);background:#fff;
   font-size:13.5px;color:var(--ink);outline:none;transition:.2s}
 .search input:focus{border-color:var(--wine);box-shadow:0 0 0 3px rgba(107,31,46,.09)}
 .sortsel{padding:11px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;
@@ -498,6 +501,8 @@ body[data-page="cart"] .wa-float,body[data-page="checkout"] .wa-float{display:no
 .info-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 6px 18px rgba(74,45,35,.05)}
 .info-card h4{font-size:16px;margin-bottom:6px}
 .info-card p{font-size:13px;line-height:1.85;color:var(--muted)}
+.info-card svg{width:34px;height:34px;margin-bottom:10px;fill:none;stroke:var(--wine);stroke-width:1.5;
+  stroke-linecap:round;stroke-linejoin:round}
 .ship-table{width:100%;border-collapse:collapse;font-size:13px}
 .ship-table th{padding:10px 12px;text-align:start;background:var(--cream-2);color:var(--wine-deep);font-weight:700}
 .ship-table th:first-child{border-start-start-radius:12px}
@@ -618,7 +623,7 @@ body[data-page="cart"] .wa-float,body[data-page="checkout"] .wa-float{display:no
   .sticky-buy{gap:8px;justify-content:space-between}
   body[data-page="product"]{padding-bottom:140px}
   body[data-page="product"] .wa-float{display:none}
-  .sticky-buy .wa-buy{flex:none;width:46px;height:46px;padding:0;border-radius:50%;background:#1FA855;border-color:#1FA855}
+  .sticky-buy .wa-buy{flex:none;width:46px;height:46px;padding:0;border-radius:50%;background:#14813F;border-color:#14813F}
   .sticky-buy .wa-buy svg{width:22px;height:22px;fill:#fff}
   .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset-inline:0;bottom:0;z-index:68;
     background:rgba(251,244,233,.97);backdrop-filter:blur(12px);border-top:1px solid var(--line);
@@ -693,6 +698,38 @@ body[data-page="cart"] .wa-float,body[data-page="checkout"] .wa-float{display:no
 }
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
 .h-slide picture{display:contents}
+
+/* ==================== إصلاحات اللمس والوصول (polish) ==================== */
+/* كل عنصر تفاعلي بياخد مساحة لمس 44px على الأقل من غير ما يتغيّر شكل التصميم */
+.logo{min-height:44px}
+.icon-btn{min-width:44px;min-height:44px}
+.fav{width:44px;height:44px}
+.card-add{min-height:44px}
+.qty button{width:40px;height:44px}
+.g-arrow{width:44px;height:44px}
+.chip{min-height:44px;display:inline-flex;align-items:center}
+.sortsel{min-height:44px}
+.sec-head .more{padding-block:12px;margin-block:-12px}
+.card-name{padding-block:10px;margin-block:-10px}
+.crumbs a{padding-block:12px;margin-block:-12px}
+.fx-offer-b{min-height:44px;display:inline-flex;align-items:center}
+.btn--sm{min-height:44px}
+.field input,.field select{min-height:44px}
+.wa-float{min-height:44px}
+.qty button{width:44px}
+.h-dots button{position:relative}
+.h-dots button::before{content:"";position:absolute;inset:-18px -7px}
+.opt-pills input{pointer-events:none}
+.li-del{min-height:44px;display:inline-flex;align-items:center;padding-inline:4px}
+.ftr ul{gap:0}
+.ftr ul a{display:block;padding-block:11px}
+.tabbar a{min-height:44px;justify-content:center}
+.opt-pills span{min-height:44px}
+.pay-opt{min-height:44px}
+/* تباين مقروء للنصوص الصغيرة */
+.card-cat,.sec-head .t small{color:var(--gold-ink)}
+.result-line,.pdp-meta,.card-desc,.field small{color:var(--muted)}
+
 </style>
 <link rel="stylesheet" href="assets/css/stock.css?v=1">
 </head>
@@ -762,11 +799,11 @@ body[data-page="cart"] .wa-float,body[data-page="checkout"] .wa-float{display:no
   <div class="drawer-body"></div><div class="drawer-ft"></div>
 </div></div>
 <div class="toast" id="toast"><span></span></div>
-<script src="assets/js/config.js?v=1" defer></script>
-<script src="assets/js/store.js?v=11" defer></script>
-<script src="assets/js/data.js?v=19" defer></script>
-<script src="assets/js/site-db.js?v=2" defer></script>
-<script src="assets/js/stock.js?v=1" defer></script>
-<script src="assets/js/app.js?v=22" defer></script>
-<script src="assets/js/site-fx.js?v=4" defer></script>
+<script src="assets/js/config.js?v=2" defer></script>
+<script src="assets/js/store.js?v=12" defer></script>
+<script src="assets/js/data.js?v=20" defer></script>
+<script src="assets/js/site-db.js?v=3" defer></script>
+<script src="assets/js/stock.js?v=2" defer></script>
+<script src="assets/js/app.js?v=23" defer></script>
+<script src="assets/js/site-fx.js?v=5" defer></script>
 </body></html>
