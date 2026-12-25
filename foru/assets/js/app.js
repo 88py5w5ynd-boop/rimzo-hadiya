@@ -13,7 +13,10 @@ const IC = {
   clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
   cash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="6" width="19" height="12" rx="3"/><circle cx="12" cy="12" r="2.6"/></svg>',
   truck:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 7h11v9h-11zM13.5 10.5h4l3 3V16h-7"/><circle cx="6.5" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg>',
-  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>'
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>',
+  gift:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3.5 8.5h17V12h-17zM5 12v8.5h14V12M12 8.5v12"/><path d="M12 8.5C9.5 8.5 7 7 7 5.2 7 3.9 8 3 9.2 3 10.9 3 12 5.6 12 8.5zM12 8.5c2.5 0 5-1.5 5-3.3C17 3.9 16 3 14.8 3 13.1 3 12 5.6 12 8.5z"/></svg>',
+  chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H8l-4.5 2 1.2-4.4A8 8 0 0 1 13 4a8 8 0 0 1 8 8z"/><path d="M9 11h8M9 14.5h5" stroke-linecap="round"/></svg>',
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>'
 };
 
 const NAV = [
@@ -183,10 +186,10 @@ function initHome(){
   const feats = document.getElementById('feats');
   if(feats){
     feats.innerHTML = [
-      ['🎁','بوكس مجهّز','بنلفّه ونظبّط التوزيعة قبل التسليم.'],
-      ['🛵','توصيل ٢٧ محافظة','من طنطا لكل محافظات مصر — الشحن بيتحدد على المحافظة.'],
-      ['💸','دفع قبل الخروج','إنستاباي أو فودافون كاش.'],
-      ['💬','الطلب على واتساب','بتختار وتأكد معانا في نفس اللحظة.']
+      [IC.gift,'بوكس مجهّز','بنلفّه ونظبّط التوزيعة قبل التسليم.'],
+      [IC.truck,'توصيل ٢٧ محافظة','من طنطا لكل محافظات مصر — الشحن بيتحدد على المحافظة.'],
+      [IC.cash,'دفع قبل الخروج','إنستاباي أو فودافون كاش.'],
+      [IC.chat,'الطلب على واتساب','بتختار وتأكد معانا في نفس اللحظة.']
     ].map(([i,b,s]) => `<div class="feat"><i>${i}</i><b>${b}</b><span>${s}</span></div>`).join('');
   }
   const steps = document.getElementById('steps');
@@ -211,7 +214,7 @@ function initShop(){
 
   function draw(){
     const list = cat === 'all' ? all : all.filter(p => p.cat === cat);
-    grid.innerHTML = list.length ? cardList(list) : `<div class="empty" style="grid-column:1/-1"><i>🎀</i><b>القسم ده لسه فاضي</b><p>بنضيف منتجاته قريبًا. لو محتاج حاجة منه دلوقتي كلّمنا على واتساب.</p><a class="btn" href="https://wa.me/${S.settings().whatsapp}" target="_blank" rel="noopener">كلّمنا واتساب</a></div>`;
+    grid.innerHTML = list.length ? cardList(list) : `<div class="empty" style="grid-column:1/-1"><i>${IC.gift}</i><b>القسم ده لسه فاضي</b><p>بنضيف منتجاته قريبًا. لو محتاج حاجة منه دلوقتي كلّمنا على واتساب.</p><a class="btn" href="https://wa.me/${S.settings().whatsapp}" target="_blank" rel="noopener">كلّمنا واتساب</a></div>`;
     bindAdd(grid);
     if(title) title.textContent = cat === 'all' ? 'كل المنتجات' : S.catName(cat);
     if(sub) sub.textContent = list.length ? list.length + ' منتج' : 'قريبًا';
@@ -232,7 +235,7 @@ function initProduct(){
   const id = new URLSearchParams(location.search).get('id');
   const p = S.product(id);
   const root = document.getElementById('pdp');
-  if(!p){ root.innerHTML = `<div class="empty" style="grid-column:1/-1"><i>🔍</i><b>المنتج مش موجود</b><p>يمكن اتحرك من المتجر.</p><a class="btn" href="shop.html">رجوع للمنتجات</a></div>`; return; }
+  if(!p){ root.innerHTML = `<div class="empty" style="grid-column:1/-1"><i>${IC.search}</i><b>المنتج مش موجود</b><p>يمكن اتحرك من المتجر.</p><a class="btn" href="shop.html">رجوع للمنتجات</a></div>`; return; }
   const st = S.settings(), out = !S.inStock(p);
   const off = p.oldPrice && p.price ? Math.round((1 - p.price/p.oldPrice) * 100) : 0;
   document.title = p.name + ' | FOR U';
@@ -290,7 +293,7 @@ function initCart(){
   const panel = document.getElementById('cart-panel');
   const lines = S.cartLines();
   if(!lines.length){
-    root.innerHTML = `<div class="empty"><i>🛍️</i><b>السلة فاضية</b><p>لسه ماختارتش حاجة. ابدأ من الأقسام.</p><a class="btn" href="shop.html">اتفرج على المنتجات</a></div>`;
+    root.innerHTML = `<div class="empty"><i>${IC.cart}</i><b>السلة فاضية</b><p>لسه ماختارتش حاجة. ابدأ من الأقسام.</p><a class="btn" href="shop.html">اتفرج على المنتجات</a></div>`;
     if(panel) panel.style.display = 'none';
     return;
   }
@@ -372,7 +375,7 @@ function initCheckout(){
     S.addOrder(order);
     S.clearCart();
     window.open(S.waLink(S.orderText(order)), '_blank');
-    document.getElementById('co-form').innerHTML = `<div class="empty"><i>✅</i><b>طلبك اتسجل — كود ${order.code}</b><p>لو واتساب مفتحش، اضغط الزرار تحت وهتفتح الرسالة جاهزة.</p><a class="btn" href="${S.waLink(S.orderText(order))}" target="_blank" rel="noopener">افتح واتساب</a><p class="note" style="margin-top:14px">الإجمالي ${S.money(order.total)} — ${st.paymentNote}</p></div>`;
+    document.getElementById('co-form').innerHTML = `<div class="empty"><i>${IC.check}</i><b>طلبك اتسجل — كود ${order.code}</b><p>لو واتساب مفتحش، اضغط الزرار تحت وهتفتح الرسالة جاهزة.</p><a class="btn" href="${S.waLink(S.orderText(order))}" target="_blank" rel="noopener">افتح واتساب</a><p class="note" style="margin-top:14px">الإجمالي ${S.money(order.total)} — ${st.paymentNote}</p></div>`;
     summary.innerHTML = '';
   }
   document.getElementById('co-form').addEventListener('input', e => { if(e.target.closest('.field')) e.target.closest('.field').classList.remove('err'); });
@@ -389,6 +392,7 @@ function initInfo(){
   });
   document.querySelectorAll('[data-href]').forEach(el => { el.href = st[el.dataset.href] || '#'; });
   document.querySelectorAll('[data-wa]').forEach(el => { el.href = 'https://wa.me/' + st.whatsapp; });
+  document.querySelectorAll('[data-icon]').forEach(el => { if(IC[el.dataset.icon]) el.innerHTML = IC[el.dataset.icon]; });
 }
 
 /* ================= BOOT ================= */
