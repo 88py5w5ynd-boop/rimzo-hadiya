@@ -88,8 +88,12 @@ svg{display:block}
 .sheet{position:fixed;inset:0;z-index:95;display:none}
 .sheet.is-open{display:block}
 .sheet-bd{position:absolute;inset:0;background:rgba(43,26,21,.5);backdrop-filter:blur(3px)}
-.sheet-panel{position:absolute;inset-block:0;inset-inline-end:0;width:min(88vw,350px);background:var(--cream);
-  padding:18px;overflow-y:auto;display:flex;flex-direction:column;gap:2px;box-shadow:-18px 0 44px rgba(43,26,21,.22)}
+.sheet-panel{position:absolute;inset-block:0;inset-inline-end:0;width:min(88vw,350px);height:100dvh;max-height:100dvh;
+  background:var(--cream);padding:18px 18px calc(28px + env(safe-area-inset-bottom));
+  overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  display:flex;flex-direction:column;gap:2px;min-height:0;box-shadow:-18px 0 44px rgba(43,26,21,.22)}
+.sheet-panel>*{flex:none}
+.sheet-panel .sheet-cats{flex:none}
 .sheet-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .sheet-panel>a{padding:12px;border-radius:14px;font-weight:600;font-size:14.5px;color:var(--ink)}
 .sheet-panel>a:hover{background:var(--cream-2);color:var(--wine)}
