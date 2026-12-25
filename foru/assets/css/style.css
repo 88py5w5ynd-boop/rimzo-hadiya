@@ -126,7 +126,9 @@ ul{margin:0;padding:0;list-style:none}
 .cat .arrow svg{width:15px;height:15px}
 .cat.soon{opacity:.62}
 .cat.soon .arrow{background:#2A2226;color:var(--txt-dim)}
-.cat:first-child{background:linear-gradient(150deg,#E8557E 0%,#B8375C 100%);border-color:#F7C6CE}
+.cat:first-child{background:linear-gradient(150deg,#E8557E 0%,#B8375C 100%);border-color:#F7C6CE;justify-content:flex-end;gap:6px}
+.cat:first-child:after{content:"";position:absolute;inset:0;background:radial-gradient(70% 70% at 78% 18%,rgba(255,255,255,.22),transparent 68%);pointer-events:none}
+.cat:first-child .n{font-size:96px;top:-6px;inset-inline-end:10px;color:rgba(255,255,255,.14);font-weight:800}
 .cat:first-child b,.cat:first-child small{color:#fff}
 .cat:first-child .n{color:rgba(255,255,255,.16)}
 .cat:first-child .arrow{background:#fff;color:var(--pink-deep)}
