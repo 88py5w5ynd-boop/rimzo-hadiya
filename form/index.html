@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#784236">
+<title>استمارة طلب متجر — رمزو</title>
+<meta name="description" content="املا بيانات محلك في دقيقتين، وأحمد من رمزو هيرجعلك على واتساب بعرض المتجر والسعر.">
+<meta property="og:title" content="استمارة طلب متجر — رمزو | Rimzo">
+<meta property="og:description" content="املا بيانات محلك في دقيقتين، وطلبك يوصلك على واتساب على طول.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23784236'/%3E%3Ctext x='32' y='44' font-size='34' font-family='serif' fill='%23FBF6EF' text-anchor='middle'%3E%D8%B1%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --cream:#FBF6EF; --cream-2:#F6F1E6; --white:#fff;
+  --ink:#261B14; --ink-2:#4A3526; --muted:#7B6A5C;
+  --copper:#784236; --copper-dark:#5E3329; --olive:#55684A;
+  --line:#EBDCCB; --line-2:#E2D6C7; --ok:#3F7D4E; --err:#A23B2E;
+  --body:'Tajawal',system-ui,'Segoe UI',Tahoma,sans-serif;
+  --head:'El Messiri','Tajawal',system-ui,serif;
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; font-family:var(--body); color:var(--ink); background:var(--cream);
+  font-size:16px; line-height:1.7;
+  background-image:radial-gradient(circle at 15% -10%, #F3E7D6 0%, transparent 55%),radial-gradient(circle at 95% 0%, #EFE6D6 0%, transparent 45%);
+  background-repeat:no-repeat; background-attachment:fixed;
+}
+.wrap{width:100%; max-width:620px; margin:0 auto; padding:18px 16px 40px}
+/* ---------- header ---------- */
+.top{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:6px 2px 18px}
+.brand{display:flex; align-items:center; gap:10px}
+.mark{
+  width:42px; height:42px; border-radius:13px; background:var(--copper); color:var(--cream);
+  display:grid; place-items:center; font-family:var(--head); font-size:22px; font-weight:700;
+  box-shadow:0 6px 16px rgba(120,66,54,.25); flex:none;
+}
+.brand-txt{display:flex; flex-direction:column; line-height:1.15}
+.brand-name{font-family:var(--head); font-size:20px; font-weight:700; letter-spacing:.2px}
+.brand-sub{font-size:11.5px; color:var(--muted); letter-spacing:1.6px; text-transform:uppercase}
+.badge-time{
+  font-size:12px; color:var(--olive); background:#EDF0E7; border:1px solid #DDE3D4;
+  border-radius:999px; padding:5px 11px; white-space:nowrap; font-weight:500;
+}
+/* ---------- intro ---------- */
+.intro{margin-bottom:16px}
+.eyebrow{font-size:12.5px; color:var(--copper); font-weight:700; letter-spacing:.4px; margin:0 0 6px}
+h1{font-family:var(--head); font-size:26px; line-height:1.35; margin:0 0 8px; font-weight:700}
+.intro p{margin:0; color:var(--ink-2); font-size:15px}
+.rule{height:1px; background:linear-gradient(to left,var(--line),transparent); margin:14px 0 0}
+/* ---------- cards ---------- */
+.card{background:var(--white); border:1px solid var(--line); border-radius:var(--r); box-shadow:0 1px 2px rgba(38,27,20,.04),0 10px 28px -18px rgba(38,27,20,.35)}
+.step{padding:18px 16px 6px; border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0}
+.step-head{display:flex; align-items:center; gap:10px; margin-bottom:14px}
+.num{
+  width:26px; height:26px; border-radius:9px; flex:none; display:grid; place-items:center;
+  background:var(--cream-2); color:var(--copper); border:1px solid var(--line-2);
+  font-size:13px; font-weight:700; font-family:var(--head);
+}
+.step-title{font-family:var(--head); font-size:17.5px; font-weight:700; margin:0}
+.step-note{font-size:12.5px; color:var(--muted); margin:-8px 0 14px}
+/* ---------- fields ---------- */
+.field{margin-bottom:16px}
+.field > label,.lbl{display:block; font-size:14px; font-weight:700; margin-bottom:7px; color:var(--ink)}
+.req{color:var(--copper)}
+.opt{font-weight:400; color:var(--muted); font-size:12.5px}
+input[type=text],input[type=tel],textarea,select{
+  width:100%; font-family:var(--body); font-size:16px; color:var(--ink);
+  background:#FFFDF9; border:1.5px solid var(--line-2); border-radius:13px;
+  padding:12px 14px; outline:none; transition:border-color .15s,box-shadow .15s,background .15s;
+  appearance:none;
+}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237B6A5C' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 14px center;padding-left:40px}
+textarea{min-height:88px; resize:vertical; line-height:1.6}
+input::placeholder,textarea::placeholder{color:#A99C90}
+input:focus,textarea:focus,select:focus{border-color:var(--copper); box-shadow:0 0 0 4px rgba(120,66,54,.10); background:#fff}
+.field.invalid input,.field.invalid select,.field.invalid textarea,.field.invalid .chips{border-color:#D9A79C; background:#FFF7F5}
+.err{display:none; color:var(--err); font-size:12.5px; margin-top:6px; font-weight:500}
+.field.invalid .err{display:block}
+.hint{font-size:12.5px; color:var(--muted); margin-top:6px}
+.row{display:grid; grid-template-columns:1fr; gap:0 14px}
+@media(min-width:540px){.row.two{grid-template-columns:1fr 1fr}}
+/* ---------- segmented yes/no ---------- */
+.seg{display:flex; gap:8px}
+.seg label{flex:1; position:relative; cursor:pointer}
+.seg input{position:absolute; opacity:0; inset:0; width:100%; height:100%; margin:0; cursor:pointer}
+.seg span{
+  display:block; text-align:center; padding:10px 8px; border:1.5px solid var(--line-2); border-radius:12px;
+  font-size:14.5px; font-weight:500; color:var(--ink-2); background:#FFFDF9; transition:.15s;
+}
+.seg input:checked + span{background:var(--copper); border-color:var(--copper); color:#fff; font-weight:700; box-shadow:0 4px 12px -6px rgba(120,66,54,.6)}
+.seg input:focus-visible + span{box-shadow:0 0 0 4px rgba(120,66,54,.15)}
+/* ---------- chips ---------- */
+.chips{display:flex; flex-wrap:wrap; gap:8px}
+.chip{position:relative; cursor:pointer}
+.chip input{position:absolute; opacity:0; inset:0; width:100%; height:100%; margin:0; cursor:pointer}
+.chip span{display:block; padding:8px 13px; border:1.5px solid var(--line-2); border-radius:999px; font-size:13.5px; color:var(--ink-2); background:#FFFDF9; transition:.15s}
+.chip input:checked + span{background:#EFF2EA; border-color:var(--olive); color:#33421F; font-weight:700}
+.chip input:focus-visible + span{box-shadow:0 0 0 4px rgba(85,104,74,.18)}
+/* ---------- package cards ---------- */
+.pkgs{display:grid; gap:10px}
+.pkg{position:relative; cursor:pointer; display:block}
+.pkg input{position:absolute; opacity:0; inset:0; width:100%; height:100%; margin:0; cursor:pointer}
+.pkg-box{display:flex; align-items:flex-start; gap:10px; padding:13px 14px; border:1.5px solid var(--line-2); border-radius:14px; background:#FFFDF9; transition:.15s}
+.pkg-box .dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--line-2); flex:none; margin-top:3px; display:grid;place-items:center}
+.pkg-box .dot::after{content:''; width:8px;height:8px;border-radius:50%; background:transparent}
+.pkg-name{font-weight:700; font-size:15px; display:block}
+.pkg-desc{font-size:12.5px; color:var(--muted); display:block; margin-top:1px}
+.pkg input:checked + .pkg-box{border-color:var(--copper); background:#FDF7F2; box-shadow:0 0 0 3px rgba(120,66,54,.07)}
+.pkg input:checked + .pkg-box .dot{border-color:var(--copper)}
+.pkg input:checked + .pkg-box .dot::after{background:var(--copper)}
+.pkg input:focus-visible + .pkg-box{box-shadow:0 0 0 4px rgba(120,66,54,.15)}
+/* ---------- submit ---------- */
+.actions{padding:8px 16px 20px}
+.btn{
+  width:100%; border:0; border-radius:15px; padding:16px 18px; font-family:var(--body);
+  font-size:17px; font-weight:700; color:#fff; background:var(--copper); cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  box-shadow:0 10px 22px -12px rgba(120,66,54,.85); transition:transform .12s,background .15s;
+}
+.btn:active{transform:translateY(1px)}
+.btn:hover{background:var(--copper-dark)}
+.btn svg{flex:none}
+.btn:disabled{opacity:.65; cursor:progress}
+.fineprint{font-size:12px; color:var(--muted); text-align:center; margin:12px 4px 0; line-height:1.6}
+/* ---------- success ---------- */
+.success{display:none; padding:26px 20px 22px; text-align:center}
+.success.show{display:block}
+.tick{width:58px;height:58px;border-radius:50%;background:#EDF3EA;border:1px solid #D7E2D0;display:grid;place-items:center;margin:0 auto 14px}
+.success h2{font-family:var(--head); font-size:21px; margin:0 0 8px}
+.success p{color:var(--ink-2); font-size:14.5px; margin:0 auto 6px; max-width:400px}
+.success .small{font-size:12.5px; color:var(--muted)}
+.again{
+  display:inline-flex; align-items:center; gap:8px; margin-top:16px; padding:12px 18px; border-radius:13px;
+  background:#fff; border:1.5px solid var(--line-2); color:var(--ink); font-weight:700; font-size:14.5px;
+  text-decoration:none;
+}
+.again:active{background:var(--cream-2)}
+.linkbtn{background:none;border:0;color:var(--muted);font-family:var(--body);font-size:13.5px;text-decoration:underline;cursor:pointer;margin-top:14px;padding:6px}
+/* ---------- footer ---------- */
+.foot{text-align:center; font-size:12px; color:#9A8B7E; padding:22px 8px 0; line-height:1.8}
+.foot b{color:var(--copper); font-family:var(--head)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <div class="mark">ر</div>
+      <div class="brand-txt">
+        <span class="brand-name">رمزو</span>
+        <span class="brand-sub">Rimzo</span>
+      </div>
+    </div>
+    <span class="badge-time">حوالي دقيقتين</span>
+  </header>
+
+  <section class="intro">
+    <p class="eyebrow">استمارة طلب متجر</p>
+    <h1>خلّينا نجهّز متجرك</h1>
+    <p>املا البيانات اللي تحت، وأول ما تدوس «ابعت الطلب» رسالتك بتتجهّز وتوصلك على واتساب على طول. مش محتاج تسجّل ولا تعمل حساب.</p>
+  </section>
+
+  <form id="intakeForm" class="card" novalidate>
+
+    <div class="step">
+      <div class="step-head"><span class="num">١</span><h2 class="step-title">بيانات المحل</h2></div>
+
+      <div class="field" data-field>
+        <label for="shopName">اسم المحل <span class="req">*</span></label>
+        <input id="shopName" name="shopName" type="text" autocomplete="organization" placeholder="مثال: حَديّة" maxlength="80">
+        <div class="err" id="err-shopName">اكتب اسم المحل.</div>
+      </div>
+
+      <div class="field" data-field>
+        <label for="ownerName">اسم صاحب المحل <span class="req">*</span></label>
+        <input id="ownerName" name="ownerName" type="text" autocomplete="name" placeholder="اسمك الأول والآخير" maxlength="80">
+        <div class="err" id="err-ownerName">اكتب اسم صاحب المحل.</div>
+      </div>
+
+      <div class="field" data-field>
+        <label for="phone">رقم الواتساب <span class="req">*</span></label>
+        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="مثال: 01012345678" maxlength="20">
+        <div class="hint">اكتبه بالكود الدولي لو مش مصري، مثال: 9665xxxxxxxx</div>
+        <div class="err" id="err-phone">اكتب رقم واتساب صحيح (١٠ أرقام على الأقل).</div>
+      </div>
+
+      <div class="field" data-field>
+        <label for="activity">نوع النشاط <span class="req">*</span></label>
+        <select id="activity" name="activity">
+          <option value="">اختار نوع النشاط</option>
+          <option>ملابس</option>
+          <option>هدايا</option>
+          <option>أكل وحلويات</option>
+          <option>تجميل وعناية</option>
+          <option>مستلزمات منزل</option>
+          <option>أخرى</option>
+        </select>
+        <div class="err" id="err-activity">اختار نوع النشاط.</div>
+      </div>
+
+      <div class="field" id="activityOtherField" hidden data-field>
+        <label for="activityOther">اكتب نوع النشاط <span class="req">*</span></label>
+        <input id="activityOther" name="activityOther" type="text" placeholder="مثال: مكتبة أدوات مدرسية" maxlength="60">
+        <div class="err" id="err-activityOther">اكتب نوع نشاطك.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><span class="num">٢</span><h2 class="step-title">المتجر والمحتوى</h2></div>
+
+      <div class="field" data-field>
+        <label for="sections">الأقسام اللي عايزها في المتجر <span class="req">*</span></label>
+        <textarea id="sections" name="sections" placeholder="مثال: بوكسات شوكولاتة، ورد طبيعي، توزيعات سبوع، هدايا بالاسم" maxlength="400"></textarea>
+        <div class="hint">اكتب الأقسام اللي في بالك، ولو مش متأكد اكتب «مش متأكد» وهنساعدك.</div>
+        <div class="err" id="err-sections">اكتب الأقسام أو اكتب «مش متأكد».</div>
+      </div>
+
+      <div class="field" data-field>
+        <label for="products">عدد المنتجات تقريبًا <span class="req">*</span></label>
+        <select id="products" name="products">
+          <option value="">اختار العدد التقريبي</option>
+          <option>أقل من ١٠</option>
+          <option>من ١٠ لـ ٣٠</option>
+          <option>من ٣٠ لـ ١٠٠</option>
+          <option>أكتر من ١٠٠</option>
+        </select>
+        <div class="err" id="err-products">اختار عدد المنتجات التقريبي.</div>
+      </div>
+
+      <div class="field" data-field id="field-hasPhotos">
+        <span class="lbl">عندك صور منتجات جاهزة؟ <span class="req">*</span></span>
+        <div class="seg">
+          <label><input type="radio" name="hasPhotos" value="نعم"><span>نعم</span></label>
+          <label><input type="radio" name="hasPhotos" value="لا"><span>لا</span></label>
+        </div>
+        <div class="err" id="err-hasPhotos">اختار نعم أو لا.</div>
+      </div>
+
+      <div class="field" data-field id="field-hasPrices">
+        <span class="lbl">عندك أسعار محددة للمنتجات؟ <span class="req">*</span></span>
+        <div class="seg">
+          <label><input type="radio" name="hasPrices" value="نعم"><span>نعم</span></label>
+          <label><input type="radio" name="hasPrices" value="لا"><span>لا</span></label>
+        </div>
+        <div class="err" id="err-hasPrices">اختار نعم أو لا.</div>
+      </div>
+
+      <div class="field" data-field id="field-hasLogo">
+        <span class="lbl">عندك شعار (لوجو) للمحل؟ <span class="req">*</span></span>
+        <div class="seg">
+          <label><input type="radio" name="hasLogo" value="نعم"><span>نعم</span></label>
+          <label><input type="radio" name="hasLogo" value="لا"><span>لا</span></label>
+        </div>
+        <div class="err" id="err-hasLogo">اختار نعم أو لا.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><span class="num">٣</span><h2 class="step-title">الشحن والتواصل</h2></div>
+
+      <div class="field" data-field>
+        <label for="address">العنوان <span class="opt">(اختياري)</span></label>
+        <input id="address" name="address" type="text" placeholder="المحافظة والمنطقة، واسم الشارع لو حابب" maxlength="140">
+      </div>
+
+      <div class="field" data-field>
+        <label for="hours">مواعيد العمل <span class="opt">(اختياري)</span></label>
+        <input id="hours" name="hours" type="text" placeholder="مثال: كل يوم من ١٠ الصبح لـ ١١ بالليل" maxlength="120">
+      </div>
+
+      <div class="field" data-field id="field-govs">
+        <span class="lbl">المحافظات اللي بتشحن لها <span class="req">*</span></span>
+        <div class="chips" style="margin-bottom:10px">
+          <label class="chip">
+            <input type="checkbox" id="allGov" name="allGov" value="كل محافظات مصر"><span>كل محافظات مصر</span>
+          </label>
+        </div>
+        <div class="chips" id="govChips"></div>
+        <div class="hint">لو بتشحن لمحافظات محددة، اختارها من اللي فوق.</div>
+        <div class="err" id="err-govs">اختار «كل محافظات مصر» أو حدد محافظة واحدة على الأقل.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><span class="num">٤</span><h2 class="step-title">الباقة والملاحظات</h2></div>
+
+      <div class="field" data-field id="field-pkg">
+        <span class="lbl">الباقة المطلوبة <span class="req">*</span></span>
+        <div class="pkgs" id="pkgs">
+          <label class="pkg"><input type="radio" name="pkg" value="الباقة الأساسية"><span class="pkg-box"><span class="dot"></span><span><span class="pkg-name">الباقة الأساسية</span></span></span></label>
+          <label class="pkg"><input type="radio" name="pkg" value="الباقة المتوسطة"><span class="pkg-box"><span class="dot"></span><span><span class="pkg-name">الباقة المتوسطة</span></span></span></label>
+          <label class="pkg"><input type="radio" name="pkg" value="الباقة الكاملة"><span class="pkg-box"><span class="dot"></span><span><span class="pkg-name">الباقة الكاملة</span></span></span></label>
+          <label class="pkg"><input type="radio" name="pkg" value="مش متأكد — عايز أعرف الفروق"><span class="pkg-box"><span class="dot"></span><span><span class="pkg-name">مش متأكد</span></span></span></label>
+        </div>
+        <div class="hint">مش عارف الفرق بينهم؟ اختار «مش متأكد»، وأحمد هيوضّحلك الفروق والسعر المناسب لمحلك قبل أي دفع.</div>
+        <div class="err" id="err-pkg">اختار الباقة، أو «مش متأكد» ونساعدك.</div>
+      </div>
+
+      <div class="field" data-field>
+        <label for="notes">ملاحظات <span class="opt">(اختياري)</span></label>
+        <textarea id="notes" name="notes" placeholder="أي حاجة تانية تحب تقولها: ألوان بتحبها، متجر شوفته وعجبك، ميعاد مناسب للكلام…" maxlength="500"></textarea>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn" id="sendBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.4a9.9 9.9 0 0 0 4.68 1.2h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2Zm5.8 14.03c-.24.68-1.4 1.3-1.94 1.35-.5.05-.96.23-3.3-.7-2.8-1.1-4.58-3.96-4.72-4.15-.14-.19-1.13-1.5-1.13-2.86 0-1.36.72-2.03.97-2.31.25-.28.55-.35.73-.35.19 0 .37 0 .53.01.17.01.4-.06.62.47.23.55.78 1.9.85 2.04.07.14.11.3.02.48-.09.19-.14.3-.28.47-.14.16-.29.36-.42.48-.14.14-.28.29-.12.57.16.28.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.24 1.38.28.14.44.12.6-.07.16-.19.7-.82.88-1.1.19-.28.37-.23.62-.14.25.09 1.6.76 1.88.9.28.14.46.21.53.33.07.11.07.68-.17 1.35Z"/></svg>
+        <span>ابعت الطلب على واتساب</span>
+      </button>
+      <p class="fineprint">بياناتك بتوصل على واتساب رمزو بس، ومفيش أي حاجة بتتحفظ على النت.</p>
+    </div>
+  </form>
+
+  <section class="card success" id="success" aria-live="polite">
+    <div class="tick">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3F7D4E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+    </div>
+    <h2>تم تجهيز طلبك</h2>
+    <p>لو واتساب فتح لوحده، دوس <b>إرسال</b> في المحادثة وطلبك يوصلنا على طول.</p>
+    <p class="small">لو مفتحش، اضغط الزرار اللي تحت.</p>
+    <a class="again" id="reopen" href="#" target="_blank" rel="noopener">افتح واتساب وأرسل الطلب</a>
+    <br>
+    <button type="button" class="linkbtn" id="editBtn">تعديل بيانات الطلب</button>
+  </section>
+
+  <footer class="foot">
+    <b>رمزو</b> — متاجر إلكترونية لمحلات مصر<br>
+    الاستمارة دي مجرد رسالة واتساب، مفيش سيرفر ومفيش حفظ بيانات.
+  </footer>
+</div>
+
+<script>
+/* ============================================================
+   رقم الواتساب اللي الطلبات بتوصل عليه — غيّره من هنا بس
+   ============================================================ */
+const WHATSAPP_NUMBER = '201285877968';
+/* ============================================================ */
+
+const GOVS = ['القاهرة','الجيزة','الإسكندرية','القليوبية','الشرقية','الدقهلية','الغربية','المنوفية','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','البحيرة','بني سويف','الفيوم','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','مطروح','شمال سيناء','جنوب سيناء','الوادي الجديد'];
+
+const form = document.getElementById('intakeForm');
+const success = document.getElementById('success');
+const reopen = document.getElementById('reopen');
+const govChips = document.getElementById('govChips');
+const allGov = document.getElementById('allGov');
+const activity = document.getElementById('activity');
+const activityOtherField = document.getElementById('activityOtherField');
+
+/* محافظات */
+GOVS.forEach(function (g, i) {
+  const id = 'gov' + i;
+  const label = document.createElement('label');
+  label.className = 'chip';
+  label.innerHTML = '<input type="checkbox" id="' + id + '" name="govs" value="' + g + '"><span>' + g + '</span>';
+  govChips.appendChild(label);
+});
+const govBoxes = Array.prototype.slice.call(govChips.querySelectorAll('input'));
+
+allGov.addEventListener('change', function () {
+  govChips.style.opacity = allGov.checked ? '.45' : '1';
+  if (allGov.checked) govBoxes.forEach(function (b) { b.checked = false; });
+  clearError(allGov.closest('.field'));
+});
+govBoxes.forEach(function (b) {
+  b.addEventListener('change', function () {
+    if (b.checked && allGov.checked) { allGov.checked = false; govChips.style.opacity = '1'; }
+    clearError(allGov.closest('.field'));
+  });
+});
+
+/* نوع النشاط: أخرى */
+activity.addEventListener('change', function () {
+  const other = activity.value === 'أخرى';
+  activityOtherField.hidden = !other;
+  if (!other) { document.getElementById('activityOther').value = ''; clearError(activityOtherField); }
+  clearError(activity.closest('.field'));
+});
+
+/* أدوات */
+function val(id) { return (document.getElementById(id).value || '').trim(); }
+function radio(name) { const el = form.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ''; }
+function setError(field) { if (field) field.classList.add('invalid'); }
+function clearError(field) { if (field) field.classList.remove('invalid'); }
+function fieldOf(el) { return el.closest('.field'); }
+
+/* شيل الخطأ أول ما المستخدم يكتب */
+form.querySelectorAll('input,textarea,select').forEach(function (el) {
+  const ev = (el.type === 'radio' || el.type === 'checkbox' || el.tagName === 'SELECT') ? 'change' : 'input';
+  el.addEventListener(ev, function () { clearError(fieldOf(el)); });
+});
+
+function digits(s) { return (s || '').replace(/[^\d]/g, ''); }
+
+function validate() {
+  const bad = [];
+  const set = function (id, ok) { const f = document.getElementById(id); if (!ok) { setError(fieldOf(f)); bad.push(f); } };
+
+  set('shopName', val('shopName').length >= 2);
+  set('ownerName', val('ownerName').length >= 2);
+
+  const ph = digits(val('phone'));
+  set('phone', ph.length >= 10 && ph.length <= 15);
+
+  set('activity', val('activity') !== '');
+  if (val('activity') === 'أخرى') set('activityOther', val('activityOther').length >= 2);
+
+  set('sections', val('sections').length >= 2);
+  set('products', val('products') !== '');
+
+  const setRadio = function (name, fieldId, firstInput) {
+    if (radio(name) === '') {
+      const f = document.getElementById(fieldId);
+      setError(f); bad.push(firstInput || f);
+    }
+  };
+  setRadio('hasPhotos', 'field-hasPhotos', document.querySelector('input[name="hasPhotos"]'));
+  setRadio('hasPrices', 'field-hasPrices', document.querySelector('input[name="hasPrices"]'));
+  setRadio('hasLogo', 'field-hasLogo', document.querySelector('input[name="hasLogo"]'));
+  setRadio('pkg', 'field-pkg', document.querySelector('input[name="pkg"]'));
+
+  const govOk = allGov.checked || govBoxes.some(function (b) { return b.checked; });
+  if (!govOk) { setError(document.getElementById('field-govs')); bad.push(allGov); }
+  return bad;
+}
+
+function buildMessage() {
+  const govs = allGov.checked ? 'كل محافظات مصر'
+    : govBoxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; }).join('، ');
+
+  const act = val('activity') === 'أخرى' ? 'أخرى — ' + val('activityOther') : val('activity');
+
+  const lines = [
+    '*طلب متجر جديد — رمزو*',
+    '',
+    '*١. بيانات المحل*',
+    '• اسم المحل: ' + val('shopName'),
+    '• صاحب المحل: ' + val('ownerName'),
+    '• رقم الواتساب: ' + val('phone'),
+    '• نوع النشاط: ' + act,
+    '',
+    '*٢. المتجر والمحتوى*',
+    '• الأقسام: ' + val('sections').replace(/\n+/g, ' / '),
+    '• عدد المنتجات: ' + val('products'),
+    '• صور منتجات جاهزة: ' + radio('hasPhotos'),
+    '• أسعار جاهزة: ' + radio('hasPrices'),
+    '• شعار (لوجو): ' + radio('hasLogo'),
+    '',
+    '*٣. الشحن والتواصل*',
+    '• العنوان: ' + (val('address') || '—'),
+    '• مواعيد العمل: ' + (val('hours') || '—'),
+    '• بيشحن لـ: ' + govs,
+    '',
+    '*٤. الباقة والملاحظات*',
+    '• الباقة: ' + radio('pkg'),
+    '• ملاحظات: ' + (val('notes') || '—')
+  ];
+  return lines.join('\n');
+}
+
+function whatsappUrl(text) {
+  return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text);
+}
+
+form.addEventListener('submit', function (e) {
+  e.preventDefault();
+  const bad = validate();
+  if (bad.length) {
+    const first = bad[0];
+    const target = first.closest('.field') || first;
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (first.focus) setTimeout(function () { try { first.focus({ preventScroll: true }); } catch (err) { first.focus(); } }, 260);
+    return;
+  }
+
+  const url = whatsappUrl(buildMessage());
+  reopen.href = url;
+
+  const win = window.open(url, '_blank');
+  form.style.display = 'none';
+  success.classList.add('show');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  if (!win) { /* المتصفح منع النافذة: الزرار الاحتياطي ظاهر */ }
+});
+
+document.getElementById('editBtn').addEventListener('click', function () {
+  success.classList.remove('show');
+  form.style.display = '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
