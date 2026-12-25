@@ -106,8 +106,10 @@
     if (!track || !list.length) return;
     track.innerHTML = list.map(function (s, i) {
       var src = img(s.image_url, 'm'), ss = imgset(s.image_url, 'm', 800, 'w', 1200);
-      return '<div class="h-slide"><img src="' + esc(src) + '"' + (ss ? ' srcset="' + ss + '" sizes="100vw"' : '') +
-        ' alt="' + esc(s.title || '') + '" width="1200" height="686"' + (i ? ' loading="lazy"' : ' fetchpriority="high"') + ' decoding="async">' +
+      var pv = img(s.image_url, 'p');
+      return '<div class="h-slide"><picture>' + (pv ? '<source media="(max-width:760px)" srcset="' + esc(pv) + '">' : '') +
+        '<img src="' + esc(src) + '"' + (ss ? ' srcset="' + ss + '" sizes="100vw"' : '') +
+        ' alt="' + esc(s.title || '') + '" width="1200" height="686"' + (i ? ' loading="lazy"' : ' fetchpriority="high"') + ' decoding="async"></picture>' +
         '<div class="h-in">' + (s.kicker ? '<span class="kicker">' + esc(s.kicker) + '</span>' : '') +
         '<h1>' + esc(s.title || '') + '</h1>' + (s.description ? '<p>' + esc(s.description) + '</p>' : '') +
         '<div class="hero-cta">' +
