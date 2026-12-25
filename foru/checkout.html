@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0A0A0B">
+<title>إتمام الطلب | FOR U</title>
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="checkout">
+<div id="site-header"></div>
+<main>
+  <section class="phead"><div class="wrap">
+    <div class="crumbs"><a href="index.html">الرئيسية</a> / <a href="cart.html">السلة</a> / <span>إتمام الطلب</span></div>
+    <h1>إتمام الطلب</h1>
+    <p>املأ بياناتك، والطلب هيتبعت لنا على واتساب برسالة منسقة.</p>
+  </div></section>
+  <div class="wrap"><div class="cart-wrap">
+    <div>
+      <form id="co-form" novalidate>
+        <div class="field"><label for="name">الاسم</label><input id="name" autocomplete="name" placeholder="اسمك الكامل"><span class="msg">اكتب اسمك (٣ حروف على الأقل)</span></div>
+        <div class="field"><label for="phone">رقم الموبايل</label><input id="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"><span class="msg">رقم مصري صحيح (١١ رقم يبدأ بـ 01)</span></div>
+        <div class="field"><label for="zone">المحافظة</label><select id="zone"></select><span class="msg">اختار المحافظة عشان نحسب الشحن</span></div>
+        <div class="field"><label for="address">العنوان بالتفصيل</label><input id="address" autocomplete="street-address" placeholder="الشارع، رقم العمارة، الدور، علامة مميزة"><span class="msg">اكتب عنوان واضح (٨ حروف على الأقل)</span></div>
+        <div class="field"><label for="notes">ملاحظات (اختياري)</label><textarea id="notes" placeholder="وقت مناسب للتوصيل، تغليف هدية، أي حاجة تانية"></textarea></div>
+        <div class="paybox"><b>طريقة الدفع</b><p data-st="paymentNote"></p></div>
+      </form>
+      <p class="note">بالتأكيد على واتساب بنأكد الشحن والوقت والسعر النهائي قبل أي حاجة.</p>
+    </div>
+    <div class="panel" id="co-summary"></div>
+  </div></div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

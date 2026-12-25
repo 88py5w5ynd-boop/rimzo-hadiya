@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0A0A0B">
+<title>تواصل معنا | FOR U</title>
+<meta name="description" content="تواصل مع FOR U — واتساب، إنستجرام، فيسبوك، تيك توك.">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="contact">
+<div id="site-header"></div>
+<main>
+  <section class="phead"><div class="wrap">
+    <div class="crumbs"><a href="index.html">الرئيسية</a> / <span>تواصل معنا</span></div>
+    <h1>تواصل معنا</h1>
+    <p>محتار في هدية؟ عايز تعرف مقاس أو سعر؟ ابعتلنا وهنرد عليك.</p>
+  </div></section>
+  <div class="wrap"><div class="split">
+    <div class="card-soft">
+      <h3 style="font-size:19px;margin-bottom:14px">قوللنا محتاج إيه</h3>
+      <form id="c-form" novalidate>
+        <div class="field"><label for="c-name">اسمك</label><input id="c-name" placeholder="اسمك"></div>
+        <div class="field"><label for="c-msg">رسالتك</label><textarea id="c-msg" placeholder="مثال: عايز بوكس هدية لخطيبتي في حدود ٧٠٠ جنيه"></textarea></div>
+        <button class="btn wide" type="submit">ابعت على واتساب</button>
+      </form>
+      <p class="note">الرسالة بتفتح واتساب جاهزة — مش بتتحفظ على الموقع.</p>
+    </div>
+    <div class="card-soft">
+      <h3 style="font-size:19px;margin-bottom:14px">بيانات المحل</h3>
+      <div class="info-list">
+        <div><i>📍</i><div><b>العنوان</b><span data-st="address"></span></div></div>
+        <div><i>🕙</i><div><b>المواعيد</b><span data-st="hours"></span></div></div>
+        <div><i>💬</i><div><b>واتساب</b><span>أسرع طريقة للرد</span></div></div>
+        <div><i>💳</i><div><b>الدفع</b><span data-st="paymentNote"></span></div></div>
+      </div>
+      <div class="socials">
+        <a href="#" data-href="instagram" target="_blank" rel="noopener">إنستجرام</a>
+        <a href="#" data-href="facebook" target="_blank" rel="noopener">فيسبوك</a>
+        <a href="#" data-href="tiktok" target="_blank" rel="noopener">تيك توك</a>
+      </div>
+      <a class="btn wide mt" href="#" data-wa target="_blank" rel="noopener">افتح واتساب</a>
+    </div>
+  </div></div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const f = document.getElementById('c-form');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const n = document.getElementById('c-name').value.trim();
+    const m = document.getElementById('c-msg').value.trim();
+    if(!m){ document.getElementById('c-msg').closest('.field').classList.add('err'); return; }
+    const t = 'رسالة من موقع FOR U\n\n' + (n ? 'الاسم: ' + n + '\n' : '') + 'الرسالة: ' + m;
+    window.open('https://wa.me/' + STORE_CONFIG.whatsapp + '?text=' + encodeURIComponent(t), '_blank');
+  });
+});
+</script>
+</body>
+</html>
