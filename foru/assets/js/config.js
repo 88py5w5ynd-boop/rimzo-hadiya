@@ -4,11 +4,16 @@
    ========================================================== */
 
 const STORE_CONFIG = {
+  /* ===== Supabase: قاعدة البيانات =====
+     الـanon key ده مفتاح عام مسموح يبان في الكود (كل حماية البيانات على السيرفر بـRLS).
+     ممنوع تحط هنا أي مفتاح service_role. */
+  supabase: {
+    url: 'https://bgdmtvccgnkmzefhqive.supabase.co',
+    anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJnZG10dmNjZ25rbXplZmhxaXZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxNTAyMzksImV4cCI6MjExMzcyNjIzOX0.VNgfWWawFrYCeYyqImBWqUVIRITrqU5wflo97EMkDqA'
+  },
+
   /* رقم واتساب المحل (دولي: 20 + الرقم من غير الصفر الأول) */
   whatsapp: '201028147066',
-
-  /* باسورد لوحة التحكم */
-  adminPassword: 'FORU-2026',
 
   /* بيانات المحل */
   storeName: 'FOR U',

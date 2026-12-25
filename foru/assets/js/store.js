@@ -11,24 +11,46 @@ const S = {
   /* ---------- settings (config + overrides) ---------- */
   settings(){
     const o = S.read(LS.set, {}) || {};
-    return Object.assign({}, STORE_CONFIG, o);
+    /* الإعدادات اللي على السيرفر بتحكم الأول، واللي في المتصفح بديل لو الاتصال وقع */
+    return Object.assign({}, STORE_CONFIG, o, SB.data.settings || {});
   },
   saveSettings(patch){
     const o = S.read(LS.set, {}) || {};
     S.write(LS.set, Object.assign(o, patch));
+    if(SB.online){
+      SB.data.settings = Object.assign({}, SB.data.settings || {}, patch);
+      return SB.saveSettingsObj(SB.data.settings);
+    }
+    return Promise.resolve();
   },
 
   /* ---------- products ---------- */
   products(){
+    if(SB.data.products) return SB.data.products;
     const saved = S.read(LS.prod, null);
     const base = (saved && Array.isArray(saved) && saved.length) ? saved : JSON.parse(JSON.stringify(FORU_PRODUCTS));
     return base;
   },
-  saveProducts(list){ S.write(LS.prod, list); },
-  resetProducts(){ localStorage.removeItem(LS.prod); },
+  saveProducts(list){
+    SB.data.products = list;
+    S.write(LS.prod, list);
+    return SB.online ? SB.syncProducts(list) : Promise.resolve();
+  },
+  resetProducts(){
+    localStorage.removeItem(LS.prod);
+    SB.data.products = JSON.parse(JSON.stringify(FORU_PRODUCTS));
+    return SB.online ? SB.syncProducts(SB.data.products) : Promise.resolve();
+  },
   product(id){ return S.products().find(p => p.id === id) || null; },
-  categories(){ const c = S.read(LS.cats, null); return (c && Array.isArray(c) && c.length) ? c : FORU_CATEGORIES.slice(); },
-  saveCategories(list){ S.write(LS.cats, list); },
+  categories(){
+    if(SB.data.categories) return SB.data.categories;
+    const c = S.read(LS.cats, null); return (c && Array.isArray(c) && c.length) ? c : FORU_CATEGORIES.slice();
+  },
+  saveCategories(list){
+    SB.data.categories = list;
+    S.write(LS.cats, list);
+    return SB.online ? SB.syncCategories(list) : Promise.resolve();
+  },
   catName(id){ const c = S.categories().find(x => x.id === id); return c ? c.name : ''; },
   inStock(p){ return !(p.stock !== null && p.stock !== undefined && Number(p.stock) <= 0); },
 
@@ -67,9 +89,14 @@ const S = {
   },
 
   /* ---------- orders ---------- */
-  orders(){ return S.read(LS.ord, []) || []; },
-  addOrder(o){ const l = S.orders(); l.unshift(o); S.write(LS.ord, l); },
-  saveOrders(l){ S.write(LS.ord, l); },
+  orders(){ return SB.data.orders || S.read(LS.ord, []) || []; },
+  addOrder(o){
+    const l = S.orders(); l.unshift(o);
+    if(SB.data.orders) SB.data.orders = l;
+    S.write(LS.ord, l);
+    if(SB.online) SB.createOrder(o).catch(e => console.warn('الأوردر اتحفظ محليًا بس', e));
+  },
+  saveOrders(l){ S.write(LS.ord, l); if(SB.data.orders) SB.data.orders = l; },
 
   /* ---------- WhatsApp ---------- */
   orderText(o){

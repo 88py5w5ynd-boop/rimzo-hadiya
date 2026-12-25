@@ -3,29 +3,51 @@ const A = {
   tab: 'overview',
   TABS: [['overview','نظرة عامة'],['products','المنتجات'],['cats','الأقسام'],['orders','الأوردرات'],['ship','الشحن'],['settings','الإعدادات'],['backup','نسخة احتياطية']],
 
-  pw(){ return S.settings().adminPassword || STORE_CONFIG.adminPassword; },
   toast(m){ let t=document.querySelector('.toast'); if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);} t.textContent=m; t.classList.add('show'); clearTimeout(A._t); A._t=setTimeout(()=>t.classList.remove('show'),2000); },
   esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); },
   modal(html){ const m=document.getElementById('modal'); document.getElementById('modal-box').innerHTML=html; m.classList.add('open'); },
   close(){ document.getElementById('modal').classList.remove('open'); },
 
-  boot(){
+  async boot(){
     const h = (location.hash || '').replace('#','');
     if(A.TABS.some(t => t[0] === h)) A.tab = h;
-    if(sessionStorage.getItem(LS.auth) === '1') A.show();
-    document.getElementById('pw-btn').onclick = () => {
-      const v = document.getElementById('pw').value;
-      if(v === A.pw()){ sessionStorage.setItem(LS.auth,'1'); A.show(); }
-      else { document.getElementById('pw-err').classList.add('show'); }
-    };
-    document.getElementById('pw').addEventListener('keydown', e => { if(e.key === 'Enter') document.getElementById('pw-btn').click(); });
-    document.getElementById('logout').onclick = () => { sessionStorage.removeItem(LS.auth); location.reload(); };
+    SB.init();
+    await SB.load();
+    if(await SB.ensureSession()){
+      if(await SB.isAdmin()) await A.show();
+      else SB.clearSession();
+    }
+    document.getElementById('pw-btn').onclick = A.login;
+    document.getElementById('pw').addEventListener('keydown', e => { if(e.key === 'Enter') A.login(); });
+    document.getElementById('adm-email').addEventListener('keydown', e => { if(e.key === 'Enter') A.login(); });
+    document.getElementById('logout').onclick = async () => { await SB.signOut(); location.reload(); };
     document.getElementById('modal').addEventListener('click', e => { if(e.target.id === 'modal') A.close(); });
   },
-  show(){
+  async login(){
+    const email = document.getElementById('adm-email').value.trim();
+    const pw = document.getElementById('pw').value;
+    const err = document.getElementById('pw-err');
+    err.classList.remove('show');
+    if(!email || !pw){ err.textContent = 'اكتب الإيميل والباسورد'; err.classList.add('show'); return; }
+    const btn = document.getElementById('pw-btn');
+    btn.disabled = true; btn.textContent = 'بيدخل...';
+    try{
+      await SB.signIn(email, pw);
+      if(!(await SB.isAdmin())){ await SB.signOut(); throw new Error('الحساب ده مش أدمن على المتجر'); }
+      await A.show();
+    }catch(e){
+      err.textContent = e.message || 'مش قادرين ندخّلك';
+      err.classList.add('show');
+    }finally{ btn.disabled = false; btn.textContent = 'دخول'; }
+  },
+  async show(){
     document.getElementById('login').style.display = 'none';
     document.getElementById('app').style.display = '';
+    await A.loadOrders();
     A.paintTabs(); A.render();
+  },
+  async loadOrders(){
+    try{ if(SB.online) await SB.fetchOrders(); }catch(e){ console.warn('الأوردرات مش راجعة', e); }
   },
   paintTabs(){
     document.getElementById('tabs').innerHTML = A.TABS.map(([id,l]) => `<button class="adm-tab ${A.tab===id?'on':''}" data-tab="${id}">${l}</button>`).join('');
@@ -60,7 +82,7 @@ const A = {
     </div>
     <div class="card">
       <h2>ملاحظات مهمة</h2>
-      <p class="hint" style="margin:0">التعديلات اللي بتعملها هنا بتتحفظ في <b>المتصفح ده</b> بس (الموقع ستاتيك من غير سيرفر). عشان التغيير يبان لكل الناس: عدّل <b>assets/js/data.js</b> أو استخدم «نسخة احتياطية» وارفع الملف. الأوردرات بتوصلك على واتساب كمان، فمش هتضيع.</p>
+      <p class="hint" style="margin:0">كل تعديل هنا بيتحفظ في <b>قاعدة البيانات</b> وبايان على الموقع العام على طول. ${SB.online ? 'متصل بقاعدة البيانات ✓' : '⚠️ السيرفر مش متاح دلوقتي — أي تعديل هيتحفظ محليًا بس لحد ما الاتصال يرجع.'}</p>
     </div>`;
   },
   pill(s){
@@ -156,10 +178,12 @@ const A = {
         featured: document.getElementById('f-feat').checked,
         video: (id ? S.product(id).video : '') || ''
       };
-      const list = S.products();
+      const list = S.products().slice();
       if(id){ const i = list.findIndex(x => x.id === id); list[i] = obj; } else list.unshift(obj);
-      try{ S.saveProducts(list); }catch(e){ A.toast('الصور كبيرة أوي — قلل عددها'); return; }
-      A.close(); A.render(); A.toast('اتحفظ ✓');
+      A.close(); A.render();
+      S.saveProducts(list)
+        .then(() => A.toast('اتحفظ ✓ — ظاهر على الموقع'))
+        .catch(e => { console.warn(e); A.toast('اتحفظ محليًا بس — السيرفر مش راح'); });
     };
   },
 
@@ -247,12 +271,20 @@ const A = {
         <div><label>إنستجرام</label><input id="t-ig" value="${A.esc(st.instagram)}"></div>
         <div><label>فيسبوك</label><input id="t-fb" value="${A.esc(st.facebook)}"></div>
         <div><label>تيك توك</label><input id="t-tt" value="${A.esc(st.tiktok)}"></div>
-        <div><label>باسورد اللوحة (جديد)</label><input id="t-pw" placeholder="سيبه فاضي = من غير تغيير"></div>
+        <div><label>إيميل الأدمن</label><input id="t-admin-mail" value="${A.esc((SB.session && SB.session.user && SB.session.user.email) || '')}" disabled dir="ltr"></div>
       </div>
       <div style="margin-top:10px"><label>طريقة الدفع (نص)</label><input id="t-pay" value="${A.esc(st.paymentNote)}"></div>
       <div style="margin-top:10px"><label>الشريط اللي فوق</label><input id="t-ann" value="${A.esc(st.announcement)}"></div>
       <button class="btn sm" id="t-save" style="margin-top:14px">حفظ الإعدادات</button>
-      <p class="mini">باسورد اللوحة هنا للتحكم السريع — الموقع ستاتيك، فأي حد يقدر يقرا الكود. متحطش فيه حاجة حساسة.</p>
+      <div class="card" style="margin-top:14px">
+        <h2>باسورد اللوحة</h2>
+        <p class="hint">الدخول بحساب Supabase Auth (إيميل وباسورد) — مفيش باسورد مكتوب في كود الموقع.</p>
+        <div class="grid2">
+          <div><label>باسورد جديد</label><input id="t-pw1" type="password" dir="ltr"></div>
+          <div><label>تأكيد الباسورد</label><input id="t-pw2" type="password" dir="ltr"></div>
+        </div>
+        <button class="btn sm" id="t-pw-save" style="margin-top:10px">تغيير الباسورد</button>
+      </div>
     </div>`;
   },
 
@@ -281,26 +313,39 @@ const A = {
     document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
       const p = S.product(b.dataset.del);
       if(!confirm('تحذف «' + p.name + '»؟')) return;
-      S.saveProducts(S.products().filter(x => x.id !== b.dataset.del)); A.render(); A.toast('اتحذف');
+      S.saveProducts(S.products().filter(x => x.id !== b.dataset.del))
+        .then(() => { A.render(); A.toast('اتحذف من الموقع'); })
+        .catch(() => { A.render(); A.toast('اتحذف محليًا بس'); });
     });
     if($('#c-add')) $('#c-add').onclick = () => {
       const v = $('#c-new').value.trim(); if(!v) return;
-      const l = S.categories(); l.push({ id:'c-' + S.uid(''), name:v, note:'' }); S.saveCategories(l); A.render(); A.toast('اتضاف');
+      const l = S.categories().slice(); l.push({ id:'c-' + S.uid(''), name:v, note:'' });
+      S.saveCategories(l).then(() => A.toast('اتضاف ✓')).catch(() => A.toast('اتضاف محليًا بس'));
+      A.render();
     };
     document.querySelectorAll('[data-cname]').forEach(inp => inp.onchange = () => {
-      const l = S.categories(); const c = l.find(x => x.id === inp.dataset.cname); if(c){ c.name = inp.value.trim(); S.saveCategories(l); A.toast('اتحفظ ✓'); }
+      const l = S.categories(); const c = l.find(x => x.id === inp.dataset.cname);
+      if(c){ c.name = inp.value.trim(); S.saveCategories(l).then(() => A.toast('اتحفظ ✓')).catch(() => A.toast('اتحفظ محليًا بس')); }
     });
     document.querySelectorAll('[data-cdel]').forEach(b => b.onclick = () => {
       const l = S.categories().filter(x => x.id !== b.dataset.cdel);
       if(!l.length){ A.toast('لازم قسم واحد على الأقل'); return; }
-      S.saveCategories(l); A.render(); A.toast('اتحذف');
+      S.saveCategories(l).then(() => A.toast('اتحذف')).catch(() => A.toast('اتحذف محليًا بس')); A.render();
     });
     document.querySelectorAll('[data-ost]').forEach(sel => sel.onchange = () => {
-      const l = S.orders(); const o = l.find(x => x.code === sel.dataset.ost); if(o){ o.status = sel.value; S.saveOrders(l); A.toast('الحالة اتحدّثت'); }
+      const l = S.orders(); const o = l.find(x => x.code === sel.dataset.ost);
+      if(o){
+        o.status = sel.value; S.saveOrders(l);
+        if(SB.online) SB.updateOrder(o.code, { status: sel.value }).then(() => A.toast('الحالة اتحدّثت')).catch(() => A.toast('الحالة اتغيرت محليًا بس'));
+        else A.toast('الحالة اتغيرت محليًا بس');
+      }
     });
     document.querySelectorAll('[data-odel]').forEach(b => b.onclick = () => {
       if(!confirm('تحذف الأوردر ' + b.dataset.odel + '؟')) return;
-      S.saveOrders(S.orders().filter(x => x.code !== b.dataset.odel)); A.render();
+      const code = b.dataset.odel;
+      S.saveOrders(S.orders().filter(x => x.code !== code));
+      if(SB.online) SB.deleteOrder(code).catch(e => console.warn(e));
+      A.render();
     });
     if($('#o-csv')) $('#o-csv').onclick = () => {
       const rows = [['code','date','name','phone','zone','items','subtotal','shipping','total','status']];
@@ -314,8 +359,8 @@ const A = {
       st.shippingNote = $('#s-note').value.trim();
       document.querySelectorAll('[data-zfee]').forEach(i => { const z = st.shippingZones.find(x => x.id === i.dataset.zfee); if(z) z.fee = Number(i.value || 0); });
       document.querySelectorAll('[data-zeta]').forEach(i => { const z = st.shippingZones.find(x => x.id === i.dataset.zeta); if(z) z.eta = i.value.trim(); });
-      S.saveSettings({ freeShippingOver: st.freeShippingOver, shippingNote: st.shippingNote, shippingZones: st.shippingZones });
-      A.toast('اتحفظ ✓');
+      S.saveSettings({ freeShippingOver: st.freeShippingOver, shippingNote: st.shippingNote, shippingZones: st.shippingZones })
+        .then(() => A.toast('اتحفظ ✓ — ظاهر على الموقع')).catch(() => A.toast('اتحفظ محليًا بس'));
     };
     if($('#t-save')) $('#t-save').onclick = () => {
       const patch = {
@@ -324,8 +369,14 @@ const A = {
         instagram: $('#t-ig').value.trim(), facebook: $('#t-fb').value.trim(), tiktok: $('#t-tt').value.trim(),
         paymentNote: $('#t-pay').value.trim(), announcement: $('#t-ann').value.trim()
       };
-      const np = $('#t-pw').value.trim(); if(np) patch.adminPassword = np;
-      S.saveSettings(patch); A.toast('اتحفظ ✓');
+      S.saveSettings(patch).then(() => A.toast('اتحفظ ✓ — ظاهر على الموقع')).catch(() => A.toast('اتحفظ محليًا بس — السيرفر مش راح'));
+    };
+    if($('#t-pw-save')) $('#t-pw-save').onclick = async () => {
+      const p1 = $('#t-pw1').value, p2 = $('#t-pw2').value;
+      if(p1.length < 8){ A.toast('الباسورد ٨ حروف على الأقل'); return; }
+      if(p1 !== p2){ A.toast('الباسوردين مش زي بعض'); return; }
+      try{ await SB.changePassword(p1); $('#t-pw1').value = ''; $('#t-pw2').value = ''; A.toast('الباسورد اتغيّر ✓'); }
+      catch(e){ A.toast(e.message || 'مقدرناش نغيّر الباسورد'); }
     };
     if($('#b-export')) $('#b-export').onclick = () => {
       const data = { products:S.products(), settings:S.settings(), orders:S.orders(), categories:S.categories(), at:new Date().toISOString() };

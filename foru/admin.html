@@ -15,11 +15,12 @@
   <div class="login-box">
     <img src="assets/img/logo-md.png" alt="FOR U">
     <h1>لوحة التحكم</h1>
-    <p>ادخل الباسورد عشان تدير المتجر.</p>
-    <div class="field"><input id="pw" type="password" placeholder="الباسورد" autocomplete="current-password"></div>
+    <p>ادخل بإيميل وباسورد الأدمن.</p>
+    <div class="field"><input id="adm-email" type="email" placeholder="الإيميل" autocomplete="username" dir="ltr"></div>
+    <div class="field"><input id="pw" type="password" placeholder="الباسورد" autocomplete="current-password" dir="ltr"></div>
     <button class="btn wide" id="pw-btn">دخول</button>
-    <div class="err-txt" id="pw-err">الباسورد غلط</div>
-    <p class="mini">الباسورد موجود في <b>assets/js/config.js</b> في المتغير <b>adminPassword</b> — وتقدر تغيّره من تبويب الإعدادات.</p>
+    <div class="err-txt" id="pw-err">الإيميل أو الباسورد غلط</div>
+    <p class="mini">الدخول بحساب Supabase Auth — مفيش باسورد مكتوب في كود الموقع.</p>
   </div>
 </div>
 
@@ -41,6 +42,7 @@
 <div class="modal" id="modal"><div class="modal-box" id="modal-box"></div></div>
 <script src="assets/js/config.js"></script>
 <script src="assets/js/data.js"></script>
+<script src="assets/js/sb.js"></script>
 <script src="assets/js/store.js"></script>
 <script src="assets/js/admin.js"></script>
 </body>

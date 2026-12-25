@@ -397,14 +397,19 @@ function initInfo(){
 
 /* ================= BOOT ================= */
 document.addEventListener('DOMContentLoaded', () => {
-  chrome();
-  initInfo();
-  const page = document.body.dataset.page;
-  if(page === 'home') initHome();
-  if(page === 'shop') initShop();
-  if(page === 'product') initProduct();
-  if(page === 'cart') initCart();
-  if(page === 'checkout') initCheckout();
-  if(page === 'about' || page === 'contact') initInfo();
-  if(page === 'cart' || page === 'checkout') S.syncBar();
+  function boot(){
+    chrome();
+    initInfo();
+    const page = document.body.dataset.page;
+    if(page === 'home') initHome();
+    if(page === 'shop') initShop();
+    if(page === 'product') initProduct();
+    if(page === 'cart') initCart();
+    if(page === 'checkout') initCheckout();
+    if(page === 'about' || page === 'contact') initInfo();
+    if(page === 'cart' || page === 'checkout') S.syncBar();
+  }
+  /* بنجيب البيانات من السيرفر الأول (٦ ثواني حد أقصى)، ولو فشل بنكمل بالبيانات المحلية */
+  const ready = SB.enabled() ? SB.load() : Promise.resolve(false);
+  Promise.race([ready, new Promise(r => setTimeout(r, 6000))]).then(boot).catch(boot);
 });
