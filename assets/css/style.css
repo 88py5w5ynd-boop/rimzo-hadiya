@@ -275,7 +275,9 @@ svg{display:block}
 /* ---------- واتساب + التاب بار ---------- */
 .wa-float{position:fixed;inset-inline-end:18px;bottom:22px;z-index:70;display:inline-flex;align-items:center;gap:9px;
   padding:12px 18px;border-radius:999px;background:#14813F;color:#fff;font-weight:700;font-size:13.5px;
-  box-shadow:0 12px 28px rgba(20,129,63,.34);transition:.22s}
+  box-shadow:0 12px 28px rgba(20,129,63,.34);transition:opacity .22s,transform .22s,visibility .22s;
+  opacity:0;visibility:hidden;transform:translateY(10px)}
+.wa-float.is-on{opacity:1;visibility:visible;transform:none}
 .wa-float:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(20,129,63,.42)}
 .wa-float svg{width:20px;height:20px;fill:currentColor}
 .tabbar{display:none}
@@ -431,6 +433,8 @@ svg{display:block}
 .acc details[open] summary::after{content:"−"}
 .acc-body{padding:0 16px 16px;font-size:13px;line-height:1.95;color:var(--ink-2)}
 .sticky-buy{display:none}
+.sticky-buy{opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.sticky-buy.is-on{opacity:1;visibility:visible}
 
 /* ---------- السلة والدفع ---------- */
 .cart-layout{display:grid;grid-template-columns:1fr 370px;gap:22px;align-items:start}

@@ -58,12 +58,31 @@
         }
       }
     }
+    fxFloat();
     lastY = y; ticking = false;
+  }
+
+  /* ---------- 4) العناصر العايمة تظهر بعد ما الهيرو يخرج من الشاشة ---------- */
+  var heroCard = document.querySelector('.hero-card');
+  function fxFloat() {
+    var y = window.scrollY || window.pageYOffset || 0;
+    var pill = document.querySelector('.wa-float');
+    var buyBar = document.querySelector('.sticky-buy');
+    if (pill) {
+      var showPill = heroCard ? (heroCard.getBoundingClientRect().bottom < 8) : (y > 260);
+      pill.classList.toggle('is-on', showPill);
+    }
+    if (buyBar) {
+      var add = document.getElementById('addBtn');
+      var showBar = add ? (add.getBoundingClientRect().bottom < 48) : (y > 320);
+      buyBar.classList.toggle('is-on', showBar);
+    }
   }
   window.addEventListener('scroll', function () {
     if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); }
   }, { passive: true });
   onScroll();
+  [300,900,1800,3000].forEach(function (t) { setTimeout(fxFloat, t); });
 
   /* ---------- 3) عدّاد عرض محدود ---------- */
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
