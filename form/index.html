@@ -104,19 +104,6 @@ input:focus,textarea:focus,select:focus{border-color:var(--copper); box-shadow:0
 .chip span{display:block; padding:8px 13px; border:1.5px solid var(--line-2); border-radius:999px; font-size:13.5px; color:var(--ink-2); background:#FFFDF9; transition:.15s}
 .chip input:checked + span{background:#EFF2EA; border-color:var(--olive); color:#33421F; font-weight:700}
 .chip input:focus-visible + span{box-shadow:0 0 0 4px rgba(85,104,74,.18)}
-/* ---------- package cards ---------- */
-.pkgs{display:grid; gap:10px}
-.pkg{position:relative; cursor:pointer; display:block}
-.pkg input{position:absolute; opacity:0; inset:0; width:100%; height:100%; margin:0; cursor:pointer}
-.pkg-box{display:flex; align-items:flex-start; gap:10px; padding:13px 14px; border:1.5px solid var(--line-2); border-radius:14px; background:#FFFDF9; transition:.15s}
-.pkg-box .dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--line-2); flex:none; margin-top:3px; display:grid;place-items:center}
-.pkg-box .dot::after{content:''; width:8px;height:8px;border-radius:50%; background:transparent}
-.pkg-name{font-weight:700; font-size:15px; display:block}
-.pkg-desc{font-size:12.5px; color:var(--muted); display:block; margin-top:1px}
-.pkg input:checked + .pkg-box{border-color:var(--copper); background:#FDF7F2; box-shadow:0 0 0 3px rgba(120,66,54,.07)}
-.pkg input:checked + .pkg-box .dot{border-color:var(--copper)}
-.pkg input:checked + .pkg-box .dot::after{background:var(--copper)}
-.pkg input:focus-visible + .pkg-box{box-shadow:0 0 0 4px rgba(120,66,54,.15)}
 /* ---------- submit ---------- */
 .actions{padding:8px 16px 20px}
 .btn{
@@ -167,7 +154,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--copper); box-shadow:0
   <section class="intro">
     <p class="eyebrow">استمارة طلب متجر</p>
     <h1>خلّينا نجهّز متجرك</h1>
-    <p>املا البيانات اللي تحت، وأول ما تدوس «ابعت الطلب» رسالتك بتتجهّز وتوصلك على واتساب على طول. مش محتاج تسجّل ولا تعمل حساب.</p>
+    <p>املا اللي تعرفه من البيانات اللي تحت، وأول ما تدوس «ابعت الطلب» رسالتك بتتجهّز وتوصلك على واتساب على طول. مش محتاج تسجّل ولا تعمل حساب.</p>
   </section>
 
   <form id="intakeForm" class="card" novalidate>
@@ -195,23 +182,35 @@ input:focus,textarea:focus,select:focus{border-color:var(--copper); box-shadow:0
       </div>
 
       <div class="field" data-field>
-        <label for="activity">نوع النشاط <span class="req">*</span></label>
+        <label for="activity">نوع النشاط <span class="opt">(اختياري)</span></label>
         <select id="activity" name="activity">
           <option value="">اختار نوع النشاط</option>
-          <option>ملابس</option>
           <option>هدايا</option>
-          <option>أكل وحلويات</option>
-          <option>تجميل وعناية</option>
-          <option>مستلزمات منزل</option>
+          <option>ملابس</option>
+          <option>اكسسوارات</option>
+          <option>أكل ومشروبات</option>
+          <option>تجميل</option>
           <option>أخرى</option>
         </select>
-        <div class="err" id="err-activity">اختار نوع النشاط.</div>
       </div>
 
       <div class="field" id="activityOtherField" hidden data-field>
-        <label for="activityOther">اكتب نوع النشاط <span class="req">*</span></label>
+        <label for="activityOther">اكتب نوع النشاط</label>
         <input id="activityOther" name="activityOther" type="text" placeholder="مثال: مكتبة أدوات مدرسية" maxlength="60">
-        <div class="err" id="err-activityOther">اكتب نوع نشاطك.</div>
+      </div>
+
+      <div class="field" id="field-hasLogo">
+        <span class="lbl">عندك شعار (لوجو) للمحل؟ <span class="opt">(اختياري)</span></span>
+        <div class="seg">
+          <label><input type="radio" name="hasLogo" value="نعم"><span>نعم</span></label>
+          <label><input type="radio" name="hasLogo" value="لا"><span>لا</span></label>
+        </div>
+      </div>
+
+      <div class="field" id="logoUrlField" hidden>
+        <label for="logoUrl">لينك اللوجو <span class="opt">(اختياري)</span></label>
+        <input id="logoUrl" name="logoUrl" type="url" inputmode="url" dir="ltr" placeholder="https://..." maxlength="200">
+        <div class="hint">لو اللوجو على درايف أو فيسبوك، الصق اللينك هنا، أو ابعتهولنا على واتساب بعدين.</div>
       </div>
     </div>
 
@@ -226,7 +225,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--copper); box-shadow:0
       </div>
 
       <div class="field" data-field>
-        <label for="products">عدد المنتجات تقريبًا <span class="req">*</span></label>
+        <label for="products">عدد المنتجات تقريبًا <span class="opt">(اختياري)</span></label>
         <select id="products" name="products">
           <option value="">اختار العدد التقريبي</option>
           <option>أقل من ١٠</option>
@@ -234,43 +233,47 @@ input:focus,textarea:focus,select:focus{border-color:var(--copper); box-shadow:0
           <option>من ٣٠ لـ ١٠٠</option>
           <option>أكتر من ١٠٠</option>
         </select>
-        <div class="err" id="err-products">اختار عدد المنتجات التقريبي.</div>
       </div>
 
-      <div class="field" data-field id="field-hasPhotos">
-        <span class="lbl">عندك صور منتجات جاهزة؟ <span class="req">*</span></span>
+      <div class="field" id="field-hasPhotos">
+        <span class="lbl">عندك صور منتجات جاهزة؟ <span class="opt">(اختياري)</span></span>
         <div class="seg">
           <label><input type="radio" name="hasPhotos" value="نعم"><span>نعم</span></label>
           <label><input type="radio" name="hasPhotos" value="لا"><span>لا</span></label>
         </div>
-        <div class="err" id="err-hasPhotos">اختار نعم أو لا.</div>
       </div>
 
-      <div class="field" data-field id="field-hasPrices">
-        <span class="lbl">عندك أسعار محددة للمنتجات؟ <span class="req">*</span></span>
+      <div class="field" id="field-hasPrices">
+        <span class="lbl">عندك أسعار جاهزة للمنتجات؟ <span class="opt">(اختياري)</span></span>
         <div class="seg">
           <label><input type="radio" name="hasPrices" value="نعم"><span>نعم</span></label>
           <label><input type="radio" name="hasPrices" value="لا"><span>لا</span></label>
         </div>
-        <div class="err" id="err-hasPrices">اختار نعم أو لا.</div>
-      </div>
-
-      <div class="field" data-field id="field-hasLogo">
-        <span class="lbl">عندك شعار (لوجو) للمحل؟ <span class="req">*</span></span>
-        <div class="seg">
-          <label><input type="radio" name="hasLogo" value="نعم"><span>نعم</span></label>
-          <label><input type="radio" name="hasLogo" value="لا"><span>لا</span></label>
-        </div>
-        <div class="err" id="err-hasLogo">اختار نعم أو لا.</div>
       </div>
     </div>
 
     <div class="step">
-      <div class="step-head"><span class="num">٣</span><h2 class="step-title">الشحن والتواصل</h2></div>
+      <div class="step-head"><span class="num">٣</span><h2 class="step-title">الدفع والشحن</h2></div>
+
+      <div class="field" id="field-pay">
+        <span class="lbl">طريقة الدفع <span class="opt">(اختياري — اختار كل اللي بتقبله)</span></span>
+        <div class="chips" id="payChips">
+          <label class="chip"><input type="checkbox" name="pay" value="إنستاباي"><span>إنستاباي</span></label>
+          <label class="chip"><input type="checkbox" name="pay" value="فودافون كاش"><span>فودافون كاش</span></label>
+          <label class="chip"><input type="checkbox" name="pay" value="كاش عند الاستلام"><span>كاش عند الاستلام</span></label>
+          <label class="chip"><input type="checkbox" name="pay" value="أخرى" id="payOtherBox"><span>أخرى</span></label>
+        </div>
+      </div>
+
+      <div class="field" id="payOtherField" hidden>
+        <label for="payOther">اكتب طريقة الدفع</label>
+        <input id="payOther" name="payOther" type="text" placeholder="مثال: تحويل بنكي / محفظة إلكترونية" maxlength="80">
+      </div>
 
       <div class="field" data-field>
-        <label for="address">العنوان <span class="opt">(اختياري)</span></label>
+        <label for="address">العنوان <span class="req">*</span></label>
         <input id="address" name="address" type="text" placeholder="المحافظة والمنطقة، واسم الشارع لو حابب" maxlength="140">
+        <div class="err" id="err-address">اكتب العنوان (المحافظة والمنطقة على الأقل).</div>
       </div>
 
       <div class="field" data-field>
@@ -278,8 +281,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--copper); box-shadow:0
         <input id="hours" name="hours" type="text" placeholder="مثال: كل يوم من ١٠ الصبح لـ ١١ بالليل" maxlength="120">
       </div>
 
-      <div class="field" data-field id="field-govs">
-        <span class="lbl">المحافظات اللي بتشحن لها <span class="req">*</span></span>
+      <div class="field" id="field-govs">
+        <span class="lbl">المحافظات اللي بتشحن لها <span class="opt">(اختياري)</span></span>
         <div class="chips" style="margin-bottom:10px">
           <label class="chip">
             <input type="checkbox" id="allGov" name="allGov" value="كل محافظات مصر"><span>كل محافظات مصر</span>
@@ -287,26 +290,28 @@ input:focus,textarea:focus,select:focus{border-color:var(--copper); box-shadow:0
         </div>
         <div class="chips" id="govChips"></div>
         <div class="hint">لو بتشحن لمحافظات محددة، اختارها من اللي فوق.</div>
-        <div class="err" id="err-govs">اختار «كل محافظات مصر» أو حدد محافظة واحدة على الأقل.</div>
       </div>
     </div>
 
     <div class="step">
-      <div class="step-head"><span class="num">٤</span><h2 class="step-title">الباقة والملاحظات</h2></div>
+      <div class="step-head"><span class="num">٤</span><h2 class="step-title">السوشيال والملاحظات</h2></div>
 
-      <div class="field" data-field id="field-pkg">
-        <span class="lbl">الباقة المطلوبة <span class="req">*</span></span>
-        <div class="pkgs" id="pkgs">
-          <label class="pkg"><input type="radio" name="pkg" value="الباقة الأساسية"><span class="pkg-box"><span class="dot"></span><span><span class="pkg-name">الباقة الأساسية</span></span></span></label>
-          <label class="pkg"><input type="radio" name="pkg" value="الباقة المتوسطة"><span class="pkg-box"><span class="dot"></span><span><span class="pkg-name">الباقة المتوسطة</span></span></span></label>
-          <label class="pkg"><input type="radio" name="pkg" value="الباقة الكاملة"><span class="pkg-box"><span class="dot"></span><span><span class="pkg-name">الباقة الكاملة</span></span></span></label>
-          <label class="pkg"><input type="radio" name="pkg" value="مش متأكد — عايز أعرف الفروق"><span class="pkg-box"><span class="dot"></span><span><span class="pkg-name">مش متأكد</span></span></span></label>
-        </div>
-        <div class="hint">مش عارف الفرق بينهم؟ اختار «مش متأكد»، وأحمد هيوضّحلك الفروق والسعر المناسب لمحلك قبل أي دفع.</div>
-        <div class="err" id="err-pkg">اختار الباقة، أو «مش متأكد» ونساعدك.</div>
+      <div class="field">
+        <label for="instagram">لينك إنستجرام <span class="opt">(اختياري)</span></label>
+        <input id="instagram" name="instagram" type="text" dir="ltr" inputmode="url" placeholder="instagram.com/..." maxlength="200">
       </div>
 
-      <div class="field" data-field>
+      <div class="field">
+        <label for="facebook">لينك فيسبوك <span class="opt">(اختياري)</span></label>
+        <input id="facebook" name="facebook" type="text" dir="ltr" inputmode="url" placeholder="facebook.com/..." maxlength="200">
+      </div>
+
+      <div class="field">
+        <label for="tiktok">لينك تيك توك <span class="opt">(اختياري)</span></label>
+        <input id="tiktok" name="tiktok" type="text" dir="ltr" inputmode="url" placeholder="tiktok.com/@..." maxlength="200">
+      </div>
+
+      <div class="field">
         <label for="notes">ملاحظات <span class="opt">(اختياري)</span></label>
         <textarea id="notes" name="notes" placeholder="أي حاجة تانية تحب تقولها: ألوان بتحبها، متجر شوفته وعجبك، ميعاد مناسب للكلام…" maxlength="500"></textarea>
       </div>
@@ -355,6 +360,9 @@ const govChips = document.getElementById('govChips');
 const allGov = document.getElementById('allGov');
 const activity = document.getElementById('activity');
 const activityOtherField = document.getElementById('activityOtherField');
+const logoUrlField = document.getElementById('logoUrlField');
+const payOtherBox = document.getElementById('payOtherBox');
+const payOtherField = document.getElementById('payOtherField');
 
 /* محافظات */
 GOVS.forEach(function (g, i) {
@@ -369,12 +377,10 @@ const govBoxes = Array.prototype.slice.call(govChips.querySelectorAll('input'));
 allGov.addEventListener('change', function () {
   govChips.style.opacity = allGov.checked ? '.45' : '1';
   if (allGov.checked) govBoxes.forEach(function (b) { b.checked = false; });
-  clearError(allGov.closest('.field'));
 });
 govBoxes.forEach(function (b) {
   b.addEventListener('change', function () {
     if (b.checked && allGov.checked) { allGov.checked = false; govChips.style.opacity = '1'; }
-    clearError(allGov.closest('.field'));
   });
 });
 
@@ -382,13 +388,29 @@ govBoxes.forEach(function (b) {
 activity.addEventListener('change', function () {
   const other = activity.value === 'أخرى';
   activityOtherField.hidden = !other;
-  if (!other) { document.getElementById('activityOther').value = ''; clearError(activityOtherField); }
+  if (!other) document.getElementById('activityOther').value = '';
   clearError(activity.closest('.field'));
+});
+
+/* اللوجو: خانة اللينك تظهر لو قال «نعم» */
+form.querySelectorAll('input[name="hasLogo"]').forEach(function (r) {
+  r.addEventListener('change', function () {
+    const yes = (form.querySelector('input[name="hasLogo"]:checked') || {}).value === 'نعم';
+    logoUrlField.hidden = !yes;
+    if (!yes) document.getElementById('logoUrl').value = '';
+  });
+});
+
+/* طريقة الدفع: أخرى */
+payOtherBox.addEventListener('change', function () {
+  payOtherField.hidden = !payOtherBox.checked;
+  if (!payOtherBox.checked) document.getElementById('payOther').value = '';
 });
 
 /* أدوات */
 function val(id) { return (document.getElementById(id).value || '').trim(); }
 function radio(name) { const el = form.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ''; }
+function checks(name) { return Array.prototype.slice.call(form.querySelectorAll('input[name="' + name + '"]:checked')).map(function (b) { return b.value; }); }
 function setError(field) { if (field) field.classList.add('invalid'); }
 function clearError(field) { if (field) field.classList.remove('invalid'); }
 function fieldOf(el) { return el.closest('.field'); }
@@ -411,25 +433,9 @@ function validate() {
   const ph = digits(val('phone'));
   set('phone', ph.length >= 10 && ph.length <= 15);
 
-  set('activity', val('activity') !== '');
-  if (val('activity') === 'أخرى') set('activityOther', val('activityOther').length >= 2);
-
   set('sections', val('sections').length >= 2);
-  set('products', val('products') !== '');
+  set('address', val('address').length >= 2);
 
-  const setRadio = function (name, fieldId, firstInput) {
-    if (radio(name) === '') {
-      const f = document.getElementById(fieldId);
-      setError(f); bad.push(firstInput || f);
-    }
-  };
-  setRadio('hasPhotos', 'field-hasPhotos', document.querySelector('input[name="hasPhotos"]'));
-  setRadio('hasPrices', 'field-hasPrices', document.querySelector('input[name="hasPrices"]'));
-  setRadio('hasLogo', 'field-hasLogo', document.querySelector('input[name="hasLogo"]'));
-  setRadio('pkg', 'field-pkg', document.querySelector('input[name="pkg"]'));
-
-  const govOk = allGov.checked || govBoxes.some(function (b) { return b.checked; });
-  if (!govOk) { setError(document.getElementById('field-govs')); bad.push(allGov); }
   return bad;
 }
 
@@ -437,7 +443,17 @@ function buildMessage() {
   const govs = allGov.checked ? 'كل محافظات مصر'
     : govBoxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; }).join('، ');
 
-  const act = val('activity') === 'أخرى' ? 'أخرى — ' + val('activityOther') : val('activity');
+  const act = val('activity') === 'أخرى'
+    ? ('أخرى' + (val('activityOther') ? ' — ' + val('activityOther') : ''))
+    : val('activity');
+
+  const pays = checks('pay').filter(function (p) { return p !== 'أخرى'; });
+  if (payOtherBox.checked && val('payOther')) pays.push('أخرى — ' + val('payOther'));
+  else if (payOtherBox.checked) pays.push('أخرى');
+
+  const logo = radio('hasLogo') === 'نعم'
+    ? ('نعم' + (val('logoUrl') ? ' — ' + val('logoUrl') : ''))
+    : radio('hasLogo');
 
   const lines = [
     '*طلب متجر جديد — رمزو*',
@@ -446,22 +462,25 @@ function buildMessage() {
     '• اسم المحل: ' + val('shopName'),
     '• صاحب المحل: ' + val('ownerName'),
     '• رقم الواتساب: ' + val('phone'),
-    '• نوع النشاط: ' + act,
+    '• نوع النشاط: ' + (act || '—'),
+    '• الشعار: ' + (logo || '—'),
     '',
     '*٢. المتجر والمحتوى*',
     '• الأقسام: ' + val('sections').replace(/\n+/g, ' / '),
-    '• عدد المنتجات: ' + val('products'),
-    '• صور منتجات جاهزة: ' + radio('hasPhotos'),
-    '• أسعار جاهزة: ' + radio('hasPrices'),
-    '• شعار (لوجو): ' + radio('hasLogo'),
+    '• عدد المنتجات: ' + (val('products') || '—'),
+    '• صور منتجات جاهزة: ' + (radio('hasPhotos') || '—'),
+    '• أسعار جاهزة: ' + (radio('hasPrices') || '—'),
     '',
-    '*٣. الشحن والتواصل*',
-    '• العنوان: ' + (val('address') || '—'),
+    '*٣. الدفع والشحن*',
+    '• طريقة الدفع: ' + (pays.length ? pays.join('، ') : '—'),
+    '• العنوان: ' + val('address'),
     '• مواعيد العمل: ' + (val('hours') || '—'),
-    '• بيشحن لـ: ' + govs,
+    '• بيشحن لـ: ' + (govs || '—'),
     '',
-    '*٤. الباقة والملاحظات*',
-    '• الباقة: ' + radio('pkg'),
+    '*٤. السوشيال والملاحظات*',
+    '• إنستجرام: ' + (val('instagram') || '—'),
+    '• فيسبوك: ' + (val('facebook') || '—'),
+    '• تيك توك: ' + (val('tiktok') || '—'),
     '• ملاحظات: ' + (val('notes') || '—')
   ];
   return lines.join('\n');
