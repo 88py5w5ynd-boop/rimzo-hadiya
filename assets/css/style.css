@@ -549,12 +549,12 @@ body[data-page="cart"] .wa-float,body[data-page="checkout"] .wa-float{display:no
   .steps{grid-template-columns:1fr 1fr}
 }
 @media(max-width:760px){
-  body{padding-bottom:64px}
+  body{padding-bottom:calc(64px + 76px)}
   .wrap{width:min(100% - 24px,var(--wrap))}
   .bar{font-size:11.5px}
   .bar .wrap{padding-block:7px}
   .hero{padding-block:14px 4px}
-  .hero-card{min-height:clamp(400px,62vh,500px);border-radius:22px}
+  .hero-card{min-height:clamp(330px,52vh,430px);border-radius:22px}
   .h-in{padding:18px 16px 26px}
   .h-in h1{font-size:clamp(26px,7.4vw,34px);margin:10px 0 8px}
   .h-in p{font-size:13px;line-height:1.8}
@@ -595,6 +595,7 @@ body[data-page="cart"] .wa-float,body[data-page="checkout"] .wa-float{display:no
   .cart-row img{width:68px;height:86px}
   .cr-price{grid-column:1/-1;text-align:start;display:flex;align-items:baseline;gap:8px}
   .cr-price small{margin-top:0}
+  .gal-slide{aspect-ratio:1/1}
   .gal-thumbs button{width:58px;height:72px;border-radius:11px}
   .gal-main{border-radius:20px}
   .giftbox{padding:14px;border-radius:18px}
@@ -604,10 +605,11 @@ body[data-page="cart"] .wa-float,body[data-page="checkout"] .wa-float{display:no
     border-top:1px solid var(--line);box-shadow:0 -8px 22px rgba(74,45,35,.08)}
   .sticky-buy .sb-price{display:flex;flex-direction:column;line-height:1.2;flex:none}
   .sticky-buy .sb-price span{font-size:10.5px;color:var(--muted)}
-  .sticky-buy .sb-price b{font-family:var(--head);font-size:17px;color:var(--wine)}
+  .sticky-buy .sb-price{white-space:nowrap}
+  .sticky-buy .sb-price b{font-family:var(--head);font-size:16px;color:var(--wine)}
   .sticky-buy .btn{flex:1;padding:11px 14px;font-size:13.5px}
   .sticky-buy{gap:8px;justify-content:space-between}
-  body[data-page="product"]{padding-bottom:140px}
+  body[data-page="product"]{padding-bottom:calc(64px + 118px)}
   body[data-page="product"] .wa-float{display:none}
   .sticky-buy .wa-buy{flex:none;width:46px;height:46px;padding:0;border-radius:50%;background:#14813F;border-color:#14813F}
   .sticky-buy .wa-buy svg{width:22px;height:22px;fill:#fff}
@@ -621,7 +623,8 @@ body[data-page="cart"] .wa-float,body[data-page="checkout"] .wa-float{display:no
   .tabbar a.is-active::before{content:"";position:absolute;top:0;width:20px;height:3px;border-radius:999px;background:var(--wine)}
   .tab-count{position:absolute;top:0;inset-inline-end:calc(50% - 20px);min-width:17px;height:17px;padding:0 4px;
     border-radius:999px;background:var(--wine);color:#fff;font-size:10px;display:grid;place-items:center}
-  .wa-float{bottom:calc(64px + 14px);padding:11px 16px;font-size:12.5px}
+  .wa-float{bottom:calc(64px + 10px);padding:10px 14px;font-size:12px;gap:7px}
+  .wa-float svg{width:18px;height:18px}
   .toast{bottom:calc(64px + 70px)}
   .drawer-panel{width:min(94vw,400px)}
   .ok-card{padding:22px 18px}
@@ -715,3 +718,11 @@ body[data-page="cart"] .wa-float,body[data-page="checkout"] .wa-float{display:no
 /* تباين مقروء للنصوص الصغيرة */
 .card-cat,.sec-head .t small{color:var(--gold-ink)}
 .result-line,.pdp-meta,.card-desc,.field small{color:var(--muted)}
+
+/* أسهم المعرض: الرمز بيتقلب في RTL، فبنثبته LTR جوه الزرار */
+/* ولأن direction:ltr بيقلب inset-inline، بنحدد الجهة صريح: السابق يمين والتالي شمال */
+.g-arrow,.h-arrow{direction:ltr;unicode-bidi:isolate}
+.g-prev{inset-inline-start:auto;inset-inline-end:12px}
+.g-next{inset-inline-end:auto;inset-inline-start:12px}
+.h-prev{inset-inline-start:auto;inset-inline-end:16px}
+.h-next{inset-inline-end:auto;inset-inline-start:16px}
