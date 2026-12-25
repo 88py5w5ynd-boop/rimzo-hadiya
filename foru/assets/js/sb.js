@@ -87,7 +87,19 @@ const SB = {
   /* ---------- تحميل البيانات العامة ---------- */
   async load() {
     if (!this.enabled()) return false;
-    try {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try { return await this._loadOnce(); }
+      catch (e) {
+        console.warn('Supabase مش متاح (محاولة ' + (attempt + 1) + ')', e);
+        if (attempt === 0) await new Promise(r => setTimeout(r, 900));
+      }
+    }
+    this.online = false;
+    return false;
+  },
+
+  async _loadOnce() {
+    {
       const res = await Promise.all([
         this.req('products?select=*&order=sort_order.asc,created_at.asc'),
         this.req('categories?select=*&order=sort_order.asc'),
@@ -100,10 +112,6 @@ const SB = {
       this.data.settings = (res[2] && res[2][0] && res[2][0].value) || null;
       this.online = true;
       return true;
-    } catch (e) {
-      console.warn('Supabase مش متاح دلوقتي — الموقع شغال بالبيانات المحلية.', e);
-      this.online = false;
-      return false;
     }
   },
 

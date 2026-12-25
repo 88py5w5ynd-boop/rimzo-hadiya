@@ -45,7 +45,7 @@ function chrome(){
       </div>
     </div></header>
     <div class="menu" id="menu">
-      <div class="menu-top"><img src="assets/img/logo-md.png" alt="FOR U"><button class="icon-btn" id="menu-x" aria-label="إغلاق">${IC.x}</button></div>
+      <div class="menu-top"><a href="index.html" aria-label="FOR U — الرئيسية"><img src="assets/img/logo-md.png" alt="FOR U"></a><button class="icon-btn" id="menu-x" aria-label="إغلاق">${IC.x}</button></div>
       ${NAV.map((n,i) => `<a class="m-link" href="${n.href}"><i>0${i+1}</i>${n.label}</a>`).join('')}
       <a class="m-link" href="cart.html"><i>06</i>السلة</a>
       <div class="menu-foot">
@@ -67,7 +67,7 @@ function chrome(){
     <footer class="ftr"><div class="wrap">
       <div class="ftr-grid">
         <div>
-          <img class="logo-f" src="assets/img/logo-md.png" alt="FOR U">
+          <a class="ftr-logo" href="index.html" aria-label="FOR U — الرئيسية"><img class="logo-f" src="assets/img/logo-md.png" alt="FOR U"></a>
           <p>هدايا واكسسوارات — بنجهز اللي يوصّل إحساسك. ${st.tagline}.</p>
           <div class="socials">
             <a href="${st.instagram}" target="_blank" rel="noopener">${IC.ig} إنستجرام</a>

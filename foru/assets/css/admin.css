@@ -58,3 +58,8 @@ table.tbl img{width:42px;height:42px;border-radius:9px;object-fit:cover;backgrou
 .mini{font-size:11.5px;color:#6E5F66;line-height:1.7;margin-top:8px}
 .toast{position:fixed;bottom:22px;inset-inline:18px;z-index:300;background:var(--pink-2);color:var(--ink);border-radius:14px;padding:12px 16px;font-weight:800;font-size:13px;text-align:center;opacity:0;transform:translateY(12px);transition:.25s;max-width:420px;margin:0 auto;pointer-events:none}
 .toast.show{opacity:1;transform:translateY(0)}
+
+/* الشعار لينك للرئيسية */
+.login-box a.login-logo{display:block}
+.login-box a.login-logo img{margin:0 auto 18px}
+.adm-top a.adm-logo{display:flex;align-items:center}

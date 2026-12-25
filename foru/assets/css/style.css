@@ -335,3 +335,6 @@ ul{margin:0;padding:0;list-style:none}
 .tag{font-size:11px;font-weight:800;color:var(--pink-2);border:1px solid #4A2531;background:#1A0F14;padding:5px 10px;border-radius:999px}
 .center{text-align:center}
 .mt{margin-top:16px}
+
+/* الشعار في الفوتر لينك للرئيسية */
+.ftr a.ftr-logo{display:inline-block}
