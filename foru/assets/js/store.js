@@ -134,8 +134,10 @@ const S = {
     document.querySelectorAll('[data-cart-count]').forEach(el => { el.textContent = n; el.style.display = n ? '' : 'none'; });
     const bar = document.getElementById('mbar');
     if(bar){
-      if(n && !/cart|checkout/.test(location.pathname)) bar.classList.add('show');
-      else bar.classList.remove('show');
+      const page = document.body.dataset.page || '';
+      const eligible = n > 0 && !document.body.classList.contains('adm') && !['admin', 'cart', 'checkout'].includes(page);
+      document.body.classList.toggle('mbar-ready', eligible);
+      bar.classList.toggle('show', eligible && window.scrollY > 400);
       const t = bar.querySelector('[data-bar-total]');
       if(t) t.textContent = S.money(S.subtotal());
     }
@@ -147,3 +149,5 @@ const S = {
     clearTimeout(S._tt); S._tt = setTimeout(() => t.classList.remove('show'), 2200);
   }
 };
+
+window.addEventListener('scroll', () => S.syncBar(), { passive:true });

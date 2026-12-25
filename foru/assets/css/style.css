@@ -320,6 +320,7 @@ ul{margin:0;padding:0;list-style:none}
 /* ---------- mobile cart bar ---------- */
 .mbar{position:fixed;inset-inline:0;bottom:0;z-index:70;background:rgba(10,10,11,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;transform:translateY(120%);transition:transform .3s}
 .mbar.show{transform:translateY(0)}
+body.mbar-ready{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
 .mbar div{flex:1;font-size:12.5px;color:var(--txt-dim)}
 .mbar div b{display:block;font-family:var(--head);font-size:15px;color:var(--txt)}
 .mbar .btn{padding:11px 18px;font-size:13.5px}
