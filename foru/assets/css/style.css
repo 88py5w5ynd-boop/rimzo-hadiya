@@ -24,6 +24,9 @@ ul{margin:0;padding:0;list-style:none}
 .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 18px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
+#site-header{min-height:100px}
+@media(min-width:960px){#site-header{min-height:110px}}
+
 /* ---------- top bar ---------- */
 .announce{background:var(--pink);color:#2A0A14;font-size:12.5px;font-weight:700;text-align:center;padding:7px 14px;letter-spacing:.2px}
 .announce span{display:inline-block}

@@ -59,6 +59,11 @@ function chrome(){
     const menu = document.getElementById('menu');
     if(burger) burger.onclick = () => menu.classList.add('open');
     if(document.getElementById('menu-x')) document.getElementById('menu-x').onclick = () => menu.classList.remove('open');
+    const logo = hdr.querySelector('.logo');
+    if(logo && page === 'home') logo.addEventListener('click', event => {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
   }
 
   const ftr = document.getElementById('site-footer');
@@ -409,6 +414,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if(page === 'about' || page === 'contact') initInfo();
     if(page === 'cart' || page === 'checkout') S.syncBar();
   }
+  /* Render the shared shell immediately. The data request can take several seconds,
+     but it must not leave the header empty while the first screen is painted. */
+  chrome();
   /* بنجيب البيانات من السيرفر الأول (٦ ثواني حد أقصى)، ولو فشل بنكمل بالبيانات المحلية */
   const ready = SB.enabled() ? SB.load() : Promise.resolve(false);
   Promise.race([ready, new Promise(r => setTimeout(r, 6000))]).then(boot).catch(boot);
