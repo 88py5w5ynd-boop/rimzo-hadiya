@@ -142,6 +142,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--copper); box-shadow:0
   font-family:var(--body); font-size:13.5px; font-weight:700; border-radius:11px; padding:0 14px; cursor:pointer;
 }
 .copybtn:active{background:var(--cream-2)}
+.copybtn.wide{width:100%; margin-top:9px; padding:11px 14px}
 .status .again{margin-top:14px}
 .again{
   display:inline-flex; align-items:center; gap:8px; margin-top:16px; padding:12px 18px; border-radius:13px;
@@ -362,7 +363,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--copper); box-shadow:0
         <input id="waNumber" class="numbox" type="text" readonly dir="ltr" aria-label="رقم واتساب رمزو">
         <button type="button" class="copybtn" id="copyBtn">انسخ الرقم</button>
       </div>
-      <p class="hint">لو واتساب مش مفتوح عندك، ابعتلنا على الرقم ده بنفس الرسالة.</p>
+      <button type="button" class="copybtn wide" id="copyMsgBtn">انسخ نص الطلب</button>
+      <p class="hint">لو واتساب مش مفتوح عندك، ابعتلنا على الرقم ده، وانسخ نص الطلب والصقه في المحادثة.</p>
     </div>
 
     <a class="again" id="reopen" href="#" target="_blank" rel="noopener">افتح واتساب تاني</a>
@@ -392,6 +394,8 @@ const statusIco = document.getElementById('statusIco');
 const waNumber = document.getElementById('waNumber');
 const copyBtn = document.getElementById('copyBtn');
 const reopen = document.getElementById('reopen');
+const copyMsgBtn = document.getElementById('copyMsgBtn');
+let lastMessage = '';
 const govChips = document.getElementById('govChips');
 const allGov = document.getElementById('allGov');
 const activity = document.getElementById('activity');
@@ -555,7 +559,8 @@ form.addEventListener('submit', function (e) {
     return;
   }
 
-  const url = whatsappUrl(buildMessage());
+  lastMessage = buildMessage();
+  const url = whatsappUrl(lastMessage);
   reopen.href = url;
 
   let win = null;
@@ -566,22 +571,39 @@ form.addEventListener('submit', function (e) {
 
 /* الرقم ظاهر كنص يتنسخ — لو واتساب مش مفتوح، يبعت بنفسه */
 waNumber.value = WHATSAPP_NUMBER;
-copyBtn.addEventListener('click', function () {
+
+/* نسخ: بيجرّب الحافظة الحديثة، ولو مش متاحة بيحدد النص عشان ينسخ بإيده */
+function copyText(txt, btn, label, failLabel) {
   const done = function (ok) {
-    copyBtn.textContent = ok ? 'اتنسخ ✓' : 'دوس على الرقم وانسخه';
-    setTimeout(function () { copyBtn.textContent = 'انسخ الرقم'; }, 2400);
+    btn.textContent = ok ? 'اتنسخ ✓' : failLabel;
+    setTimeout(function () { btn.textContent = label; }, 2400);
   };
   const legacy = function () {
     try {
-      waNumber.focus();
-      waNumber.select();
-      if (waNumber.setSelectionRange) waNumber.setSelectionRange(0, waNumber.value.length);
-      done(document.execCommand('copy'));
+      const box = document.createElement('textarea');
+      box.value = txt;
+      box.setAttribute('readonly', '');
+      box.style.position = 'fixed';
+      box.style.opacity = '0';
+      document.body.appendChild(box);
+      box.select();
+      if (box.setSelectionRange) box.setSelectionRange(0, box.value.length);
+      const ok = document.execCommand('copy');
+      document.body.removeChild(box);
+      done(ok);
     } catch (err) { done(false); }
   };
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(WHATSAPP_NUMBER).then(function () { done(true); }, legacy);
+    navigator.clipboard.writeText(txt).then(function () { done(true); }, legacy);
   } else { legacy(); }
+}
+
+copyBtn.addEventListener('click', function () {
+  copyText(WHATSAPP_NUMBER, copyBtn, 'انسخ الرقم', 'دوس على الرقم وانسخه');
+});
+
+copyMsgBtn.addEventListener('click', function () {
+  copyText(lastMessage || buildMessage(), copyMsgBtn, 'انسخ نص الطلب', 'مش عارفين ننسخ — استخدم «افتح واتساب»');
 });
 
 reopen.addEventListener('click', function (e) {
