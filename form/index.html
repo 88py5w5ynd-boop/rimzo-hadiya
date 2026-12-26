@@ -117,13 +117,32 @@ input:focus,textarea:focus,select:focus{border-color:var(--copper); box-shadow:0
 .btn svg{flex:none}
 .btn:disabled{opacity:.65; cursor:progress}
 .fineprint{font-size:12px; color:var(--muted); text-align:center; margin:12px 4px 0; line-height:1.6}
-/* ---------- success ---------- */
-.success{display:none; padding:26px 20px 22px; text-align:center}
-.success.show{display:block}
-.tick{width:58px;height:58px;border-radius:50%;background:#EDF3EA;border:1px solid #D7E2D0;display:grid;place-items:center;margin:0 auto 14px}
-.success h2{font-family:var(--head); font-size:21px; margin:0 0 8px}
-.success p{color:var(--ink-2); font-size:14.5px; margin:0 auto 6px; max-width:400px}
-.success .small{font-size:12.5px; color:var(--muted)}
+/* ---------- status after submit ---------- */
+.status{display:none; padding:20px 16px 18px; margin-top:14px; border-color:#E3D9C9}
+.status.show{display:block}
+.status-top{display:flex; gap:11px; align-items:flex-start}
+.status-ico{
+  width:40px;height:40px;border-radius:12px;flex:none;display:grid;place-items:center;
+  background:#EAF3EC;border:1px solid #D5E4D8;color:var(--ok);
+}
+.status-ico.warn{background:#FBF1E4;border-color:#EFDDC4;color:#8A5A1E}
+.status h2{font-family:var(--head); font-size:17.5px; margin:2px 0 6px; line-height:1.4}
+.status p{margin:0; font-size:14px; color:var(--ink-2)}
+.numblock{margin-top:14px; background:#FFFDF9; border:1px solid var(--line); border-radius:14px; padding:12px}
+.numblock .lbl-sm{display:block; font-size:12.5px; color:var(--muted); margin-bottom:8px; font-weight:700}
+.numrow{display:flex; gap:8px}
+.numbox{
+  flex:1; min-width:0; width:100%; text-align:center; font-family:var(--body);
+  font-size:17px; font-weight:700; letter-spacing:.5px; color:var(--ink);
+  background:#fff; border:1.5px solid var(--line-2); border-radius:11px; padding:11px 8px;
+}
+.numbox:focus{outline:none; border-color:var(--copper); box-shadow:0 0 0 4px rgba(120,66,54,.10)}
+.copybtn{
+  flex:none; border:1.5px solid var(--copper); background:#fff; color:var(--copper);
+  font-family:var(--body); font-size:13.5px; font-weight:700; border-radius:11px; padding:0 14px; cursor:pointer;
+}
+.copybtn:active{background:var(--cream-2)}
+.status .again{margin-top:14px}
 .again{
   display:inline-flex; align-items:center; gap:8px; margin-top:16px; padding:12px 18px; border-radius:13px;
   background:#fff; border:1.5px solid var(--line-2); color:var(--ink); font-weight:700; font-size:14.5px;
@@ -154,7 +173,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--copper); box-shadow:0
   <section class="intro">
     <p class="eyebrow">استمارة طلب متجر</p>
     <h1>خلّينا نجهّز متجرك</h1>
-    <p>املا اللي تعرفه من البيانات اللي تحت، وأول ما تدوس «ابعت الطلب» رسالتك بتتجهّز وتوصلك على واتساب على طول. مش محتاج تسجّل ولا تعمل حساب.</p>
+    <p>املا اللي تعرفه من البيانات اللي تحت. أول ما تدوس «ابعت الطلب» هنفتحلك واتساب برسالة جاهزة فيها بياناتك — دوس إرسال هناك والطلب يوصلنا. مش محتاج تسجّل ولا تعمل حساب.</p>
   </section>
 
   <form id="intakeForm" class="card" novalidate>
@@ -326,16 +345,28 @@ input:focus,textarea:focus,select:focus{border-color:var(--copper); box-shadow:0
     </div>
   </form>
 
-  <section class="card success" id="success" aria-live="polite">
-    <div class="tick">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3F7D4E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+  <section class="card status" id="statusPanel" aria-live="polite">
+    <div class="status-top">
+      <div class="status-ico" id="statusIco">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.4a9.9 9.9 0 0 0 4.68 1.2h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2Zm5.8 14.03c-.24.68-1.4 1.3-1.94 1.35-.5.05-.96.23-3.3-.7-2.8-1.1-4.58-3.96-4.72-4.15-.14-.19-1.13-1.5-1.13-2.86 0-1.36.72-2.03.97-2.31.25-.28.55-.35.73-.35.19 0 .37 0 .53.01.17.01.4-.06.62.47.23.55.78 1.9.85 2.04.07.14.11.3.02.48-.09.19-.14.3-.28.47-.14.16-.29.36-.42.48-.14.14-.28.29-.12.57.16.28.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.24 1.38.28.14.44.12.6-.07.16-.19.7-.82.88-1.1.19-.28.37-.23.62-.14.25.09 1.6.76 1.88.9.28.14.46.21.53.33.07.11.07.68-.17 1.35Z"/></svg>
+      </div>
+      <div>
+        <h2 id="statusTitle">فتحنا واتساب — دوس إرسال هناك</h2>
+        <p id="statusText">الرسالة اتجهّزت وفتحنا لك واتساب. دوس <b>إرسال</b> في المحادثة عشان طلبك يوصلنا — لحد ما تدوس إرسال هناك، الطلب لسه ما اتبعتش.</p>
+      </div>
     </div>
-    <h2>تم تجهيز طلبك</h2>
-    <p>لو واتساب فتح لوحده، دوس <b>إرسال</b> في المحادثة وطلبك يوصلنا على طول.</p>
-    <p class="small">لو مفتحش، اضغط الزرار اللي تحت.</p>
-    <a class="again" id="reopen" href="#" target="_blank" rel="noopener">افتح واتساب وأرسل الطلب</a>
-    <br>
-    <button type="button" class="linkbtn" id="editBtn">تعديل بيانات الطلب</button>
+
+    <div class="numblock">
+      <span class="lbl-sm">رقم واتساب رمزو</span>
+      <div class="numrow">
+        <input id="waNumber" class="numbox" type="text" readonly dir="ltr" aria-label="رقم واتساب رمزو">
+        <button type="button" class="copybtn" id="copyBtn">انسخ الرقم</button>
+      </div>
+      <p class="hint">لو واتساب مش مفتوح عندك، ابعتلنا على الرقم ده بنفس الرسالة.</p>
+    </div>
+
+    <a class="again" id="reopen" href="#" target="_blank" rel="noopener">افتح واتساب تاني</a>
+    <p class="hint" style="margin-top:12px">لو عدّلت أي بيانات، دوس «ابعت الطلب على واتساب» تاني عشان تتبعت النسخة الجديدة.</p>
   </section>
 
   <footer class="foot">
@@ -354,7 +385,12 @@ const WHATSAPP_NUMBER = '201285877968';
 const GOVS = ['القاهرة','الجيزة','الإسكندرية','القليوبية','الشرقية','الدقهلية','الغربية','المنوفية','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','البحيرة','بني سويف','الفيوم','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','مطروح','شمال سيناء','جنوب سيناء','الوادي الجديد'];
 
 const form = document.getElementById('intakeForm');
-const success = document.getElementById('success');
+const statusPanel = document.getElementById('statusPanel');
+const statusTitle = document.getElementById('statusTitle');
+const statusText = document.getElementById('statusText');
+const statusIco = document.getElementById('statusIco');
+const waNumber = document.getElementById('waNumber');
+const copyBtn = document.getElementById('copyBtn');
 const reopen = document.getElementById('reopen');
 const govChips = document.getElementById('govChips');
 const allGov = document.getElementById('allGov');
@@ -490,6 +526,24 @@ function whatsappUrl(text) {
   return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text);
 }
 
+/* بعد الضغط: الاستمارة بتفضل زي ما هي بكل بياناتها،
+   والحالة بتقول الحقيقة — واتساب اتفتح، والطلب ما اتبعتش غير لما تدوس إرسال هناك. */
+function showStatus(opened) {
+  if (opened) {
+    statusIco.classList.remove('warn');
+    statusTitle.textContent = 'فتحنا واتساب — دوس إرسال هناك';
+    statusText.innerHTML = 'الرسالة اتجهّزت وفتحنا لك واتساب. دوس <b>إرسال</b> في المحادثة عشان طلبك يوصلنا — لحد ما تدوس إرسال هناك، الطلب لسه ما اتبعتش.';
+    reopen.textContent = 'افتح واتساب تاني';
+  } else {
+    statusIco.classList.add('warn');
+    statusTitle.textContent = 'المتصفح منع فتح واتساب';
+    statusText.innerHTML = 'معرفناش نفتح واتساب لوحدنا. دوس <b>افتح واتساب</b> تحت، أو ابعتلنا على الرقم اللي تحت بنفس الرسالة.';
+    reopen.textContent = 'افتح واتساب';
+  }
+  statusPanel.classList.add('show');
+  statusPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
 form.addEventListener('submit', function (e) {
   e.preventDefault();
   const bad = validate();
@@ -504,19 +558,37 @@ form.addEventListener('submit', function (e) {
   const url = whatsappUrl(buildMessage());
   reopen.href = url;
 
-  const win = window.open(url, '_blank');
-  form.style.display = 'none';
-  success.classList.add('show');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  let win = null;
+  try { win = window.open(url, '_blank'); } catch (err) { win = null; }
 
-  if (!win) { /* المتصفح منع النافذة: الزرار الاحتياطي ظاهر */ }
+  showStatus(!!win);
 });
 
-document.getElementById('editBtn').addEventListener('click', function () {
-  success.classList.remove('show');
-  form.style.display = '';
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+/* الرقم ظاهر كنص يتنسخ — لو واتساب مش مفتوح، يبعت بنفسه */
+waNumber.value = WHATSAPP_NUMBER;
+copyBtn.addEventListener('click', function () {
+  const done = function (ok) {
+    copyBtn.textContent = ok ? 'اتنسخ ✓' : 'دوس على الرقم وانسخه';
+    setTimeout(function () { copyBtn.textContent = 'انسخ الرقم'; }, 2400);
+  };
+  const legacy = function () {
+    try {
+      waNumber.focus();
+      waNumber.select();
+      if (waNumber.setSelectionRange) waNumber.setSelectionRange(0, waNumber.value.length);
+      done(document.execCommand('copy'));
+    } catch (err) { done(false); }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(WHATSAPP_NUMBER).then(function () { done(true); }, legacy);
+  } else { legacy(); }
+});
+
+reopen.addEventListener('click', function (e) {
+  const href = reopen.getAttribute('href') || '';
+  if (href === '' || href === '#') e.preventDefault();
 });
 </script>
 </body>
 </html>
+
