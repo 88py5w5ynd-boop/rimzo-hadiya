@@ -327,3 +327,25 @@ a.fchip.on,a.fchip:hover{color:var(--cream)}
   .nav a.on{background:var(--cocoa);color:var(--cream)}
 }
 .fcount{font-size:14px;font-weight:800;opacity:.7;margin:12px 0 4px}
+
+/* ===== الرئيسية المختصرة ===== */
+.home .hero{padding:18px 0 24px}
+.home .hero h1{font-size:clamp(28px,7.6vw,42px);letter-spacing:-.5px}
+.home .hero-txt p{font-size:15px;margin:8px 0 12px}
+.home .hero-in{gap:14px}
+.home .hero .cta{gap:10px;margin-top:2px}
+.home .btn{padding:12px 18px;font-size:15px}
+.home .stickers{gap:7px;margin-top:2px}
+.home .sticker{font-size:12px;padding:6px 10px}
+.home .ticker{padding:7px 0}
+.home .ticker span{font-size:13px}
+.home section{padding:26px 0}
+.home section.tight{padding:18px 0}
+.home .shead{margin-bottom:14px}
+.home .shead h2{font-size:clamp(21px,5.4vw,30px)}
+.home .shead .sub{font-size:14px;margin-top:4px}
+.home .grid{gap:14px}
+.home .steps{gap:10px}
+.home .step{padding:13px}
+.home details{padding:12px 14px;margin-bottom:8px}
+.home details summary{font-size:15px}
