@@ -331,3 +331,4 @@ ul{margin:0;padding:0;list-style:none}
 .toast{position:fixed;left:50%;bottom:78px;transform:translate(-50%,20px);z-index:200;background:var(--ink);color:#fff;border-radius:14px;padding:11px 15px;font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:10px;opacity:0;pointer-events:none;transition:.3s;max-width:calc(100% - 32px);box-shadow:0 10px 30px rgba(0,0,0,.3);line-height:1.6}
 .toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .toast a{color:var(--clay-l);text-decoration:underline;white-space:nowrap}
+[hidden]{display:none!important}
