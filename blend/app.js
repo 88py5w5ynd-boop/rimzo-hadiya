@@ -6,6 +6,7 @@
 
   function AR(n) { return Number(n || 0).toLocaleString('ar-EG'); }
   function money(p) { return p == null ? 'السعر على الطلب' : AR(p) + ' ج.م'; }
+  function plabel(pr) { return (pr && pr.priceLabel) ? pr.priceLabel : money(pr ? pr.price : null); }
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
@@ -60,7 +61,7 @@
         '<span class="chip">' + esc(p.catLabel) + '</span>' +
         '<h3>' + esc(p.name) + '</h3>' +
         '<p class="blurb">' + esc(p.blurb) + '</p>' +
-        '<div class="card-f"><span class="price">' + money(p.price) + '</span><span class="go">' + esc(S.cta || 'شوف') + ' ←</span></div>' +
+        '<div class="card-f"><span class="price">' + plabel(p) + '</span><span class="go">' + esc(S.cta || 'شوف') + ' ←</span></div>' +
       '</div></a>';
   }
 
@@ -97,7 +98,7 @@
         '<span class="chip">' + esc(p.catLabel) + '</span>' +
         '<h1>' + esc(p.name) + '</h1>' +
         '<p class="pdp-blurb">' + esc(p.blurb) + '</p>' +
-        '<div class="pdp-price">' + money(p.price) + '</div>' +
+        '<div class="pdp-price">' + plabel(p) + '</div>' +
         (list ? '<div class="contents"><h2>إيه اللي جوه</h2><ul>' + list + '</ul></div>' : '') +
         '<div class="pdp-actions"><button class="btn primary" id="add">ضيفه للسلة</button><a class="btn ghost" style="background:var(--milk);border-color:var(--cocoa);color:var(--cocoa)" href="cart.html">السلة</a></div>' +
         '<p class="note">' + esc(S.orderNote || '') + '</p>' +
@@ -119,7 +120,7 @@
     var rows = items.map(function (x) {
       return '<div class="citem">' +
         '<div class="thumb">' + (x.p.art || '') + '</div>' +
-        '<div><h3>' + esc(x.p.name) + '</h3><div class="cprice">' + money(x.p.price) + '</div>' +
+        '<div><h3>' + esc(x.p.name) + '</h3><div class="cprice">' + plabel(x.p) + '</div>' +
           '<div class="qty"><button data-act="dec" data-id="' + x.p.id + '" aria-label="أقل">−</button><span>' + AR(x.qty) + '</span><button data-act="inc" data-id="' + x.p.id + '" aria-label="أكتر">+</button></div></div>' +
         '<button class="del" data-act="del" data-id="' + x.p.id + '">شيل</button>' +
       '</div>';

@@ -43,6 +43,7 @@
       <a class="btn primary" href="shop.html">شوف البوكسات</a>
       <a class="btn ghost" href="https://wa.me/201044344059" target="_blank" rel="noopener">كلّمنا واتساب</a>
     </div>
+    <div class="hero-shot"><img src="img/hero.jpg" alt="محل بلاند شوكلت من جوه — رفوف هدايا وبوكسات" loading="lazy"></div>
     <div class="stickers">
       <span class="sticker">شحن لكل المحافظات</span>
       <span class="sticker">مدالية هدية مع كل بوكس</span>
@@ -151,7 +152,7 @@
     var g = document.getElementById('home-grid');
     if (!g) return;
     g.innerHTML = window.PRODUCTS.slice(0, 4).map(function (p) {
-      return '<a class="card" href="product.html?id=' + p.id + '"><div class="art">' + p.art + '</div><div class="card-b"><span class="chip">' + p.catLabel + '</span><h3>' + p.name + '</h3><p class="blurb">' + p.blurb + '</p><div class="card-f"><span class="price">' + (p.price == null ? 'السعر على الطلب' : Number(p.price).toLocaleString('ar-EG') + ' ج.م') + '</span><span class="go">شوف البوكس ←</span></div></div></a>';
+      return '<a class="card" href="product.html?id=' + p.id + '"><div class="art">' + p.art + '</div><div class="card-b"><span class="chip">' + p.catLabel + '</span><h3>' + p.name + '</h3><p class="blurb">' + p.blurb + '</p><div class="card-f"><span class="price">' + (p.priceLabel || (p.price == null ? 'السعر على الطلب' : Number(p.price).toLocaleString('ar-EG') + ' ج.م')) + '</span><span class="go">شوف البوكس ←</span></div></div></a>';
     }).join('');
   });
 </script>
