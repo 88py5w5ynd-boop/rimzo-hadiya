@@ -317,7 +317,7 @@ a.fchip.on,a.fchip:hover{color:var(--cream)}
 .burger.is-open span:nth-child(2){opacity:0}
 .burger.is-open span:nth-child(3){transform:translate(-50%,-50%) rotate(-45deg)}
 @media(max-width:760px){
-  .burger{display:block}
+  .burger{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3}
   .brand{margin-inline-end:0}
   .nav{position:absolute;top:calc(100% + 10px);inset-inline:0;display:none;flex-direction:column;align-items:stretch;gap:2px;background:var(--milk);border:var(--line);border-radius:18px;box-shadow:var(--sh);padding:10px;overflow:visible}
   .nav.open{display:flex;animation:pop .22s var(--ease) both}
