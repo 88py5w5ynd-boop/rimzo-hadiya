@@ -304,10 +304,11 @@ function renderProduct() {
   /* شريط الشراء: يظهر بس لما الزرار الأصلي يخرج من الشاشة */
   var addBtn = document.getElementById('addBtn');
   var bar = document.getElementById('buybar');
+  document.body.classList.add('has-buybar');
   function setBar(show) {
     bar.classList.toggle('on', show);
     bar.setAttribute('aria-hidden', String(!show));
-    document.body.classList.toggle('buybar-open', show);
+    /* المساحة تحت الفوتر محجوزة دايمًا (has-buybar) عشان الشريط ما يغطيش كلام */
   }
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
@@ -508,6 +509,7 @@ function initCheckout() {
     var wrap = document.getElementById('cartFilled');
     if (conf && wrap) {
       wrap.hidden = true;
+      document.body.classList.add('is-confirm');
       document.getElementById('orderNo').textContent = orderNo;
       document.getElementById('waAgain').href = url;
       conf.classList.add('on');
