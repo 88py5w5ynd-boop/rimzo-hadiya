@@ -124,6 +124,8 @@
     function draw(cat) {
       var list = cat === 'all' ? PRODUCTS : PRODUCTS.filter(function (p) { return p.cat === cat; });
       grid.innerHTML = list.map(cardHTML).join('') || '<p class="sub">مفيش حاجة في القسم ده دلوقتي.</p>';
+      var cnt = $('#fcount');
+      if (cnt) cnt.textContent = (list.length ? AR(list.length) + ' بوكس' : 'مفيش بوكس في القسم ده');
       $$('.card', grid).forEach(function (el, i) { el.style.setProperty('--d', (i * 60) + 'ms'); el.classList.add('pop-in'); });
       revealAll(grid);
     }
@@ -269,10 +271,36 @@
     });
   }
 
+
+  /* ---------- منيو الموبايل ---------- */
+  function burger() {
+    var top = $('.top'), nav = $('.nav');
+    if (!top || !nav || $('.burger')) return;
+    var b = document.createElement('button');
+    b.className = 'burger'; b.type = 'button';
+    b.setAttribute('aria-label', 'القائمة');
+    b.setAttribute('aria-expanded', 'false');
+    b.innerHTML = '<span></span><span></span><span></span>';
+    top.querySelector('.top-in').insertBefore(b, nav);
+    function close() { nav.classList.remove('open'); b.classList.remove('is-open'); b.setAttribute('aria-expanded', 'false'); }
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = nav.classList.toggle('open');
+      b.classList.toggle('is-open', open);
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', function (e) {
+      if (nav.classList.contains('open') && !nav.contains(e.target) && e.target !== b) close();
+    });
+    nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') close(); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 760) close(); });
+  }
+
   /* ---------- تشغيل ---------- */
   document.addEventListener('DOMContentLoaded', function () {
     syncBadges();
     fab();
+    burger();
     var path = location.pathname.split('/').pop() || 'index.html';
     $$('.nav a').forEach(function (a) {
       if (a.getAttribute('href') === path) a.classList.add('on');

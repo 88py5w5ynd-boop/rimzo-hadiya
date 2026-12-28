@@ -4,10 +4,10 @@ import json, html, io, os
 
 P = json.load(open('/tmp/products.json', encoding='utf-8'))
 WA = '201044344059'
-V = '10'
+V = '11'
 FAV = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232A140E'/%3E%3Crect x='14' y='30' width='36' height='22' rx='5' fill='%236B3A22'/%3E%3Crect x='11' y='22' width='42' height='10' rx='4' fill='%238A4E2E'/%3E%3Crect x='29' y='22' width='6' height='30' fill='%23FF3E7F'/%3E%3C/svg%3E"
 
-NAV = [('index.html', 'الرئيسية'), ('shop.html', 'البوكسات'), ('shop.html?cat=offer', 'العروض'),
+NAV = [('index.html', 'الرئيسية'), ('shop.html', 'البوكسات'), ('offers.html', 'العروض'),
        ('shipping.html', 'الشحن'), ('faq.html', 'أسئلة'), ('about.html', 'من نحن'), ('contact.html', 'اتصل بنا')]
 
 CART_SVG = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" '
@@ -167,6 +167,7 @@ shop_body = f"""
 <h1 class="reveal" style="font-size:clamp(30px,6vw,46px);margin:0 0 6px">البوكسات</h1>
 <p class="sub reveal" style="margin-bottom:22px;font-size:16px">كل بوكس بصفحته، بتشوف صورته والسعر وكل اللي جواه قبل ما تطلب.</p>
 <div class="filters reveal" id="filters">{chips}</div>
+<p class="fcount reveal" id="fcount"></p>
 <div class="grid">{cards}</div>
 <section class="sec">
   <div class="shead reveal"><div><h2>مش لاقي اللي بتدوّر عليه؟</h2><p class="sub">ابعتلنا على واتساب وقولنا المناسبة والميزانية، ونساعدك تختار.</p></div></div>
@@ -175,6 +176,28 @@ shop_body = f"""
 """
 page('shop.html', 'البوكسات — Blend chocolate',
      'كل بوكسات بلاند شوكلت بأسعارها ومحتوياتها. الشحن لكل المحافظات والطلب على واتساب.', shop_body, active='shop.html')
+
+
+# ---------- صفحة العروض ----------
+OFFERS = [p for p in P if p['cat'] == 'offer']
+off_cards = ''.join(card(p, k * 70) for k, p in enumerate(OFFERS))
+offers_body = f"""
+<h1 class="reveal">العروض</h1>
+<p class="lead reveal">البوكسات اللي عليها عرض دلوقتي. السعر والمحتويات زي ما هي مكتوبة، والعرض بيتأكد معاك على واتساب قبل الشحن.</p>
+<div class="grid" style="margin-top:24px">{off_cards}</div>
+<section class="sec">
+  <div class="shead reveal"><div><h2>ليه العروض دي</h2><p class="sub">بوكسات فيها قطع أكتر بنفس فكرة البوكس العادي.</p></div></div>
+  <div class="why">
+    <div class="wcard reveal"><div class="ico">🏷️</div><h3>قطع أكتر</h3><p>عرض ١٤ قطعة فيه قطع زيادة عن بوكس ١٠ قطع.</p></div>
+    <div class="wcard reveal" style="--d:80ms"><div class="ico">🎁</div><h3>مدالية هدية</h3><p>ومع كل بوكس مدالية بابا نويل أو ستيتش هدية.</p></div>
+    <div class="wcard reveal" style="--d:160ms"><div class="ico">🚚</div><h3>شحن لكل المحافظات</h3><p>وسعر التوصيل بيتحدد حسب المحافظة على واتساب.</p></div>
+  </div>
+  <div class="pdp-actions reveal" style="margin-top:18px"><a class="btn primary" href="shop.html">شوف كل البوكسات</a><a class="btn" href="https://wa.me/{WA}" target="_blank" rel="noopener">اسأل على واتساب</a></div>
+</section>
+{STEPS}
+"""
+page('offers.html', 'العروض — Blend chocolate',
+     'عروض بلاند شوكلت: بوكسات أقل من ١٠٠٠ ج.م فيها قطع أكتر، والشحن لكل المحافظات.', offers_body, active='offers.html')
 
 # ---------- من نحن ----------
 about_body = f"""

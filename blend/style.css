@@ -260,8 +260,6 @@ html.js .reveal.in{opacity:1;transform:none}
   .top-in{flex-wrap:wrap;row-gap:6px}
   .brand{font-size:17px;flex:1 1 auto}
   .brand small{font-size:10px}
-  .nav{order:3;width:100%;justify-content:center;gap:4px;row-gap:5px;flex-wrap:wrap!important;overflow:visible!important;height:auto}
-  .nav a{font-size:12.5px;padding:6px 9px;flex:0 0 auto}
   body{font-size:15.5px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -307,3 +305,21 @@ a.fchip.on,a.fchip:hover{color:var(--cream)}
 .bx-ico{position:absolute;top:10px;left:12px;font-size:22px;line-height:1;z-index:2;filter:drop-shadow(0 2px 3px rgba(42,20,14,.25))}
 .boxart .real{display:none!important}
 .hero-art{box-shadow:var(--sh);border:var(--line);border-radius:var(--r)}
+
+/* ---------- هيدر سطر واحد + منيو موبايل ---------- */
+.top{position:sticky;top:0;z-index:80;background:var(--cream);border-bottom:var(--line)}
+.top-in{position:relative;flex-wrap:nowrap!important;gap:10px;align-items:center}
+.brand{margin-inline-end:auto}
+.burger{display:none;order:2;flex:0 0 auto;width:44px;height:44px;border-radius:14px;border:var(--line);background:var(--milk);box-shadow:var(--sh-sm);cursor:pointer;padding:0;place-items:center;gap:4px}
+.burger span{display:block;width:20px;height:2.6px;border-radius:2px;background:var(--cocoa);transition:transform .22s var(--ease),opacity .2s}
+.burger.is-open span:nth-child(1){transform:translateY(6.6px) rotate(45deg)}
+.burger.is-open span:nth-child(2){opacity:0}
+.burger.is-open span:nth-child(3){transform:translateY(-6.6px) rotate(-45deg)}
+@media(max-width:760px){
+  .burger{display:grid;margin-inline-end:auto}
+  .nav{position:absolute;top:calc(100% + 10px);inset-inline:0;display:none;flex-direction:column;align-items:stretch;gap:2px;background:var(--milk);border:var(--line);border-radius:18px;box-shadow:var(--sh);padding:10px;overflow:visible}
+  .nav.open{display:flex;animation:pop .22s var(--ease) both}
+  .nav a{width:100%;padding:13px 14px;border-radius:12px;font-size:16px;text-align:start}
+  .nav a.on{background:var(--cocoa);color:var(--cream)}
+}
+.fcount{font-size:14px;font-weight:800;opacity:.7;margin:12px 0 4px}
