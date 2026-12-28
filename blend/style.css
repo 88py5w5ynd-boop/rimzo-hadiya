@@ -269,3 +269,17 @@ html.js .reveal.in{opacity:1;transform:none}
   .reveal{opacity:1;transform:none}
   .hero-txt>*,.hero-shot{opacity:1;transform:none}
 }
+
+/* ---------- صفحات داخلية ---------- */
+.page{padding-top:32px;padding-bottom:10px}
+.sec{margin:46px 0}
+.lead{font-size:17px;line-height:1.9;max-width:72ch;margin:10px 0 0}
+.faq-list{display:flex;flex-direction:column;gap:12px;margin:22px 0 0}
+.qa{background:var(--milk);border:var(--line);border-radius:18px;box-shadow:var(--sh-sm)}
+.qa summary{list-style:none;cursor:pointer;font-weight:800;font-size:16px;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:'+';color:var(--pink);font-size:22px;font-weight:800;line-height:1}
+.qa[open] summary::after{content:'−'}
+.qa p{margin:0;padding:0 18px 16px;font-size:15px;line-height:1.85;opacity:.85}
+a.fchip{text-decoration:none;color:var(--cocoa);display:inline-block}
+a.fchip.on,a.fchip:hover{color:var(--cream)}

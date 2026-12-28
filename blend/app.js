@@ -105,7 +105,7 @@
 
   /* ---------- الكروت ---------- */
   function cardHTML(p) {
-    return '<a class="card reveal" href="product.html?id=' + encodeURIComponent(p.id) + '">' +
+    return '<a class="card reveal" href="product-' + encodeURIComponent(p.id) + '.html">' +
       '<div class="art">' + (p.art || '') + '</div>' +
       '<div class="card-b">' +
         '<span class="chip">' + esc(p.catLabel) + '</span>' +
@@ -171,15 +171,20 @@
   }
 
   /* ---------- السلة ---------- */
+  function itemsNow() {
+    return read().map(function (i) { return { p: byId(i.id), qty: i.qty }; }).filter(function (x) { return x.p; });
+  }
+  function totalOf(items) { return items.reduce(function (s, x) { return s + (x.p.price || 0) * x.qty; }, 0); }
+  function allPriced(items) { return items.every(function (x) { return x.p.price != null; }); }
+
   function renderCart() {
     var root = $('#cart-page'); if (!root) return;
-    var items = read().map(function (i) { return { p: byId(i.id), qty: i.qty }; }).filter(function (x) { return x.p; });
+    var items = itemsNow();
     if (!items.length) {
       root.innerHTML = '<div class="empty"><h2>السلة فاضية</h2><p>اختار البوكس اللي عاجبك وارجع هنا تكمّل الطلب.</p><p><a class="btn lime" href="shop.html">شوف البوكسات</a></p></div>';
       return;
     }
-    var priced = items.every(function (x) { return x.p.price != null; });
-    var total = items.reduce(function (s, x) { return s + (x.p.price || 0) * x.qty; }, 0);
+    var priced = allPriced(items), total = totalOf(items);
 
     var rows = items.map(function (x) {
       return '<div class="citem">' +
@@ -190,24 +195,16 @@
       '</div>';
     }).join('');
 
-    var opts = '<option value="">اختار المحافظة</option>' + GOVS.map(function (g) { return '<option>' + g + '</option>'; }).join('');
-
-    root.innerHTML = '<h1 style="font-size:clamp(26px,5vw,36px);margin:0 0 16px">السلة</h1>' + rows +
-      '<div class="panel" style="margin-top:10px"><h3>بيانات الطلب</h3><div class="form">' +
-        '<div><label for="f-name">الاسم</label><input id="f-name" autocomplete="name"></div>' +
-        '<div><label for="f-phone">الموبايل</label><input id="f-phone" inputmode="tel" autocomplete="tel"></div>' +
-        '<div><label for="f-gov">المحافظة</label><select id="f-gov">' + opts + '</select></div>' +
-        '<div><label for="f-addr">العنوان بالتفصيل</label><textarea id="f-addr"></textarea></div>' +
-        '<div><label for="f-note">ملاحظة (اختياري)</label><input id="f-note"></div>' +
-      '</div></div>' +
+    root.innerHTML = rows +
       '<div class="tot">' +
         '<div class="row"><span>عدد القطع</span><b>' + AR(count()) + '</b></div>' +
         (priced ? '<div class="row"><span>إجمالي المنتجات</span><b>' + AR(total) + ' ج.م</b></div>' : '') +
         '<div class="row"><span>التوصيل</span><b>بيتأكد على واتساب حسب المحافظة</b></div>' +
         (priced ? '<div class="row big"><span>الإجمالي</span><span>' + AR(total) + ' ج.م</span></div>' : '') +
       '</div>' +
-      '<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">' +
-        '<button class="btn primary" id="send">كمّل الطلب على واتساب</button>' +
+      '<div class="pdp-actions" style="margin-top:16px">' +
+        '<a class="btn primary" href="checkout.html">كمّل الطلب</a>' +
+        '<a class="btn" href="shop.html">زوّد بوكس تاني</a>' +
         '<button class="btn" id="clear" style="background:transparent">فضّي السلة</button>' +
       '</div>' +
       '<p class="note">بنأكد الطلب والتوصيل على واتساب قبل الشحن.</p>';
@@ -219,25 +216,55 @@
       read().forEach(function (i) { if (i.id === id) cur = i.qty; });
       if (act === 'inc') setQty(id, cur + 1);
       if (act === 'dec') setQty(id, cur - 1);
-      if (act === 'del') drop(id);
+      if (act === 'del') { drop(id); renderCart(); }
     });
+    var cl = $('#clear');
+    if (cl) cl.addEventListener('click', function () { write([]); renderCart(); toast('السلة اتفضّت'); });
+  }
 
-    $('#clear').addEventListener('click', function () { write([]); renderCart(); toast('السلة اتفضّت'); });
+  /* ---------- إتمام الطلب ---------- */
+  function renderCheckout() {
+    var root = $('#checkout-page'); if (!root) return;
+    var items = itemsNow();
+    if (!items.length) {
+      root.innerHTML = '<div class="empty"><h2>السلة فاضية</h2><p>مفيش بوكس في السلة. اختار بوكس الأول وارجع هنا.</p><p><a class="btn lime" href="shop.html">شوف البوكسات</a></p></div>';
+      return;
+    }
+    var priced = allPriced(items), total = totalOf(items);
+    var opts = '<option value="">اختار المحافظة</option>' + GOVS.map(function (g) { return '<option>' + g + '</option>'; }).join('');
+    var lines = items.map(function (x) {
+      return '<div class="row"><span>' + esc(x.p.name) + ' × ' + AR(x.qty) + '</span><b>' + (x.p.price != null ? AR(x.p.price * x.qty) + ' ج.م' : 'على الطلب') + '</b></div>';
+    }).join('');
+
+    root.innerHTML = '<div class="duo" style="align-items:start">' +
+      '<div class="panel"><h3>بيانات الطلب</h3><div class="form">' +
+        '<div><label for="f-name">الاسم</label><input id="f-name" autocomplete="name"></div>' +
+        '<div><label for="f-phone">الموبايل</label><input id="f-phone" inputmode="tel" autocomplete="tel"></div>' +
+        '<div><label for="f-gov">المحافظة</label><select id="f-gov">' + opts + '</select></div>' +
+        '<div><label for="f-addr">العنوان بالتفصيل</label><textarea id="f-addr"></textarea></div>' +
+        '<div><label for="f-note">ملاحظة (اختياري)</label><input id="f-note"></div>' +
+      '</div></div>' +
+      '<div><div class="tot">' + lines +
+        '<div class="row"><span>التوصيل</span><b>بيتأكد على واتساب حسب المحافظة</b></div>' +
+        (priced ? '<div class="row big"><span>الإجمالي</span><span>' + AR(total) + ' ج.م</span></div>' : '') +
+      '</div>' +
+      '<div class="pdp-actions" style="margin-top:14px"><button class="btn primary" id="send">ابعت الطلب على واتساب</button><a class="btn" href="cart.html">رجوع للسلة</a></div>' +
+      '<p class="note">هتفتحلك رسالة واتساب فيها البوكسات والإجمالي وبياناتك، تبعتاها وبنرد عليك.</p></div>' +
+    '</div>';
 
     $('#send').addEventListener('click', function () {
       var name = $('#f-name').value.trim(), phone = $('#f-phone').value.trim(),
           gov = $('#f-gov').value, addr = $('#f-addr').value.trim(), note = $('#f-note').value.trim();
       if (!name || !phone || !gov || !addr) { toast('كمّل الاسم والموبايل والمحافظة والعنوان'); return; }
-      var lines = ['طلب جديد من موقع ' + (S.nameAr || S.name), ''];
+      var out = ['طلب جديد من موقع ' + (S.nameAr || S.name), ''];
       items.forEach(function (x) {
-        lines.push('• ' + x.p.name + ' × ' + x.qty + (x.p.price != null ? ' — ' + AR(x.p.price * x.qty) + ' ج.م' : ''));
+        out.push('• ' + x.p.name + ' × ' + x.qty + (x.p.price != null ? ' — ' + AR(x.p.price * x.qty) + ' ج.م' : ''));
       });
-      lines.push('');
-      if (priced) lines.push('إجمالي المنتجات: ' + AR(total) + ' ج.م');
-      lines.push('المحافظة: ' + gov, 'الاسم: ' + name, 'الموبايل: ' + phone, 'العنوان: ' + addr);
-      if (note) lines.push('ملاحظة: ' + note);
-      var url = 'https://wa.me/' + S.wa + '?text=' + encodeURIComponent(lines.join('\n'));
-      window.open(url, '_blank');
+      out.push('');
+      if (priced) out.push('إجمالي المنتجات: ' + AR(total) + ' ج.م');
+      out.push('المحافظة: ' + gov, 'الاسم: ' + name, 'الموبايل: ' + phone, 'العنوان: ' + addr);
+      if (note) out.push('ملاحظة: ' + note);
+      window.open('https://wa.me/' + S.wa + '?text=' + encodeURIComponent(out.join('\n')), '_blank');
       toast('الطلب جاهز — كمّله على واتساب');
     });
   }
@@ -253,6 +280,10 @@
     renderShop();
     renderProduct();
     renderCart();
+    renderCheckout();
+    $$('[data-add]').forEach(function (b) {
+      b.addEventListener('click', function (e) { e.preventDefault(); add(b.getAttribute('data-add'), 1); });
+    });
     revealAll(document);
     watchNew();
     document.addEventListener('store:rendered', function () { revealAll(document); });

@@ -6,11 +6,15 @@
 <title>البوكسات — Blend chocolate</title>
 <meta name="description" content="كل بوكسات بلاند شوكلت بأسعارها ومحتوياتها. الشحن لكل المحافظات والطلب على واتساب.">
 <meta name="theme-color" content="#2A140E">
+<meta property="og:title" content="البوكسات — Blend chocolate">
+<meta property="og:description" content="كل بوكسات بلاند شوكلت بأسعارها ومحتوياتها. الشحن لكل المحافظات والطلب على واتساب.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/hero.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232A140E'/%3E%3Crect x='14' y='30' width='36' height='22' rx='5' fill='%236B3A22'/%3E%3Crect x='11' y='22' width='42' height='10' rx='4' fill='%238A4E2E'/%3E%3Crect x='29' y='22' width='6' height='30' fill='%23FF3E7F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Cairo:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -19,10 +23,12 @@
     <a class="brand" href="index.html"><span class="mark">B</span><span>Blend chocolate<small>بوكسات هدايا</small></span></a>
     <nav class="nav">
       <a href="index.html">الرئيسية</a>
-      <a href="shop.html">البوكسات</a>
+      <a href="shop.html" class="on">البوكسات</a>
       <a href="shop.html?cat=offer">العروض</a>
-      <a href="index.html#shipping">الشحن</a>
-      <a href="index.html#faq">أسئلة</a>
+      <a href="shipping.html">الشحن</a>
+      <a href="faq.html">أسئلة</a>
+      <a href="about.html">من نحن</a>
+      <a href="contact.html">اتصل بنا</a>
     </nav>
     <a class="cart" href="cart.html" aria-label="السلة">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1.2 12.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
@@ -31,20 +37,26 @@
   </div>
 </header>
 
-<main class="wrap" style="padding-top:34px">
-  <h1 class="reveal" style="font-size:clamp(30px,6vw,46px);margin:0 0 6px">البوكسات</h1>
-  <p class="sub reveal" style="margin-bottom:22px;font-size:16px">اختار القسم، وافتح البوكس تشوف كل اللي جواه قبل ما تطلب.</p>
-  <div class="filters" id="filters"></div>
-  <div class="grid" id="shop-grid"></div>
-  <p class="note">الشحن متاح لكل المحافظات، وسعر التوصيل بيتأكد على واتساب حسب المحافظة.</p>
+<main class="wrap page">
+
+<h1 class="reveal" style="font-size:clamp(30px,6vw,46px);margin:0 0 6px">البوكسات</h1>
+<p class="sub reveal" style="margin-bottom:22px;font-size:16px">كل بوكس بصفحته، بتشوف صورته والسعر وكل اللي جواه قبل ما تطلب.</p>
+<div class="filters reveal" id="filters"><a class="fchip" href="shop.html?cat=all">الكل</a><a class="fchip" href="shop.html?cat=newyear">راس السنة</a><a class="fchip" href="shop.html?cat=santa">بابا نويل</a><a class="fchip" href="shop.html?cat=girls">بناتي</a><a class="fchip" href="shop.html?cat=offer">عروض</a></div>
+<div class="grid"><a class="card reveal" href="product-ny-box.html"><div class="art"><img src="img/p1.jpg" alt="بوكس راس السنة ١٠ قطع من بلاند شوكلت" loading="lazy" decoding="async"></div><div class="card-b"><span class="chip">راس السنة</span><h3>بوكس راس السنة — ١٠ قطع</h3><p class="blurb">بوكس فيه ١٠ قطع: ساعة، انسيال، برفان، سبلاش، ولوشن. ومعاهم مدالية بابا نويل هدية.</p><div class="card-f"><span class="price">٥٠٠ ج.م</span><span class="go">شوف البوكس ←</span></div></div></a><a class="card reveal" href="product-ny-box-12.html" style="--d:60ms"><div class="art"><img src="img/p2.jpg" alt="بوكس راس السنة ١٢ قطعة من بلاند شوكلت" loading="lazy" decoding="async"></div><div class="card-b"><span class="chip">راس السنة</span><h3>بوكس راس السنة — ١٢ قطعة</h3><p class="blurb">١٢ قطعة جوه بوكس واحد بـ ٥٠٠ جنيه، فيه شنطة وسلاسل وساعة وبابا نويل للتزيين.</p><div class="card-f"><span class="price">٥٠٠ ج.م</span><span class="go">شوف البوكس ←</span></div></div></a><a class="card reveal" href="product-santa-mid.html" style="--d:120ms"><div class="art"><img src="img/p3.jpg" alt="بوكس بابا نويل من بلاند شوكلت" loading="lazy" decoding="async"></div><div class="card-b"><span class="chip">بابا نويل</span><h3>بوكس بابا نويل — وسط</h3><p class="blurb">بابا نويل وسط مع برفان وساعة وانسيال ولوشن، وفيه مدالية بابا نويل هدية مع البوكس.</p><div class="card-f"><span class="price">٦٠٠ ج.م</span><span class="go">شوف البوكس ←</span></div></div></a><a class="card reveal" href="product-love-box.html" style="--d:180ms"><div class="art"><img src="img/p4.jpg" alt="بوكس هدية من بلاند شوكلت" loading="lazy" decoding="async"></div><div class="card-b"><span class="chip">هدية حبيبة</span><h3>بوكس يستاهل حبيبتك</h3><p class="blurb">ساعة وانسيال وبرفان يارا وسلسلة وخاتم، وكل ده في بوكس واحد بـ ٦٠٠ جنيه.</p><div class="card-f"><span class="price">٦٠٠ ج.م</span><span class="go">شوف البوكس ←</span></div></div></a><a class="card reveal" href="product-girls-box.html" style="--d:240ms"><div class="art"><img src="img/p5.jpg" alt="بوكس بناتي من بلاند شوكلت" loading="lazy" decoding="async"></div><div class="card-b"><span class="chip">بناتي</span><h3>بوكس بناتي — ١٠ قطع</h3><p class="blurb">١٠ قطع بناتي: عطر وساعة واكسسوار وميك أب، وفيه مدالية ستيتش هدية مع البوكس.</p><div class="card-f"><span class="price">٦٠٠ ج.م</span><span class="go">شوف البوكس ←</span></div></div></a><a class="card reveal" href="product-ny-offer.html" style="--d:300ms"><div class="art"><img src="img/p6.jpg" alt="عرض راس السنة ١٤ قطعة" loading="lazy" decoding="async"></div><div class="card-b"><span class="chip">عرض</span><h3>عرض راس السنة — ١٤ قطعة</h3><p class="blurb">١٤ قطعة في بوكس واحد بأقل من ١٠٠٠ جنيه، العرض لفترة محدودة.</p><div class="card-f"><span class="price">أقل من ١٠٠٠ ج.م</span><span class="go">شوف البوكس ←</span></div></div></a><a class="card reveal" href="product-ny-offer-2.html" style="--d:360ms"><div class="art"><img src="img/p7.jpg" alt="بوكس راس السنة بعرض" loading="lazy" decoding="async"></div><div class="card-b"><span class="chip">عرض</span><h3>بوكس راس السنة — عرض أقل من ١٠٠٠ج</h3><p class="blurb">بوكس راس السنة بعرض أقل من ١٠٠٠ جنيه، والعرض لفترة محدودة.</p><div class="card-f"><span class="price">أقل من ١٠٠٠ ج.م</span><span class="go">شوف البوكس ←</span></div></div></a></div>
+<section class="sec">
+  <div class="shead reveal"><div><h2>مش لاقي اللي بتدوّر عليه؟</h2><p class="sub">ابعتلنا على واتساب وقولنا المناسبة والميزانية، ونساعدك تختار.</p></div></div>
+  <div class="pdp-actions reveal"><a class="btn primary" href="https://wa.me/201044344059" target="_blank" rel="noopener">كلّمنا على واتساب</a><a class="btn" href="shipping.html">الشحن والدفع</a></div>
+</section>
+
 </main>
 
 <footer>
   <div class="wrap fgrid">
     <div>
       <h3>Blend chocolate</h3>
-      <p>بوكسات هدايا فيها عطر واكسسوار وساعة وميك أب.</p>
-      <p>واتساب: <a href="https://wa.me/201044344059" target="_blank" rel="noopener">01044344059</a></p>
+      <p>بوكسات هدايا فيها عطر واكسسوار وساعة وميك أب، ومع كل بوكس مدالية هدية.</p>
+      <p>الطلب على واتساب: <a href="https://wa.me/201044344059" target="_blank" rel="noopener">01044344059</a></p>
+      <p><a href="https://www.facebook.com/people/Blend-chocolate/61573329838320/" target="_blank" rel="noopener">صفحة فيسبوك</a> · <a href="https://www.tiktok.com/@blend.chocolate3" target="_blank" rel="noopener">تيك توك</a></p>
     </div>
     <div>
       <h3>الموقع</h3>
@@ -54,15 +66,23 @@
     </div>
     <div>
       <h3>روابط سريعة</h3>
-      <p><a href="index.html">الرئيسية</a></p>
-      <p><a href="index.html#shipping">الشحن والدفع</a></p>
+      <p><a href="shop.html">كل البوكسات</a></p>
+      <p><a href="shop.html?cat=offer">العروض</a></p>
       <p><a href="cart.html">السلة</a></p>
+      <p><a href="checkout.html">إتمام الطلب</a></p>
+    </div>
+    <div>
+      <h3>صفحات</h3>
+      <p><a href="about.html">من نحن</a></p>
+      <p><a href="shipping.html">الشحن والدفع</a></p>
+      <p><a href="faq.html">أسئلة شائعة</a></p>
+      <p><a href="contact.html">اتصل بنا</a></p>
     </div>
   </div>
   <div class="wrap fbot">الأسعار والمحتويات من صفحة المحل، وبتتأكد على واتساب قبل الشحن.</div>
 </footer>
 
-<script src="data.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="data.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

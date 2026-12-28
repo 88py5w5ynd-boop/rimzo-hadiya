@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Cairo:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -28,8 +28,10 @@
       <a href="index.html">الرئيسية</a>
       <a href="shop.html">البوكسات</a>
       <a href="shop.html?cat=offer">العروض</a>
-      <a href="index.html#shipping">الشحن</a>
-      <a href="index.html#faq">أسئلة</a>
+      <a href="shipping.html">الشحن</a>
+      <a href="faq.html">أسئلة</a>
+      <a href="about.html">من نحن</a>
+      <a href="contact.html">اتصل بنا</a>
     </nav>
     <a class="cart" href="cart.html" aria-label="السلة">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1.2 12.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
@@ -230,24 +232,31 @@
       <p>الشحن لكل محافظات مصر.</p>
     </div>
     <div>
+      <h3>صفحات</h3>
+      <p><a href="about.html">من نحن</a></p>
+      <p><a href="shipping.html">الشحن والدفع</a></p>
+      <p><a href="faq.html">أسئلة شائعة</a></p>
+      <p><a href="contact.html">اتصل بنا</a></p>
+    </div>
+    <div>
       <h3>روابط سريعة</h3>
       <p><a href="shop.html">كل البوكسات</a></p>
       <p><a href="shop.html?cat=offer">العروض</a></p>
-      <p><a href="index.html#shipping">الشحن والدفع</a></p>
       <p><a href="cart.html">السلة</a></p>
+      <p><a href="checkout.html">إتمام الطلب</a></p>
     </div>
   </div>
   <div class="wrap fbot">الأسعار والمحتويات من صفحة المحل، وبتتأكد على واتساب قبل الشحن.</div>
 </footer>
 
-<script src="data.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="data.js?v=7"></script>
+<script src="app.js?v=7"></script>
 <script>
   document.addEventListener('DOMContentLoaded', function () {
     var g = document.getElementById('home-grid');
     if (!g) return;
     g.innerHTML = window.PRODUCTS.slice(0, 4).map(function (p) {
-      return '<a class="card reveal" href="product.html?id=' + p.id + '"><div class="art">' + p.art + '</div><div class="card-b"><span class="chip">' + p.catLabel + '</span><h3>' + p.name + '</h3><p class="blurb">' + p.blurb + '</p><div class="card-f"><span class="price">' + (p.priceLabel || (p.price == null ? 'السعر على الطلب' : Number(p.price).toLocaleString('ar-EG') + ' ج.م')) + '</span><span class="go">شوف البوكس ←</span></div></div></a>';
+      return '<a class="card reveal" href="product-' + p.id + '.html"><div class="art">' + p.art + '</div><div class="card-b"><span class="chip">' + p.catLabel + '</span><h3>' + p.name + '</h3><p class="blurb">' + p.blurb + '</p><div class="card-f"><span class="price">' + (p.priceLabel || (p.price == null ? 'السعر على الطلب' : Number(p.price).toLocaleString('ar-EG') + ' ج.م')) + '</span><span class="go">شوف البوكس ←</span></div></div></a>';
     }).join('');
     document.querySelectorAll('#home-grid .card').forEach(function (el, i) { el.style.setProperty('--d', (i * 70) + 'ms'); });
     document.dispatchEvent(new Event('store:rendered'));
