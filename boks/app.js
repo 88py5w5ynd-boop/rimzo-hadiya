@@ -565,6 +565,9 @@
         });
       }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
       els.forEach(function (el) { io.observe(el); });
+      setTimeout(function () {
+        els.forEach(function (el) { el.classList.add('in'); });
+      }, 2600);
     }
   } catch (e) {}
 
