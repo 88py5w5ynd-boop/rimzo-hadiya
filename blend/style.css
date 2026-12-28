@@ -308,15 +308,17 @@ a.fchip.on,a.fchip:hover{color:var(--cream)}
 
 /* ---------- هيدر سطر واحد + منيو موبايل ---------- */
 .top{position:sticky;top:0;z-index:80;background:var(--cream);border-bottom:var(--line)}
-.top-in{position:relative;flex-wrap:nowrap!important;gap:10px;align-items:center}
-.brand{margin-inline-end:auto}
-.burger{display:none;order:2;flex:0 0 auto;width:44px;height:44px;border-radius:14px;border:var(--line);background:var(--milk);box-shadow:var(--sh-sm);cursor:pointer;padding:0;place-items:center;gap:4px}
-.burger span{display:block;width:20px;height:2.6px;border-radius:2px;background:var(--cocoa);transition:transform .22s var(--ease),opacity .2s}
-.burger.is-open span:nth-child(1){transform:translateY(6.6px) rotate(45deg)}
+.top-in{position:relative;flex-wrap:nowrap!important;gap:10px;align-items:center;justify-content:space-between}
+.burger{display:none;order:2;flex:0 0 auto;position:relative;width:44px;height:44px;border-radius:14px;border:var(--line);background:var(--milk);box-shadow:var(--sh-sm);cursor:pointer;padding:0}
+.burger span{position:absolute;left:50%;top:50%;width:20px;height:2.6px;border-radius:2px;background:var(--cocoa);transform:translate(-50%,-50%) translateY(-7px);transition:transform .22s var(--ease),opacity .2s}
+.burger span:nth-child(2){transform:translate(-50%,-50%)}
+.burger span:nth-child(3){transform:translate(-50%,-50%) translateY(7px)}
+.burger.is-open span:nth-child(1){transform:translate(-50%,-50%) rotate(45deg)}
 .burger.is-open span:nth-child(2){opacity:0}
-.burger.is-open span:nth-child(3){transform:translateY(-6.6px) rotate(-45deg)}
+.burger.is-open span:nth-child(3){transform:translate(-50%,-50%) rotate(-45deg)}
 @media(max-width:760px){
-  .burger{display:grid;margin-inline-end:auto}
+  .burger{display:block}
+  .brand{margin-inline-end:0}
   .nav{position:absolute;top:calc(100% + 10px);inset-inline:0;display:none;flex-direction:column;align-items:stretch;gap:2px;background:var(--milk);border:var(--line);border-radius:18px;box-shadow:var(--sh);padding:10px;overflow:visible}
   .nav.open{display:flex;animation:pop .22s var(--ease) both}
   .nav a{width:100%;padding:13px 14px;border-radius:12px;font-size:16px;text-align:start}
