@@ -41,9 +41,17 @@ function cartCount(items) {
 function paintCount() {
   var nodes = document.querySelectorAll('[data-cart-count]');
   var n = cartCount();
+  var grew = n > (paintCount._last || 0);
+  paintCount._last = n;
   for (var i = 0; i < nodes.length; i++) {
-    nodes[i].textContent = toAr(n);
-    nodes[i].style.display = n > 0 ? 'inline-flex' : 'none';
+    var el = nodes[i];
+    el.textContent = toAr(n);
+    el.style.display = n > 0 ? 'inline-flex' : 'none';
+    if (grew && n > 0) {
+      el.classList.remove('pop');
+      void el.offsetWidth;
+      el.classList.add('pop');
+    }
   }
 }
 function itemPrice(it) {
@@ -532,3 +540,96 @@ document.addEventListener('DOMContentLoaded', function () {
   renderCart();
   initCheckout();
 });
+
+/* ================= حركة خفيفة: ظهور بتتابع + بارالاكس بسيط ================= */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+
+  var SEL = [
+    '.hero-copy > *', '.strip', '.quick > div', '.hero-actions',
+    '.section .eyebrow', '.section .h-2', '.section .lede',
+    '.card', '.step', '.written-media', '.written-body', '.quote', '.faq details',
+    '.about-media', '.value', '.p-info > *', '.p-gallery'
+  ].join(',');
+
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
+    for (var i = 0; i < entries.length; i++) {
+      if (entries[i].isIntersecting) {
+        entries[i].target.classList.add('in');
+        io.unobserve(entries[i].target);
+      }
+    }
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 }) : null;
+
+  function tag() {
+    var nodes = document.querySelectorAll(SEL);
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.classList.contains('reveal') || el.classList.contains('strip-inner')) continue;
+      el.classList.add('reveal');
+      var sibs = el.parentNode ? el.parentNode.children : [];
+      var idx = 0;
+      for (var j = 0; j < sibs.length && sibs[j] !== el; j++) {
+        if (sibs[j].classList && sibs[j].classList.contains('reveal')) idx++;
+      }
+      el.style.transitionDelay = (Math.min(idx, 5) * 55) + 'ms';
+    }
+    bind();
+  }
+
+  function bind() {
+    var els = document.querySelectorAll('.reveal:not(.in)');
+    for (var i = 0; i < els.length; i++) {
+      if (io) io.observe(els[i]); else els[i].classList.add('in');
+    }
+  }
+
+  /* احتياطي: أي عنصر داخل الشاشة يظهر حتى لو الـ observer ما اشتغلش */
+  var tick = false;
+  function sweep() {
+    if (tick) return;
+    tick = true;
+    requestAnimationFrame(function () {
+      tick = false;
+      var els = document.querySelectorAll('.reveal:not(.in)');
+      for (var i = 0; i < els.length; i++) {
+        var r = els[i].getBoundingClientRect();
+        if (r.top < window.innerHeight * 0.94 && r.bottom > 0) els[i].classList.add('in');
+      }
+    });
+  }
+
+  /* بارالاكس هادي جدًا على صور الأقسام الكبيرة */
+  var pars = [];
+  function collectPars() {
+    pars = [].slice.call(document.querySelectorAll('.hero-media img, .written-media img, .about-media img'));
+    for (var i = 0; i < pars.length; i++) pars[i].parentNode.classList.add('par');
+  }
+
+  function onScroll() {
+    sweep();
+    for (var i = 0; i < pars.length; i++) {
+      var el = pars[i], r = el.getBoundingClientRect();
+      if (r.bottom < -120 || r.top > window.innerHeight + 120) continue;
+      var mid = r.top + r.height / 2 - window.innerHeight / 2;
+      var shift = Math.max(-16, Math.min(16, -mid * 0.045));
+      el.style.transform = 'translate3d(0,' + shift.toFixed(1) + 'px,0) scale(1.045)';
+    }
+  }
+
+  function start() {
+    tag();
+    collectPars();
+    onScroll();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
+  window.addEventListener('load', function () { tag(); collectPars(); onScroll(); });
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { collectPars(); onScroll(); });
+})();

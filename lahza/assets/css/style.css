@@ -380,3 +380,100 @@ body.is-confirm .page-head{display:none}
   .summary{grid-column:2;grid-row:1 / span 2;position:sticky;top:20px;margin-top:26px}
   .form-wrap{grid-column:1;grid-row:2;margin-top:44px}
 }
+
+/* ================= تظبيط ٢٨/١٢: إيقاع مسافات + سلّم خطوط + تفاعلية هادية ================= */
+:root{
+  --sp-2:16px;--sp-3:24px;--sp-4:34px;--sp-5:48px;--sp-6:72px;
+  --measure:62ch;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* سلّم الخطوط */
+.h-2{font-size:clamp(1.7rem,6vw,2.75rem);line-height:1.18;text-wrap:balance}
+.h-3{font-size:clamp(1.2rem,4vw,1.55rem);line-height:1.3}
+.lede{font-size:15.5px;line-height:1.85;max-width:var(--measure)}
+.p-desc,.faq .faq-a,.step p,.value p,.quote p,.written-body p{max-width:var(--measure)}
+p,li{text-wrap:pretty}
+
+/* إيقاع الأقسام */
+.section{padding:var(--sp-6) 0}
+.section.tight{padding:var(--sp-5) 0}
+@media (min-width:720px){.section{padding:104px 0}.section.tight{padding:72px 0}}
+.section .lede{margin-top:var(--sp-2)}
+.section .grid,.section .steps,.section .quotes,.section .faq{margin-top:var(--sp-5)}
+.hero-copy{padding:38px 22px 0}
+.hero-copy .lede{margin-top:var(--sp-2)}
+.hero-actions{margin-top:var(--sp-4)}
+
+/* كروت أنفس */
+.card-body{padding-top:14px}
+.card-meta{margin-top:6px;gap:10px}
+.card-media img{transition:transform .8s var(--ease)}
+.card:hover .card-media img{transform:scale(1.02)}
+
+/* لينكات النافبار: خط بيتحرك */
+.nav a{position:relative;border-bottom:0;padding:6px 0}
+.nav a::after{
+  content:"";position:absolute;inset-inline:0;bottom:-2px;height:1px;background:var(--gold);
+  transform:scaleX(0);transform-origin:100% 50%;transition:transform .32s var(--ease);
+}
+.nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1)}
+
+/* شريط المناسبات: سحب أفقي بـ snap */
+.strip{margin-top:var(--sp-5);border:0}
+.strip .wrap{padding:0}
+.strip-inner{
+  display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;
+  gap:9px;padding:2px 22px 12px;overflow-x:auto;
+  scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+}
+.strip-inner::-webkit-scrollbar{display:none}
+.strip-break{display:none}
+.strip a{
+  flex:none;scroll-snap-align:start;white-space:nowrap;font-size:12.5px;letter-spacing:.02em;
+  padding:10px 16px;border:1px solid var(--line);border-radius:2px;background:var(--white);
+  transition:border-color .2s,color .2s;
+}
+.strip a:hover{border-color:var(--gold);color:var(--gold)}
+@media (min-width:720px){
+  .strip-inner{flex-wrap:wrap;justify-content:center;overflow:visible;padding:0}
+}
+
+/* فلتر البوكسات: سحب أفقي على الموبايل */
+.filters{
+  display:flex;flex-wrap:nowrap;gap:8px;margin-top:22px;overflow-x:auto;
+  scroll-snap-type:x proximity;padding-bottom:8px;scrollbar-width:none;
+}
+.filters::-webkit-scrollbar{display:none}
+.filters button{scroll-snap-align:start}
+@media (min-width:720px){.filters{flex-wrap:wrap;overflow:visible;justify-content:center;padding:26px 0 0;margin:0}}
+
+/* معلومات سريعة */
+.quick{
+  display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);
+  border:1px solid var(--line);margin-top:var(--sp-4);
+}
+.quick > div{background:var(--ivory);padding:18px 15px}
+.quick .q-k{font-size:10.5px;letter-spacing:.14em;color:var(--gold);font-weight:600}
+.quick .q-v{font-size:13.5px;line-height:1.65;margin-top:6px}
+@media (min-width:720px){.quick{grid-template-columns:repeat(4,1fr)}}
+
+/* ظهور هادي عند السكرول */
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+
+/* صورة البارالاكس */
+.par{overflow:hidden}
+.par img{will-change:transform}
+
+/* بادج السلة: نبضة عند الإضافة */
+@keyframes badgePop{0%{transform:scale(.55)}55%{transform:scale(1.18)}100%{transform:scale(1)}}
+.cart-count.pop{animation:badgePop .45s var(--ease)}
+
+/* صفحة المنتج على الديسكتوب: الصورة ثابتة والنص بينزل */
+@media (min-width:720px){
+  .p-gallery{position:sticky;top:24px;align-self:start}
+}
