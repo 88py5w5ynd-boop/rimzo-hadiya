@@ -426,7 +426,7 @@ p,li{text-wrap:pretty}
 .strip .wrap{padding:0}
 .strip-inner{
   display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;
-  gap:9px;padding:2px 22px 12px;overflow-x:auto;
+  gap:9px;padding:2px 22px 12px;overflow-x:auto;scroll-padding-inline:22px;
   scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;
 }
 .strip-inner::-webkit-scrollbar{display:none}

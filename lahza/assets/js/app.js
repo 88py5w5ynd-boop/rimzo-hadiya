@@ -211,14 +211,14 @@ function renderProduct() {
           '<div class="pills" id="sizePills">' + sizePills + '</div>' +
         '</div>' +
         '<div class="opt">' +
-          '<div class="opt-label"><span>التغليف</span><em>+ ' + money(WRAP_PRICE) + '</em></div>' +
+          '<div class="opt-label"><span>التغليف</span><em>بيزيد ' + money(WRAP_PRICE) + '</em></div>' +
           '<div class="pills">' +
             '<label class="pill"><input type="radio" name="wrap" value="0" checked><span>تغليف عادي</span></label>' +
             '<label class="pill"><input type="radio" name="wrap" value="1"><span>تغليف هاند ميد</span></label>' +
           '</div>' +
         '</div>' +
         '<div class="opt">' +
-          '<div class="opt-label"><span>الكارت</span><em>+ ' + money(CARD_PRICE) + '</em></div>' +
+          '<div class="opt-label"><span>الكارت</span><em>بيزيد ' + money(CARD_PRICE) + '</em></div>' +
           '<div class="pills">' +
             '<label class="pill"><input type="radio" name="card" value="0" checked><span>من غير كارت</span></label>' +
             '<label class="pill"><input type="radio" name="card" value="1"><span>كارت مكتوب بخط اليد</span></label>' +
@@ -510,7 +510,7 @@ function initCheckout() {
     if (notes.value.trim()) lines.push('ملاحظات: ' + notes.value.trim());
     lines.push('الدفع: ' + (pay ? pay.value : 'كاش عند الاستلام'));
 
-    var orderNo = toAr(Math.floor(1000 + Math.random() * 9000));
+    var orderNo = String(Math.floor(1000 + Math.random() * 9000));
     lines.splice(1, 0, 'رقم الطلب: ' + orderNo);
 
     var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
@@ -593,9 +593,11 @@ document.addEventListener('DOMContentLoaded', function () {
     requestAnimationFrame(function () {
       tick = false;
       var els = document.querySelectorAll('.reveal:not(.in)');
+      if (!els.length) return;
+      var atEnd = (window.innerHeight + window.scrollY) >= (document.body.scrollHeight - 6);
       for (var i = 0; i < els.length; i++) {
         var r = els[i].getBoundingClientRect();
-        if (r.top < window.innerHeight * 0.94 && r.bottom > 0) els[i].classList.add('in');
+        if (atEnd || r.top < window.innerHeight || r.bottom <= 0) els[i].classList.add('in');
       }
     });
   }
