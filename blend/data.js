@@ -18,8 +18,22 @@ window.STORE = {
   ]
 };
 
-function photo(file, alt) {
-  return '<img src="img/' + file + '" alt="' + alt + '" loading="lazy" decoding="async">';
+var ART_ICONS = ['\u2728', '\uD83C\uDF85', '\uD83D\uDC96', '\uD83D\uDC9D', '\uD83C\uDF38', '\uD83C\uDFF7\uFE0F', '\uD83C\uDF80'];
+function photo(file, alt, kind) {
+  var n = parseInt(String(file).replace(/\D+/g, ''), 10) || 1;
+  var g = ((n - 1) % 7) + 1;
+  var ico = ART_ICONS[(n - 1) % ART_ICONS.length];
+  return '<div class="boxart g' + g + '">' +
+    '<span class="bx-ico" aria-hidden="true">' + ico + '</span>' +
+    '<svg class="bxsvg" viewBox="0 0 120 120" aria-hidden="true">' +
+      '<rect class="bx-body" x="20" y="50" width="80" height="52" rx="9"/>' +
+      '<rect class="bx-lid" x="14" y="36" width="92" height="16" rx="7"/>' +
+      '<rect class="bx-rib" x="55" y="36" width="10" height="66"/>' +
+      '<path class="bx-bow" d="M60 36c-9-15-28-12-28-1s19 9 28 1z"/>' +
+      '<path class="bx-bow" d="M60 36c9-15 28-12 28-1s-19 9-28 1z"/>' +
+    '</svg>' +
+    '<img class="real" src="img/' + file + '" alt="' + alt + '" loading="lazy" decoding="async" hidden>' +
+  '</div>';
 }
 
 window.PRODUCTS = [
