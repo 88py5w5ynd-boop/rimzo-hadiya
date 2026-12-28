@@ -320,7 +320,7 @@ p{margin:0}
   position:relative;min-height:520px;display:flex;align-items:flex-end;
   overflow:hidden;background:var(--black-2);
 }
-.feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.58) saturate(.92)}
 .feature::after{
   content:"";position:absolute;inset:0;
   background:
