@@ -98,7 +98,7 @@ section.tight{padding:26px 0}
 .card:hover{transform:translate(-3px,-4px);box-shadow:10px 11px 0 var(--cocoa)}
 .card:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--cocoa)}
 .card .art{position:relative;aspect-ratio:4/3;background:var(--cream);border-bottom:var(--line);overflow:hidden}
-.card .art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ease)}
+.card .art img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .5s var(--ease)}
 .card:hover .art img{transform:scale(1.05)}
 .card-b{padding:13px 14px 15px;display:flex;flex-direction:column;gap:7px;flex:1}
 .chip{align-self:flex-start;font-size:11.5px;font-weight:800;background:var(--cream);border:2px solid var(--cocoa);border-radius:999px;padding:3px 10px}
@@ -113,7 +113,7 @@ section.tight{padding:26px 0}
 @media(min-width:820px){.offer-grid{grid-template-columns:1fr 1fr}}
 .offer{display:grid;grid-template-columns:1fr;background:var(--milk);border:var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);text-decoration:none;transition:transform .22s var(--ease),box-shadow .22s var(--ease)}
 .offer:hover{transform:translate(-3px,-4px);box-shadow:10px 11px 0 var(--cocoa)}
-.offer .art{aspect-ratio:16/10;overflow:hidden;border-bottom:var(--line)}
+.offer .art{aspect-ratio:4/3;overflow:hidden;border-bottom:var(--line)}
 .offer .art img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
 .offer:hover .art img{transform:scale(1.05)}
 .offer-b{padding:16px 18px 18px;display:grid;gap:8px}
@@ -237,8 +237,9 @@ footer a:hover{text-decoration:underline}
 .fbot{border-top:1px solid rgba(255,241,222,.22);margin-top:24px;padding-top:16px;font-size:12.5px;opacity:.65}
 
 /* ---------- animations ---------- */
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0ms)}
-.reveal.in{opacity:1;transform:none}
+html.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--d,0ms)}
+html.js .reveal.in{opacity:1;transform:none}
+.reveal{opacity:1;transform:none}
 .hero-txt>*{opacity:0;transform:translateY(18px);animation:rise .75s var(--ease) forwards}
 .hero-txt>*:nth-child(1){animation-delay:.05s}
 .hero-txt>*:nth-child(2){animation-delay:.14s}

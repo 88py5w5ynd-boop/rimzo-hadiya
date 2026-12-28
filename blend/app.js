@@ -13,21 +13,36 @@
   function byId(id) { for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return PRODUCTS[i]; return null; }
 
   /* ---------- ظهور مع السكرول ---------- */
+  document.documentElement.classList.add('js');
   var io = null;
   function observe(el) {
-    if (!el || !('IntersectionObserver' in window)) { if (el) el.classList.add('in'); return; }
+    if (!el) return;
+    if (!('IntersectionObserver' in window)) { el.classList.add('in'); return; }
     if (!io) {
       io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
           if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
         });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      }, { rootMargin: '0px 0px 120px 0px', threshold: 0 });
     }
     io.observe(el);
   }
+  /* شبكة أمان: أي عنصر دخل الشاشة بيظهر مهما حصل، من غير ما نعتمد على المراقب */
+  function sweep() {
+    var vh = window.innerHeight || 800;
+    $$('.reveal:not(.in)').forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < vh - 30 && r.bottom > -200) el.classList.add('in');
+    });
+  }
   function revealAll(root) {
     $$('.reveal:not(.in)', root || document).forEach(observe);
+    sweep();
   }
+  window.addEventListener('scroll', sweep, { passive: true });
+  window.addEventListener('resize', sweep);
+  window.addEventListener('load', function () { sweep(); setTimeout(sweep, 400); });
+  setTimeout(function () { sweep(); }, 700);
   function watchNew() {
     if (!('MutationObserver' in window)) return;
     new MutationObserver(function () { revealAll(document); })
