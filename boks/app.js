@@ -268,22 +268,76 @@
   /* ---------------- جمّع بوكسك ---------------- */
   var bd = document.querySelector('[data-build]');
   if (bd) {
-    var size = null, picks = [];
+    var size = null, picks = [], cap = 0;
     var totalEl = document.querySelector('[data-build-total]');
     var labelEl = document.querySelector('[data-build-label]');
     var addBuild = document.querySelector('[data-build-add]');
+    var stage = document.querySelector('[data-bxstage]');
+    var fillEl = document.querySelector('[data-bxfill]');
+    var capEl = document.querySelector('[data-capnote]');
+    var cardText = document.querySelector('[data-cardtext]');
+    var cardInput = document.querySelector('[data-cardinput]');
+    var shown = 0;
+    var CAPS = { small: 3, medium: 5, large: 7 };
+
+    function buildTotal() {
+      return (size ? SIZES[size].price : 0) + picks.reduce(function (s, id) { return s + PICKS[id].price; }, 0);
+    }
+    function animTotal(to) {
+      if (!window.requestAnimationFrame) { totalEl.textContent = money(to); shown = to; return; }
+      var from = shown, t0 = null;
+      function step(ts) {
+        if (!t0) t0 = ts;
+        var k = Math.min((ts - t0) / 320, 1);
+        var v = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)));
+        totalEl.textContent = money(v);
+        if (k < 1) requestAnimationFrame(step); else shown = to;
+      }
+      requestAnimationFrame(step);
+    }
+    function paintFill() {
+      if (!fillEl) return;
+      fillEl.innerHTML = '';
+      picks.forEach(function (id) {
+        var src = bd.querySelector('[data-pick="' + id + '"] .pick-ico svg');
+        var chip = document.createElement('span');
+        chip.className = 'bx-chip';
+        if (src) chip.appendChild(src.cloneNode(true));
+        fillEl.appendChild(chip);
+      });
+      if (stage) {
+        stage.setAttribute('data-size', size || 'none');
+        stage.classList.toggle('is-empty', !picks.length);
+      }
+    }
+    function sayCap() {
+      if (!capEl) return;
+      capEl.textContent = 'البوكس ده ياخد ' + cap + '، كبّر المقاس أو شيل حاجة';
+      capEl.hidden = false;
+      capEl.classList.remove('shake');
+      void capEl.offsetWidth;
+      capEl.classList.add('shake');
+      clearTimeout(capEl._t);
+      capEl._t = setTimeout(function () { capEl.hidden = true; }, 2600);
+    }
     function paintBuild() {
-      var t = (size ? SIZES[size].price : 0) + picks.reduce(function (s, id) { return s + PICKS[id].price; }, 0);
-      totalEl.textContent = money(t);
+      animTotal(buildTotal());
       if (!size) labelEl.textContent = 'اختار المقاس الأول';
       else if (!picks.length) labelEl.textContent = SIZES[size].name + ' — حط حاجة جواه';
-      else labelEl.textContent = SIZES[size].name + ' + ' + picks.length + (picks.length === 1 ? ' حاجة' : ' حاجات');
-      addBuild.disabled = !size;
+      else labelEl.textContent = SIZES[size].name + ' + ' + picks.length + ' من ' + cap + ' حاجات';
+      addBuild.disabled = !size || !picks.length;
+      paintFill();
     }
     bd.querySelectorAll('[data-size]').forEach(function (b) {
       b.addEventListener('click', function () {
         size = b.getAttribute('data-size');
+        cap = CAPS[size] || 5;
+        if (picks.length > cap) picks = picks.slice(0, cap);
+        bd.querySelectorAll('[data-pick]').forEach(function (x) {
+          x.setAttribute('aria-pressed', picks.indexOf(x.getAttribute('data-pick')) > -1 ? 'true' : 'false');
+        });
         bd.querySelectorAll('[data-size]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        if (capEl) capEl.hidden = true;
         paintBuild();
       });
     });
@@ -291,20 +345,44 @@
       b.addEventListener('click', function () {
         var id = b.getAttribute('data-pick');
         var i = picks.indexOf(id);
-        if (i >= 0) picks.splice(i, 1); else picks.push(id);
+        if (i >= 0) picks.splice(i, 1);
+        else {
+          if (!size) {
+            size = 'medium'; cap = CAPS.medium;
+            bd.querySelectorAll('[data-size]').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-size') === 'medium' ? 'true' : 'false'); });
+          }
+          if (picks.length >= cap) { sayCap(); return; }
+          picks.push(id);
+        }
         b.setAttribute('aria-pressed', i >= 0 ? 'false' : 'true');
         paintBuild();
       });
     });
+    if (cardInput) {
+      cardInput.addEventListener('input', function () {
+        var v = cardInput.value.trim();
+        if (cardText) cardText.textContent = v || 'رسالتك هتظهر هنا';
+        var cp = document.querySelector('[data-cardprev]');
+        if (cp) cp.classList.toggle('has-text', !!v);
+      });
+    }
     addBuild.addEventListener('click', function () {
-      if (!size) return;
+      if (!size || !picks.length) return;
       var names = picks.map(function (id) { return PICKS[id].name; });
-      var price = SIZES[size].price + picks.reduce(function (s, id) { return s + PICKS[id].price; }, 0);
-      var detail = SIZES[size].name + (names.length ? ' + ' + names.join(' + ') : '');
-      add({ id: 'custom:' + size + ':' + picks.slice().sort().join(','), name: 'بوكس على مزاجك', detail: detail, price: price, tint: '#FFF3D6', qty: 1 });
-      size = null; picks = [];
-      bd.querySelectorAll('[data-size],[data-pick]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
-      paintBuild();
+      var price = buildTotal();
+      var detail = SIZES[size].name + ' + ' + names.join(' + ');
+      if (cardInput && cardInput.value.trim()) detail += ' · كارت: ' + cardInput.value.trim();
+      if (stage) stage.classList.add('closing');
+      var go = function () {
+        add({ id: 'custom:' + size + ':' + picks.slice().sort().join(','), name: 'بوكس على مزاجك', detail: detail, price: price, tint: '#FFF3D6', qty: 1 });
+        size = null; picks = []; cap = 0;
+        if (cardInput) cardInput.value = '';
+        if (cardText) cardText.textContent = 'رسالتك هتظهر هنا';
+        bd.querySelectorAll('[data-size],[data-pick]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+        if (stage) stage.classList.remove('closing');
+        paintBuild();
+      };
+      setTimeout(go, 620);
     });
     paintBuild();
   }

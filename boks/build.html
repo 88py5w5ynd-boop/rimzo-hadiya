@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Katibeh&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class=""><header class="top">
@@ -52,12 +52,37 @@
     <p>اختار مقاس البوكس الأول، وبعدين حط فيه اللي يعجبك. الإجمالي بيتحسب لوحده، وتقدر تزوّد أو تشيل أي حاجة قبل ما تضيفه للسلة.</p>
   </div>
 
+  <section class="bx-panel">
+    <div class="bx-stage" data-bxstage>
+      <div class="bx-art" data-bxart><svg viewBox="0 0 200 180" role="img" aria-label="البوكس اللي بتجمّعه">
+  <ellipse cx="100" cy="166" rx="52" ry="7" fill="rgba(29,42,87,.10)"/>
+  <rect x="94" y="70" width="12" height="92" fill="#FF6B57" stroke="#1D2A57" stroke-width="3"/>
+  <path d="M40 92h120v60a14 14 0 0 1-14 14H54a14 14 0 0 1-14-14z" fill="#FF6B57" stroke="#1D2A57" stroke-width="3" stroke-linejoin="round"/>
+  <g class="bx-lid">
+    <path d="M100 62c-17 0-25-9-20-17 4-6 15-3 20 9" fill="#FF6B57" stroke="#1D2A57" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M100 62c17 0 25-9 20-17-4-6-15-3-20 9" fill="#FF6B57" stroke="#1D2A57" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="100" cy="62" r="7" fill="#FFC93C" stroke="#1D2A57" stroke-width="3"/>
+    <rect x="30" y="66" width="140" height="28" rx="11" fill="#FFC93C" stroke="#1D2A57" stroke-width="3"/>
+    <rect x="94" y="66" width="12" height="28" fill="#FF6B57" stroke="#1D2A57" stroke-width="3"/>
+  </g>
+</svg></div>
+      <div class="bx-fill" data-bxfill></div>
+    </div>
+    <div class="bx-side">
+      <div class="bx-card" data-cardprev>
+        <span class="bx-card-top">كارت مكتوب بإيد</span>
+        <span class="bx-card-line" data-cardtext>رسالتك هتظهر هنا</span>
+      </div>
+      <p class="bx-cap-note" data-capnote hidden></p>
+    </div>
+  </section>
+
   <section class="block">
     <h2><i>1</i> اختار المقاس</h2>
     <p>المقاس بيحدد البوكس نفسه، والحاجات بتتزود عليه.</p>
-    <div class="size-grid"><button class="size" type="button" data-size="small" aria-pressed="false"><b>بوكس صغير</b><span>ياخد 3 حاجات</span><em>120 ج.م</em></button>
-<button class="size" type="button" data-size="medium" aria-pressed="false"><b>بوكس وسط</b><span>ياخد 5 حاجات</span><em>180 ج.م</em></button>
-<button class="size" type="button" data-size="large" aria-pressed="false"><b>بوكس كبير</b><span>ياخد 7 حاجات</span><em>240 ج.م</em></button></div>
+    <div class="size-grid"><button class="size" type="button" data-size="small" data-cap="3" aria-pressed="false"><b>بوكس صغير</b><span>ياخد 3 حاجات</span><em>120 ج.م</em></button>
+<button class="size" type="button" data-size="medium" data-cap="5" aria-pressed="false"><b>بوكس وسط</b><span>ياخد 5 حاجات</span><em>180 ج.م</em></button>
+<button class="size" type="button" data-size="large" data-cap="7" aria-pressed="false"><b>بوكس كبير</b><span>ياخد 7 حاجات</span><em>240 ج.م</em></button></div>
   </section>
 
   <section class="block">
@@ -113,6 +138,15 @@
         <span class="pick-txt"><b>لعبة صغيرة</b><span>65 ج.م</span></span>
         <span class="pick-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 6.5"/></svg></span>
       </button></div>
+  </section>
+
+  <section class="block">
+    <h2><i>3</i> الكارت بخط الإيد</h2>
+    <p>اكتب رسالتك، وهتظهر على الكارت اللي فوق على طول.</p>
+    <div class="field">
+      <label for="b-card">رسالتك على الكارت</label>
+      <input id="b-card" name="card" type="text" maxlength="60" placeholder="اكتب رسالتك هنا" data-cardinput>
+    </div>
   </section>
 </main>
 
