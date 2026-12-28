@@ -13,7 +13,7 @@
     --purple:#6B2BFF; --purple-soft:#8B5CFF; --coral:#FF5A5F; --cream:#FFF7EC;
     --ink:#1B0F33; --yellow:#FFD166; --mint:#B8F2E6;
   }
-  html{-webkit-text-size-adjust:100%}
+  html{-webkit-text-size-adjust:100%;overflow-x:clip}
   body{
     background:var(--cream); color:var(--ink);
     font-family:'Cairo',system-ui,sans-serif; font-size:15px; line-height:1.7;
@@ -34,9 +34,9 @@
   /* الهيرو */
   .hero{position:relative;padding:6px 0 0}
   .blob{position:absolute;z-index:0;pointer-events:none}
-  .blob-1{width:250px;height:230px;background:var(--purple);opacity:.13;top:30px;right:-110px;
+  .blob-1{width:250px;height:230px;background:var(--purple);opacity:.13;top:30px;right:-70px;
     border-radius:58% 42% 46% 54%/52% 48% 52% 48%}
-  .blob-2{width:170px;height:160px;background:var(--coral);opacity:.16;top:300px;left:-80px;
+  .blob-2{width:170px;height:160px;background:var(--coral);opacity:.16;top:300px;left:-56px;
     border-radius:44% 56% 62% 38%/48% 42% 58% 52%}
   h1{position:relative;z-index:1;font-size:47px;margin:6px 0 0}
   h1 .hl{position:relative;display:inline-block;color:var(--purple)}
@@ -70,7 +70,7 @@
   .st-2{bottom:14px;left:-8px;background:var(--yellow);transform:rotate(-8deg)}
 
   /* شريط متحرك */
-  .ticker{margin:26px -18px 0;background:var(--purple);color:var(--cream);padding:11px 0;overflow:hidden;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+  .ticker{margin:26px auto 0;max-width:470px;background:var(--purple);color:var(--cream);padding:11px 0;overflow:hidden;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
   .ticker-track{display:flex;gap:26px;white-space:nowrap;font-weight:700;font-size:13.5px;animation:slide 22s linear infinite;width:max-content}
   .ticker-track span{display:flex;align-items:center;gap:26px}
   .ticker-track b{color:var(--yellow);font-size:16px}
