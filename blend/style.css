@@ -359,3 +359,11 @@ a.fchip.on,a.fchip:hover{color:var(--cream)}
 .home .step{padding:13px}
 .home details{padding:12px 14px;margin-bottom:8px}
 .home details summary{font-size:15px}
+
+/* الرئيسية: كروت العروض أفقية والفوتر أقصر */
+.home .offer{grid-template-columns:118px 1fr;align-items:stretch}
+.home .offer .art{aspect-ratio:auto;height:100%;min-height:118px;border-bottom:0;border-inline-end:var(--line)}
+.home .offer-b{align-content:center}
+.home .hero-shot{max-width:280px}
+.home footer{padding:28px 0 84px;margin-top:10px}
+.home .fgrid{gap:16px}
