@@ -178,6 +178,7 @@ button{font-family:inherit}
 .p-art{position:relative;border:var(--line);border-radius:24px;padding:14px;display:grid;place-items:center;box-shadow:8px 8px 0 rgba(29,42,87,.12);overflow:hidden}
 .p-art svg{width:min(100%,270px);height:auto}
 .p-art .badge{top:10px;inset-inline-start:10px;font-size:10.5px;padding:3px 9px}
+.p-art .motif{display:none}
 .p-title{font-size:26px;font-weight:900;margin:8px 0 4px;letter-spacing:-.6px;line-height:1.2}
 .p-price{font-size:23px;font-weight:900;color:var(--coral);display:flex;align-items:baseline;gap:4px}
 .p-price small{font-size:12px;font-weight:800;color:var(--muted)}
