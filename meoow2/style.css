@@ -70,8 +70,8 @@ img{max-width:100%;display:block}
 /* shop */
 .shop-head{padding:16px 14px 0}
 .shop-head h1{font-size:25px;margin-bottom:10px}
-.search{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:10px 16px}
-.search input{flex:1;border:0;outline:0;background:transparent;font:400 13.5px 'Rubik';color:inherit}
+.search{display:flex;align-items:center;overflow:hidden;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:10px 16px}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:400 13.5px 'Rubik';color:inherit}
 #noRes{padding:26px;text-align:center;opacity:.6;font-size:13px}
 /* pdp */
 .pdp{padding-bottom:110px}

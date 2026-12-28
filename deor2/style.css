@@ -64,8 +64,8 @@ img{max-width:100%;display:block}
 .shop-head{padding:20px 14px 0}
 .shop-head h1{font-size:27px}
 .shop-head p{font-size:12px;opacity:.65;margin:4px 0 14px}
-.search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px}
-.search input{flex:1;border:0;outline:0;background:transparent;font:400 13px 'Tajawal';color:inherit}
+.search{display:flex;align-items:center;overflow:hidden;gap:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:400 13px 'Tajawal';color:inherit}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:13px 14px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:600 11.5px 'Tajawal';cursor:pointer;color:inherit}

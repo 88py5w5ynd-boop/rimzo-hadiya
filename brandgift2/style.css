@@ -84,8 +84,8 @@ footer .fbot{margin-top:18px;border-top:1px solid rgba(255,255,255,.15);padding-
 /* shop */
 .shop-head{padding:18px 14px 0}
 .shop-head h1{font-size:27px;margin-bottom:12px}
-.search{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);background:#fff;padding:10px 12px}
-.search input{flex:1;border:0;outline:0;font:400 13.5px 'Tajawal';background:transparent;color:inherit}
+.search{display:flex;align-items:center;overflow:hidden;gap:8px;border:2px solid var(--ink);background:#fff;padding:10px 12px}
+.search input{flex:1;min-width:0;border:0;outline:0;font:400 13.5px 'Tajawal';background:transparent;color:inherit}
 .chips{display:flex;gap:0;overflow-x:auto;padding:12px 14px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;border:1.5px solid var(--ink);background:#fff;padding:7px 13px;font:700 12px 'Cairo';cursor:pointer;color:inherit;margin-inline-end:-1.5px}

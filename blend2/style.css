@@ -84,8 +84,8 @@ footer .fbot{font-size:11.5px;opacity:.5;border-top:1px solid rgba(255,255,255,.
 /* shop */
 .shop-head{padding:18px 14px 8px}
 .shop-head h1{font-size:26px;margin-bottom:12px}
-.search{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:10px 16px}
-.search input{flex:1;border:0;outline:0;font:400 14px 'Rubik';background:transparent;color:inherit}
+.search{display:flex;align-items:center;overflow:hidden;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:10px 16px}
+.search input{flex:1;min-width:0;border:0;outline:0;font:400 14px 'Rubik';background:transparent;color:inherit}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 14px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font:600 12.5px 'Rubik';cursor:pointer;color:inherit}
