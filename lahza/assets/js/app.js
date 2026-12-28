@@ -291,6 +291,16 @@
       addToCart(p.id, qty, noteText());
       toast("اتضافت للسلة");
     });
+    var bar = document.querySelector(".buybar");
+    if (bar) {
+      var syncBar = function () {
+        var r = el("addBtn").getBoundingClientRect();
+        bar.classList.toggle("show", r.bottom < 8);
+      };
+      syncBar();
+      window.addEventListener("scroll", syncBar, { passive: true });
+      window.addEventListener("resize", syncBar);
+    }
     var barAdd = el("barAdd");
     if (barAdd) {
       barAdd.addEventListener("click", function () {
@@ -479,9 +489,30 @@
     paint();
   }
 
+  /* ---------- منيو الموبايل ---------- */
+  function initMenu() {
+    var b = el("menuBtn"), m = el("mmenu");
+    if (!b || !m) return;
+    function close() {
+      m.classList.remove("open");
+      b.setAttribute("aria-expanded", "false");
+    }
+    b.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = m.classList.toggle("open");
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    m.addEventListener("click", function (e) { if (e.target.closest("a")) close(); });
+    document.addEventListener("click", function (e) {
+      if (!m.contains(e.target) && !b.contains(e.target)) close();
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  }
+
   /* ---------- تشغيل ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     initHeader();
+    initMenu();
     updateBadge();
     var page = document.body.getAttribute("data-page");
     if (page === "home") renderHome();
