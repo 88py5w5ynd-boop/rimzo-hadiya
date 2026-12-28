@@ -260,8 +260,8 @@ html.js .reveal.in{opacity:1;transform:none}
   .top-in{flex-wrap:wrap;row-gap:6px}
   .brand{font-size:17px;flex:1 1 auto}
   .brand small{font-size:10px}
-  .nav{order:3;width:100%;justify-content:flex-start;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
-  .nav::-webkit-scrollbar{display:none}
+  .nav{order:3;width:100%;justify-content:center;gap:4px;flex-wrap:wrap;row-gap:4px}
+  .nav a{font-size:12.5px;padding:6px 9px}
   .nav a{font-size:13px;padding:7px 12px}
   body{font-size:15.5px}
 }
@@ -306,5 +306,5 @@ a.fchip.on,a.fchip:hover{color:var(--cream)}
 .bx-bow{fill:#CBEB3F;stroke:#2A140E;stroke-width:3}
 .g-hero .bx-body{fill:#FFF1DE}
 .bx-ico{position:absolute;top:10px;left:12px;font-size:22px;line-height:1;z-index:2;filter:drop-shadow(0 2px 3px rgba(42,20,14,.25))}
-.boxart .real{display:none}
+.boxart .real{display:none!important}
 .hero-art{box-shadow:var(--sh);border:var(--line);border-radius:var(--r)}
