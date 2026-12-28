@@ -309,7 +309,7 @@ a.fchip.on,a.fchip:hover{color:var(--cream)}
 /* ---------- هيدر سطر واحد + منيو موبايل ---------- */
 .top{position:sticky;top:0;z-index:80;background:var(--cream);border-bottom:var(--line)}
 .top-in{position:relative;flex-wrap:nowrap!important;gap:10px;align-items:center;justify-content:space-between}
-.burger{display:none;order:2;flex:0 0 auto;position:relative;width:44px;height:44px;border-radius:14px;border:var(--line);background:var(--milk);box-shadow:var(--sh-sm);cursor:pointer;padding:0}
+burger_Xflex:0 0 auto;position:relative;width:44px;height:44px;border-radius:14px;border:var(--line);background:var(--milk);box-shadow:var(--sh-sm);cursor:pointer;padding:0}
 .burger span{position:absolute;left:50%;top:50%;width:20px;height:2.6px;border-radius:2px;background:var(--cocoa);transform:translate(-50%,-50%) translateY(-7px);transition:transform .22s var(--ease),opacity .2s}
 .burger span:nth-child(2){transform:translate(-50%,-50%)}
 .burger span:nth-child(3){transform:translate(-50%,-50%) translateY(7px)}

@@ -4,7 +4,7 @@ import json, html, io, os
 
 P = json.load(open('/tmp/products.json', encoding='utf-8'))
 WA = '201044344059'
-V = '11'
+V = '12'
 FAV = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232A140E'/%3E%3Crect x='14' y='30' width='36' height='22' rx='5' fill='%236B3A22'/%3E%3Crect x='11' y='22' width='42' height='10' rx='4' fill='%238A4E2E'/%3E%3Crect x='29' y='22' width='6' height='30' fill='%23FF3E7F'/%3E%3C/svg%3E"
 
 NAV = [('index.html', 'الرئيسية'), ('shop.html', 'البوكسات'), ('offers.html', 'العروض'),
@@ -168,7 +168,7 @@ shop_body = f"""
 <p class="sub reveal" style="margin-bottom:22px;font-size:16px">كل بوكس بصفحته، بتشوف صورته والسعر وكل اللي جواه قبل ما تطلب.</p>
 <div class="filters reveal" id="filters">{chips}</div>
 <p class="fcount reveal" id="fcount"></p>
-<div class="grid">{cards}</div>
+<div class="grid" id="shop-grid">{cards}</div>
 <section class="sec">
   <div class="shead reveal"><div><h2>مش لاقي اللي بتدوّر عليه؟</h2><p class="sub">ابعتلنا على واتساب وقولنا المناسبة والميزانية، ونساعدك تختار.</p></div></div>
   <div class="pdp-actions reveal"><a class="btn primary" href="https://wa.me/{WA}" target="_blank" rel="noopener">كلّمنا على واتساب</a><a class="btn" href="shipping.html">الشحن والدفع</a></div>
