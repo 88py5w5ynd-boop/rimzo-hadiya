@@ -505,10 +505,19 @@
   var gal = document.querySelector('[data-gal]');
   if (gal) {
     var dots = [].slice.call(document.querySelectorAll('[data-gal-dots] i'));
-    gal.addEventListener('scroll', function () {
-      var w = gal.clientWidth || 1;
-      var i = Math.round(Math.abs(gal.scrollLeft) / w);
-      dots.forEach(function (d, k) { d.classList.toggle('on', k === i); });
-    }, { passive: true });
+    var updDots = function () {
+      var box = gal.getBoundingClientRect();
+      var mid = box.left + box.width / 2, best = 0, bd = 1e9;
+      [].slice.call(gal.children).forEach(function (s, i) {
+        var b = s.getBoundingClientRect();
+        var d = Math.abs((b.left + b.width / 2) - mid);
+        if (d < bd) { bd = d; best = i; }
+      });
+      dots.forEach(function (d, k) { d.classList.toggle('on', k === best); });
+    };
+    updDots();
+    setTimeout(updDots, 60);
+    gal.addEventListener('scroll', updDots, { passive: true });
+    window.addEventListener('resize', updDots);
   }
 })();
