@@ -345,7 +345,7 @@ body.product-page{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 .opt-total span{font-size:12px;font-weight:800;color:var(--muted)}
 .opt-total b{font-size:20px;font-weight:900;color:var(--coral)}
 
-.occ-bar{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.occ-bar{display:flex;flex-wrap:wrap;gap:7px;padding:2px 0 8px}
 .occ-bar::-webkit-scrollbar{display:none}
 .occ-chip{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border:2px solid var(--navy);border-radius:999px;background:#fff;padding:7px 12px;font-family:inherit;font-size:12px;font-weight:800;color:var(--navy);cursor:pointer;flex:0 0 auto}
 .occ-chip svg{width:15px;height:15px}
