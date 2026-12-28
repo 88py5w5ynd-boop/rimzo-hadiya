@@ -11,6 +11,10 @@ function money(n) {
   var s = Math.round(n).toLocaleString('en-US');
   return toAr(s).replace(/,/g, '٬') + ' ج.م';
 }
+function moneyHTML(n) {
+  var s = Math.round(n).toLocaleString('en-US');
+  return '<span class="amt">' + toAr(s).replace(/,/g, '٬') + '</span><span class="cur">ج.م</span>';
+}
 function getProduct(id) {
   for (var i = 0; i < PRODUCTS.length; i++) {
     if (PRODUCTS[i].id === id) return PRODUCTS[i];
@@ -39,7 +43,10 @@ function cartCount(items) {
 function paintCount() {
   var nodes = document.querySelectorAll('[data-cart-count]');
   var n = cartCount();
-  for (var i = 0; i < nodes.length; i++) nodes[i].textContent = toAr(n);
+  for (var i = 0; i < nodes.length; i++) {
+    nodes[i].textContent = toAr(n);
+    nodes[i].style.display = n > 0 ? 'inline-flex' : 'none';
+  }
 }
 function itemPrice(it) {
   var p = getProduct(it.id);
@@ -190,7 +197,7 @@ function renderProduct() {
       '<div class="p-info">' +
         '<span class="eyebrow">' + (OCCASIONS[p.occ[0]] || 'هدية') + '</span>' +
         '<h1 class="p-title">' + p.name + '</h1>' +
-        '<div class="p-price"><b id="pPrice">' + money(p.price + (sizes[0].delta || 0)) + '</b><small>السعر بيتغير حسب اختياراتك</small></div>' +
+        '<div class="p-price"><b id="pPrice">' + moneyHTML(p.price + (sizes[0].delta || 0)) + '</b><small>السعر بيتغير حسب اختياراتك</small></div>' +
         '<p class="p-desc">' + p.desc + '</p>' +
         '<hr class="p-rule">' +
         '<div class="opt">' +
@@ -273,9 +280,8 @@ function renderProduct() {
   }
   function paintPrice() {
     var c = current();
-    var txt = money(c.unit);
-    priceOut.textContent = txt;
-    barPrice.textContent = txt;
+    priceOut.innerHTML = moneyHTML(c.unit);
+    barPrice.textContent = money(c.unit);
   }
   root.addEventListener('change', paintPrice);
   document.getElementById('qMinus').addEventListener('click', function () {
