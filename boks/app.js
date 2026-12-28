@@ -460,9 +460,9 @@
 
   /* أرقام بتعد لحد رقمها */
   try {
-    var nums = [].slice.call(document.querySelectorAll('[data-count]'));
+    var nums = [].slice.call(document.querySelectorAll('[data-count-to]'));
     function run(el) {
-      var to = parseInt(el.getAttribute('data-count'), 10) || 0;
+      var to = parseInt(el.getAttribute('data-count-to'), 10) || 0;
       if (reduce || !window.requestAnimationFrame) { el.textContent = to; return; }
       var t0 = null, dur = 850;
       function step(ts) {
