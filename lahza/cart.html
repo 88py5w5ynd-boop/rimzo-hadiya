@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>السلة والطلب | لحظة</title>
+<meta name="description" content="راجع هداياك وابعت الطلب على واتساب — الدفع إنستاباي أو فودافون كاش أو كاش عند الاستلام.">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/amiri-700-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/cairo-ar.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="cart">
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html" aria-label="لحظة — الرئيسية">
+      <b>لحظة</b>
+      <span>هدايا بتتغلف بإيد</span>
+    </a>
+    <nav class="nav" aria-label="أقسام الموقع">
+      <a href="index.html#shop">الهدايا</a>
+      <a href="index.html#occasions">المناسبات</a>
+      <a href="index.html#how">بنجهزها إزاي</a>
+      <a href="index.html#faq">أسئلة</a>
+    </nav>
+    <div class="header-actions">
+      <a class="cart-btn" href="cart.html" aria-label="السلة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 7h12l1.5 12.5a1.5 1.5 0 0 1-1.5 1.6H6a1.5 1.5 0 0 1-1.5-1.6L6 7Z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>
+        <span class="cart-count" id="cartCount" hidden>0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap cart-wrap">
+  <div class="cart-title">
+    <h1>السلة</h1>
+    <span id="cartItemsCount"></span>
+  </div>
+
+  <div class="cart-lines" id="cartLines"></div>
+
+  <div class="cart-grid" id="orderWrap">
+    <div>
+      <div class="panel">
+        <h2>بيانات الطلب</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="fName">الاسم</label>
+            <input id="fName" type="text" autocomplete="name" placeholder="اسمك إيه؟">
+            <div class="err">اكتب اسمك (حرفين على الأقل).</div>
+          </div>
+          <div class="field">
+            <label for="fPhone">رقم الموبايل</label>
+            <input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
+            <div class="err">اكتب رقم موبايل مصري صحيح (11 رقم).</div>
+          </div>
+          <div class="field">
+            <label for="fAddr">العنوان</label>
+            <textarea id="fAddr" autocomplete="street-address" placeholder="المحافظة، المدينة، الشارع، رقم العمارة، الدور"></textarea>
+            <div class="err">اكتب العنوان بالتفصيل عشان الطلب يوصل.</div>
+          </div>
+          <div class="field">
+            <label for="fNotes">ملاحظات (اختياري)</label>
+            <textarea id="fNotes" placeholder="وقت التوصيل المناسب، علامة مميزة، أو أي حاجة تحب نقولها"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:18px">
+        <h2>طريقة الدفع</h2>
+        <div class="pay-list" id="payList">
+          <label class="pay on">
+            <input type="radio" name="pay" value="instapay" checked>
+            <span>
+              <span class="pt">إنستاباي</span>
+              <span class="ps">تحويل على 01285877968</span>
+            </span>
+          </label>
+          <label class="pay">
+            <input type="radio" name="pay" value="vodafone">
+            <span>
+              <span class="pt">فودافون كاش</span>
+              <span class="ps">تحويل على 01285877968</span>
+            </span>
+          </label>
+          <label class="pay">
+            <input type="radio" name="pay" value="cod">
+            <span>
+              <span class="pt">كاش عند الاستلام</span>
+              <span class="ps">بتدفع للمندوب لما الطلب يوصل</span>
+            </span>
+          </label>
+        </div>
+        <div class="pay-extra show" id="payExtra">
+          <div class="row" data-pay="instapay">
+            <span>رقم إنستاباي</span>
+            <span class="pn">01285877968</span>
+            <button class="copy" type="button" data-copy="01285877968">انسخ</button>
+          </div>
+          <div class="row" data-pay="vodafone" hidden>
+            <span>رقم فودافون كاش</span>
+            <span class="pn">01285877968</span>
+            <button class="copy" type="button" data-copy="01285877968">انسخ</button>
+          </div>
+          <p>حوّل المبلغ وبعدها ابعت الطلب، وبنأكد التحويل على واتساب.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cart-summary">
+      <div class="sum" id="sumBox"></div>
+      <div class="panel" style="margin-top:18px">
+        <h2>التوصيل</h2>
+        <p style="font-size:12.5px;color:var(--muted);font-weight:300">داخل الإسكندرية في نفس اليوم لو اتأكد قبل 4 العصر. باقي المحافظات يوم إلى يومين. التوصيل 70 ج.م، وببلاش للطلبات فوق 2,000 ج.م.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-brand">لحظة</div>
+    <p class="footer-line">هدايا بتتغلف بإيد، وكلام بيتكتب بخط إيد. من الإسكندرية لكل مصر.</p>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>الموقع</h4>
+        <a href="index.html">الرئيسية</a>
+        <a href="index.html#shop">الهدايا</a>
+        <a href="index.html#occasions">المناسبات</a>
+        <a href="cart.html">السلة</a>
+      </div>
+      <div class="footer-col">
+        <h4>كلمنا</h4>
+        <a href="https://wa.me/201285877968" target="_blank" rel="noopener">واتساب</a>
+        <a href="tel:+201285877968">01285877968</a>
+        <span>من 11 الصبح لـ 11 بالليل</span>
+      </div>
+      <div class="footer-col">
+        <h4>الدفع</h4>
+        <div class="pay-chips">
+          <span>إنستاباي</span>
+          <span>فودافون كاش</span>
+          <span>كاش عند الاستلام</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>لحظة © 2026 — كل الحقوق محفوظة</span>
+      <span>الأسعار شاملة التغليف</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
