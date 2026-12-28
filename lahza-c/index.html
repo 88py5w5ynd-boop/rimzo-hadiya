@@ -44,10 +44,9 @@
 
   .hero{padding-top:8px}
   h1{font-size:50px;color:var(--ink);margin-top:4px}
-  h1 .u{position:relative;color:var(--clay);display:inline-block}
-  h1 .u::after{
-    content:"";position:absolute;right:0;left:0;bottom:0;height:10px;
-    background:var(--mustard);border-radius:2px;transform:rotate(-1.2deg);z-index:-1;
+  h1 .u{
+    color:var(--clay);display:inline-block;padding:0 2px;
+    background-image:linear-gradient(to top, var(--mustard) 0 .17em, rgba(226,178,60,0) .17em);
   }
   .rule{display:flex;align-items:center;gap:8px;margin:14px 0 0}
   .rule i{height:3px;flex:1;background:var(--ink);opacity:.85;border-radius:2px}
