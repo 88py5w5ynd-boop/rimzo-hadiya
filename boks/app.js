@@ -83,7 +83,8 @@
     else {
       items.push({
         id: item.id, name: item.name, detail: item.detail || '', price: item.price,
-        tint: item.tint || '#EAF1FF', qty: item.qty || 1
+        tint: item.tint || '#EAF1FF', qty: item.qty || 1,
+        picks: item.picks || null, size: item.size || null
       });
     }
     write(items);
@@ -374,7 +375,7 @@
       if (cardInput && cardInput.value.trim()) detail += ' · كارت: ' + cardInput.value.trim();
       if (stage) stage.classList.add('closing');
       var go = function () {
-        add({ id: 'custom:' + size + ':' + picks.slice().sort().join(','), name: 'بوكس على مزاجك', detail: detail, price: price, tint: '#FFF3D6', qty: 1 });
+        add({ id: 'custom:' + size + ':' + picks.slice().sort().join(','), name: 'بوكس على مزاجك', detail: detail, price: price, tint: '#FFF3D6', qty: 1, picks: picks.slice(), size: size });
         size = null; picks = []; cap = 0;
         if (cardInput) cardInput.value = '';
         if (cardText) cardText.textContent = 'رسالتك هتظهر هنا';
@@ -418,7 +419,19 @@
 
   var listEl = document.querySelector('[data-cart-list]');
   if (listEl) {
-    var emptyEl = document.querySelector('[data-cart-empty]');
+    var MINI_COLORS = ['#FF6B57', '#FFC93C', '#1D2A57', '#EAF1FF', '#FFE7E2', '#FFF3D6', '#E7EEFF'];
+  function miniBox(picks) {
+    var dots = picks.slice(0, 7).map(function (id, i) {
+      var x = 14 + (i % 4) * 9, y = 19 + Math.floor(i / 4) * 9;
+      return '<circle cx="' + x + '" cy="' + y + '" r="3.2" fill="' + MINI_COLORS[i % MINI_COLORS.length] + '" stroke="#1D2A57" stroke-width="1.5"/>';
+    }).join('');
+    return '<svg viewBox="0 0 48 40" aria-hidden="true">' +
+      '<rect x="6" y="16" width="36" height="20" rx="4" fill="#FF6B57" stroke="#1D2A57" stroke-width="2.2"/>' +
+      '<rect x="3" y="9" width="42" height="9" rx="3.5" fill="#FFC93C" stroke="#1D2A57" stroke-width="2.2"/>' +
+      dots + '</svg>';
+  }
+
+  var emptyEl = document.querySelector('[data-cart-empty]');
     var fullEl = document.querySelector('[data-cart-full]');
     var totEl = document.querySelector('[data-total]');
     var shipEl = document.querySelector('[data-ship]');
@@ -448,7 +461,7 @@
         var li = document.createElement('li');
         li.className = 'c-item';
         li.innerHTML =
-          '<span class="c-thumb" style="background:' + (it.tint || '#EAF1FF') + '">' + GIFT_SVG + '</span>' +
+          '<span class="c-thumb' + (it.picks && it.picks.length ? ' c-thumb-bx' : '') + '" style="background:' + (it.tint || '#EAF1FF') + '">' + (it.picks && it.picks.length ? miniBox(it.picks) : GIFT_SVG) + '</span>' +
           '<span class="c-main"><b></b><span>' + money(it.price * (it.qty || 1)) + ((it.qty || 1) > 1 ? ' <em style="font-style:normal;color:#5B6788;font-size:10px">(' + (it.qty || 1) + ' × ' + money(it.price) + ')</em>' : '') + '</span>' +
           (it.detail ? '<span class="c-det"></span>' : '') + '</span>' +
           '<span class="c-qty"><button type="button" data-dec="' + idx + '" aria-label="قلّل">−</button>' +

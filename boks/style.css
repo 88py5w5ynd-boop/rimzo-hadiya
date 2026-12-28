@@ -514,3 +514,16 @@ body.product-page{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}50%{transform:translateX(4px)}75%{transform:translateX(-3px)}}
 @media(min-width:560px){.bx-panel{grid-template-columns:1fr 1fr;align-items:center}.bx-stage{width:min(100%,260px)}}
 @media(prefers-reduced-motion:reduce){.bx-stage,.bx-chip,.bx-stage.closing .bx-lid,.bx-stage.closing .bx-art{animation:none!important;transition:none!important}}
+/* ---------- v4: فتح الهيرو، لمعة الكروت، سلايدر الأكثر طلبًا، بوكس السلة ---------- */
+.hero-lid{transform-origin:160px 152px;animation:lidOpen 1.5s ease 0.35s 1 both}
+@keyframes lidOpen{0%{transform:none}38%{transform:translateY(-26px) rotate(-7deg)}62%{transform:translateY(-26px) rotate(-7deg)}100%{transform:none}}
+.card::after{content:"";position:absolute;top:-40%;bottom:-40%;width:55%;left:-70%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-14deg);pointer-events:none;opacity:0;z-index:2}
+.card:hover::after,.card:active::after{animation:shine .65s ease forwards}
+@keyframes shine{0%{left:-70%;opacity:1}100%{left:120%;opacity:0}}
+.top-slider{display:flex;gap:var(--sp-2);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 8px;margin-inline:-2px}
+.top-slider::-webkit-scrollbar{display:none}
+.top-slider .card{flex:0 0 64%;scroll-snap-align:start}
+@media(min-width:560px){.top-slider .card{flex:0 0 40%}}
+@media(min-width:900px){.top-slider{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}.top-slider .card{flex:none}}
+.c-thumb-bx svg{width:34px;height:28px}
+@media(prefers-reduced-motion:reduce){.hero-lid,.card::after{animation:none!important}}
