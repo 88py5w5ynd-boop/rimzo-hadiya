@@ -384,6 +384,9 @@ h1,h2,h3,.brand span:last-child,.price{font-family:'Kufam',sans-serif}
 .cart span[data-cart-count]{background:#C9A7E8;color:#3A2B4D}
 .ticker{background:#C9A7E8;color:#3A2B4D;border:0}
 .hero{background:linear-gradient(160deg,#F3ECFA,#FFF3F7);padding:30px 0 26px}
+.hero{color:var(--cocoa)}
+.hero h1{color:var(--cocoa)}
+.hero-txt p{color:#5C4230}
 .hero h1 em{color:#8A5FB0}
 .hero-shot{border:0;border-radius:50% 50% 26px 26px;box-shadow:0 18px 40px rgba(58,43,77,.12);background:#fff;padding:10px}
 .hero-shot .boxart{border-radius:50% 50% 20px 20px}
