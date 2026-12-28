@@ -127,16 +127,31 @@
     });
   }
 
-  /* ---- cart qty ---- */
-  d.querySelectorAll('.qty').forEach(function (q) {
-    var span = q.querySelector('span');
-    q.querySelectorAll('button').forEach(function (b) {
+  /* ---- cart qty + totals ---- */
+  var cis = [].slice.call(d.querySelectorAll('.ci'));
+  function recalc() {
+    var sub = 0, cnt = 0;
+    cis.forEach(function (c) {
+      var pr = +c.getAttribute('data-price'), q = +c.getAttribute('data-qty');
+      sub += pr * q; cnt += q;
+    });
+    var el = d.getElementById('sub'), tot = d.getElementById('tot'), cn = d.getElementById('cnt');
+    if (el) el.textContent = sub + ' ج.م';
+    if (tot) tot.textContent = sub + ' ج.م';
+    if (cn) cn.textContent = cnt;
+  }
+  cis.forEach(function (c) {
+    var span = c.querySelector('.qty span');
+    c.querySelectorAll('.qty button').forEach(function (b) {
       b.addEventListener('click', function () {
         var v = Math.max(1, (+span.textContent) + (+b.getAttribute('data-q')));
         span.textContent = v;
+        c.setAttribute('data-qty', v);
+        recalc();
       });
     });
   });
+  if (cis.length) recalc();
 
   /* ---- sticky buy bar ---- */
   var buy = d.getElementById('buy');

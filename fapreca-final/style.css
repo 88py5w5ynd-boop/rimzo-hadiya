@@ -310,3 +310,8 @@ ul{margin:0;padding:0;list-style:none}
 .fld select,.fld input,.fld textarea{max-width:100%;min-width:0}
 .note,#out{overflow-wrap:anywhere}
 .btn{max-width:100%}
+
+/* price bits */
+.card .pr s{color:var(--mut);font-weight:600;font-size:11px;margin-inline-start:5px}
+.bd.end{inset-inline-start:auto;inset-inline-end:9px;background:var(--clay)}
+.price b{font-variant-numeric:tabular-nums}
