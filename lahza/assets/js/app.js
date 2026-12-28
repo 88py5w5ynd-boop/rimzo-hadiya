@@ -310,16 +310,16 @@ function renderProduct() {
     bar.setAttribute('aria-hidden', String(!show));
     /* المساحة تحت الفوتر محجوزة دايمًا (has-buybar) عشان الشريط ما يغطيش كلام */
   }
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      for (var i = 0; i < entries.length; i++) setBar(!entries[i].isIntersecting && entries[i].boundingClientRect.top < 0);
-    }, { threshold: 0 });
-    io.observe(addBtn);
-  } else {
-    window.addEventListener('scroll', function () {
-      setBar(addBtn.getBoundingClientRect().bottom < 0);
-    });
+  var ticking = false;
+  function checkBar() {
+    setBar(addBtn.getBoundingClientRect().bottom < 0);
+    ticking = false;
   }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(checkBar); }
+  }, { passive: true });
+  window.addEventListener('resize', checkBar);
+  checkBar();
 
   /* منتجات قريبة */
   var rel = document.getElementById('relatedGrid');
