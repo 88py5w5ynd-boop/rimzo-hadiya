@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>هدية بطباعة — ديور بابا المجال</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex"><meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" content="#6d1f2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="rz-prev" role="note">معاينة تصميم من رمزو — مش الموقع الرسمي</div>
+
+
+<header class="hd">
+  <div class="hd-in">
+    <a class="logo" href="index.html">Deor<small>DEOR</small></a>
+    <a class="bag" href="cart.html">السلة <b class="js-count" hidden>0</b></a>
+  </div>
+  <nav class="navrow"><a class="" href="index.html">الرئيسية</a><a class="" href="shop.html">المتجر</a><a class="" href="cart.html">السلة</a><a class="" href="about.html">عن ديور</a><a class="" href="contact.html">اطلب</a><a class="" href="faq.html">أسئلة</a></nav>
+</header>
+
+<main class="pdp">
+  <div class="ph"><img src="img/p6.jpg" alt="هدية بطباعة"></div>
+  <div class="info">
+    <div class="cat">طباعة</div>
+    <h1>هدية بطباعة</h1>
+    <div class="price"><strong>320 ج.م</strong></div>
+    <p class="desc">هدية بيتطبع عليها الاسم أو التصميم اللي تختاره.</p>
+    <div class="qty"><button id="minus" aria-label="أنقص">−</button><b id="qv">1</b><button id="plus" aria-label="زود">+</button></div>
+    <a class="wa" href="https://wa.me/201285877968?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D8%B9%D8%A7%D9%8A%D9%86%D8%A9%20%D9%85%D9%88%D9%82%D8%B9%20%D9%84%D9%85%D8%AA%D8%AC%D8%B1%20%D8%AF%D9%8A%D9%88%D8%B1%20%D8%A8%D8%A7%D8%A8%D8%A7%20%D8%A7%D9%84%D9%85%D8%AC%D8%A7%D9%84%20%E2%80%94%20%D9%87%D8%AF%D9%8A%D8%A9%20%D8%A8%D8%B7%D8%A8%D8%A7%D8%B9%D8%A9" target="_blank" rel="noopener">اسأل عن الهدية على واتساب</a>
+  </div>
+</main>
+<div class="buybar">
+  <div class="p"><b>320 ج.م</b><span>هدية بطباعة</span></div>
+  <button data-add="printed-gift" id="addBig">ضيفه للسلة</button>
+</div>
+
+<footer>
+  <div class="mk">ديور بابا المجال</div>
+  <p>ورد وهدايا وميك اب — المنصورة — توصيل لكل مصر<br>بوكيهات الورد بتتجهز في نفس اليوم، والتوصيل بيتفق على واتساب.</p>
+  <a href="https://wa.me/201285877968?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D8%B9%D8%A7%D9%8A%D9%86%D8%A9%20%D9%85%D9%88%D9%82%D8%B9%20%D9%84%D9%85%D8%AA%D8%AC%D8%B1%20%D8%AF%D9%8A%D9%88%D8%B1%20%D8%A8%D8%A7%D8%A8%D8%A7%20%D8%A7%D9%84%D9%85%D8%AC%D8%A7%D9%84" target="_blank" rel="noopener">اطلب على واتساب</a>
+  <div class="fbot">معاينة تصميم من رمزو</div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+<script>
+(function(){
+  var q=1,v=document.getElementById('qv');
+  document.getElementById('plus').onclick=function(){q++;v.textContent=q;};
+  document.getElementById('minus').onclick=function(){if(q>1)q--;v.textContent=q;};
+  document.getElementById('addBig').addEventListener('click',function(){this.setAttribute('data-qty',q);},true);
+})();
+</script>
+</body></html>

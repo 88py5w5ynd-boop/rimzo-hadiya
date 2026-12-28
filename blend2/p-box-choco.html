@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بوكس شوكولاتة مشكّل — بلاند شوكلت</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex"><meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" content="#2b1a16">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Rubik:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="rz-prev" role="note">معاينة تصميم من رمزو — مش الموقع الرسمي</div>
+
+
+<header class="hd">
+  <button id="menuBtn" class="burger" aria-label="القائمة" aria-expanded="false">☰</button>
+  <a class="logo" href="index.html"><span class="mk">B</span><span>بلاند شوكلت</span></a>
+  <a class="bag" href="cart.html" aria-label="السلة">🛍<b class="js-count" hidden>0</b></a>
+</header>
+<nav id="menuView" class="mv" aria-hidden="true">
+  <small>بوكسات شوكولاتة وهدايا</small>
+  <a href="index.html">الرئيسية</a><a href="shop.html">كل البوكسات</a><a href="cart.html">السلة</a><a href="about.html">مين إحنا</a><a href="contact.html">اطلب مننا</a><a href="faq.html">أسئلة</a>
+  <small>الإسكندرية — توصيل لكل المحافظات</small>
+</nav>
+
+<main class="pdp">
+  <img class="big" src="img/p6.jpg" alt="بوكس شوكولاتة مشكّل">
+  <div class="thumbs"><img src="img/p6.jpg" alt=""><img src="img/p6.jpg" alt=""></div>
+  <div class="info">
+    <h1>بوكس شوكولاتة مشكّل</h1>
+    <div class="price"><strong>480 ج.م</strong><s>560</s></div>
+    <p class="desc">بوكس شوكولاتة مشكّل بتغليف بسيط، مناسب لأي مناسبة.</p>
+    <div class="qty"><button id="minus" aria-label="أنقص">−</button><b id="qv">1</b><button id="plus" aria-label="زود">+</button></div>
+    <a class="wa" href="https://wa.me/201285877968?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D8%B9%D8%A7%D9%8A%D9%86%D8%A9%20%D9%85%D9%88%D9%82%D8%B9%20%D9%84%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A8%D9%84%D8%A7%D9%86%D8%AF%20%D8%B4%D9%88%D9%83%D9%84%D8%AA%20%E2%80%94%20%D8%A8%D9%88%D9%83%D8%B3%20%D8%B4%D9%88%D9%83%D9%88%D9%84%D8%A7%D8%AA%D8%A9%20%D9%85%D8%B4%D9%83%D9%91%D9%84" target="_blank" rel="noopener">اسأل عن البوكس على واتساب</a>
+  </div>
+</main>
+<div class="buybar">
+  <div class="p"><b>480 ج.م</b><span>بوكس شوكولاتة مشكّل</span></div>
+  <button data-add="box-choco" id="addBig">ضيفه للسلة</button>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fl">
+      <b style="font-family:'Baloo Bhaijaan 2';font-size:17px">بلاند شوكلت</b>
+      <span>بوكسات شوكولاتة وهدايا — الإسكندرية — توصيل لكل المحافظات</span>
+      <span>الشحن لكل المحافظات، والتوصيل بيتحدد حسب المحافظة.</span>
+      <a href="https://wa.me/201285877968?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D8%B9%D8%A7%D9%8A%D9%86%D8%A9%20%D9%85%D9%88%D9%82%D8%B9%20%D9%84%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A8%D9%84%D8%A7%D9%86%D8%AF%20%D8%B4%D9%88%D9%83%D9%84%D8%AA" target="_blank" rel="noopener" style="color:#c6f24e;font-weight:700">اطلب على واتساب</a>
+    </div>
+    <div class="fbot">© بلاند شوكلت — معاينة تصميم من رمزو</div>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+<script>
+(function(){
+  var q=1,v=document.getElementById('qv');
+  document.getElementById('plus').onclick=function(){q++;v.textContent=q;};
+  document.getElementById('minus').onclick=function(){if(q>1)q--;v.textContent=q;};
+  document.getElementById('addBig').setAttribute('data-qty','1');
+  document.getElementById('addBig').addEventListener('click',function(){this.setAttribute('data-qty',q);},true);
+})();
+</script>
+</body></html>
