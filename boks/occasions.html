@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>المناسبات — بوكس</title>
+<meta name="description" content="اختار المناسبة وشوف البوكسات اللي تنفع فيها: عيد ميلاد، خطوبة وزفاف، مولود جديد، شكر وتقدير، تخرج، وعيد.">
+<meta name="theme-color" content="#1D2A57">
+<meta property="og:title" content="المناسبات — بوكس">
+<meta property="og:description" content="اختار المناسبة وشوف البوكسات اللي تنفع فيها: عيد ميلاد، خطوبة وزفاف، مولود جديد، شكر وتقدير، تخرج، وعيد.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class=""><header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html" aria-label="بوكس — الرئيسية">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2.5"/><path d="M3 12.5h18M12 8v13"/><path d="M8.6 8c0-2.2 1.6-3.2 3.4-.6 1.8-2.6 3.4-1.6 3.4.6"/></svg></span>
+      <span><b>بوكس</b><span class="sub">هدايا على مزاجك</span></span>
+    </a>
+    <form class="search" role="search" data-search autocomplete="off">
+      <span class="search-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="M15.8 15.8l4.4 4.4"/></svg></span>
+      <input type="search" name="q" placeholder="دوّر على بوكس" aria-label="ابحث في البوكسات" autocomplete="off" data-q>
+      <div class="search-res" data-results hidden></div>
+    </form>
+    <nav class="top-nav" aria-label="أقسام الموقع">
+      <a href="index.html">الرئيسية</a>
+      <a href="occasions.html" class="on">المناسبات</a>
+      <a href="build.html">جمّع بوكسك</a>
+      <a href="track.html">تتبع طلبك</a>
+    </nav>
+    <div class="top-side">
+      <a class="cart-btn" href="cart.html" aria-label="السلة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.2l2.3 10.6a2 2 0 0 0 2 1.6h7.3a2 2 0 0 0 2-1.6L20.5 8H6"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/></svg>
+        <span class="cart-count" data-cart-count hidden>0</span>
+      </a>
+    </div>
+  </div>
+</header><nav class="tabbar" aria-label="تنقل سريع">
+  <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7V20a1 1 0 0 1-1 1h-4.5v-5.5h-5V21H5a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></a>
+  <a href="occasions.html" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span>المناسبات</span></a>
+  <a href="build.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2l1.9 5.4 5.4 1.9-5.4 1.9L12 17.8l-1.9-5.4L4.7 10.5l5.4-1.9z"/><path d="M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg><span>جمّع بوكسك</span></a>
+  <a href="track.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg><span>تتبع</span></a>
+  <a href="cart.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.2l2.3 10.6a2 2 0 0 0 2 1.6h7.3a2 2 0 0 0 2-1.6L20.5 8H6"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/></svg><span>السلة</span></a>
+</nav>
+<main class="wrap">
+  <div class="page-head">
+    <h1>هدايا على قد المناسبة</h1>
+    <p>اختار المناسبة وإحنا نوريك البوكسات اللي تنفع فيها. كل بوكس مكتوب جنبه إيه اللي جواه وسعره.</p>
+  </div>
+
+  <div class="occ-bar">
+    <button class="occ-chip on" type="button" data-occ-filter="all" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg> كل البوكسات</button>
+    <button class="occ-chip" type="button" data-occ-filter="birthday" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="8.6" rx="5.6" ry="6.4"/><path d="M12 15c-1.1 2.6.8 3.4 0 6"/></svg> عيد ميلاد</button>
+<button class="occ-chip" type="button" data-occ-filter="wedding" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="15" r="5.5"/><path d="M12 3.2l3.4 3.4L12 10.2 8.6 6.6z"/></svg> خطوبة وزفاف</button>
+<button class="occ-chip" type="button" data-occ-filter="baby" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.4l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.8l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg> مولود جديد</button>
+<button class="occ-chip" type="button" data-occ-filter="thanks" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="6.4" r="2.6"/><circle cx="17.2" cy="10" r="2.6"/><circle cx="15.2" cy="16.2" r="2.6"/><circle cx="8.8" cy="16.2" r="2.6"/><circle cx="6.8" cy="10" r="2.6"/></svg> شكر وتقدير</button>
+<button class="occ-chip" type="button" data-occ-filter="grad" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h7v15H4zM13 4.5h7v15h-7z"/></svg> تخرج</button>
+<button class="occ-chip" type="button" data-occ-filter="eid" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2.5"/><path d="M3 12.5h18M12 8v13"/><path d="M8.6 8c0-2.2 1.6-3.2 3.4-.6 1.8-2.6 3.4-1.6 3.4.6"/></svg> عيد</button>
+  </div>
+  <p class="occ-line" data-occ-line>كل البوكسات · 12 بوكس</p>
+
+  <div class="grid" data-occ-grid>
+<article class="card reveal" data-occ="birthday">
+  <span class="badge coral">الأكثر طلبًا</span>
+  <a class="card-link" href="box-mood.html"><span>بوكس مزاج — شوف البوكس</span></a>
+  <div class="card-art"><svg viewBox="0 0 120 120" role="img" aria-label="بوكس مزاج">
+<rect width="120" height="120" rx="18" fill="#FFF3D6"/>
+<ellipse cx="60" cy="102" rx="29" ry="4.6" fill="rgba(29,42,87,.10)"/>
+<path d="M60 41c-9.5 0-13.6-5.2-11.4-9.2 2.1-3.4 8.4-2.1 11.4 4.2" fill="#1D2A57" stroke="#1D2A57" stroke-width="3" stroke-linejoin="round"/>
+<path d="M60 41c9.5 0 13.6-5.2 11.4-9.2-2.1-3.4-8.4-2.1-11.4 4.2" fill="#1D2A57" stroke="#1D2A57" stroke-width="3" stroke-linejoin="round"/>
+<rect x="29" y="55" width="62" height="44" rx="8" fill="#FFC93C" stroke="#1D2A57" stroke-width="3"/>
+<rect x="23" y="41" width="74" height="17" rx="6" fill="#FF6B57" stroke="#1D2A57" stroke-width="3"/>
+<rect x="55" y="41" width="10" height="58" fill="#1D2A57" stroke="#1D2A57" stroke-width="3"/>
+<circle cx="60" cy="40" r="4.6" fill="#FF6B57" stroke="#1D2A57" stroke-width="3"/>
+<path d="M98 27l1.6 4.4 4.4 1.6-4.4 1.6L98 39l-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#FFC93C" stroke="#1D2A57" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="18" cy="86" r="3.2" fill="#FF6B57" stroke="#1D2A57" stroke-width="1.6"/>
+<circle cx="24" cy="97" r="2.1" fill="#1D2A57"/>
+<g class="motif" transform="translate(7 12)"><circle cx="13" cy="13" r="13" fill="#fff" stroke="#1D2A57" stroke-width="2.4"/><g transform="translate(4.5 4.5) scale(0.71)" fill="none" stroke="#1D2A57" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="9" width="8" height="11.5" rx="1.5"/><path d="M12 3.2c1.9 2 1.9 3.7 0 5.6-1.9-1.9-1.9-3.6 0-5.6z"/></g></g>
+</svg></div>
+  <div class="card-body">
+    <h3>بوكس مزاج</h3>
+    <p class="card-sub">لما تحب تفرح حد من غير مناسبة.</p>
+    <div class="card-foot">
+      <span class="price">450 <small>ج.م</small></span>
+      <button class="add" type="button" data-add="mood" aria-label="ضيف بوكس مزاج للسلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+    </div>
+  </div>
+</article>
+<article class="card reveal" data-occ="wedding">
+  <span class="badge">للمناسبات</span>
+  <a class="card-link" href="box-engagement.html"><span>بوكس خطوبة — شوف البوكس</span></a>
+  <div class="card-art"><svg viewBox="0 0 120 120" role="img" aria-label="بوكس خطوبة">
+<rect width="120" height="120" rx="18" fill="#FFE7E2"/>
+<ellipse cx="60" cy="102" rx="29" ry="4.6" fill="rgba(29,42,87,.10)"/>
+<path d="M60 41c-9.5 0-13.6-5.2-11.4-9.2 2.1-3.4 8.4-2.1 11.4 4.2" fill="#1D2A57" stroke="#1D2A57" stroke-width="3" stroke-linejoin="round"/>
+<path d="M60 41c9.5 0 13.6-5.2 11.4-9.2-2.1-3.4-8.4-2.1-11.4 4.2" fill="#1D2A57" stroke="#1D2A57" stroke-width="3" stroke-linejoin="round"/>
+<rect x="29" y="55" width="62" height="44" rx="8" fill="#FF6B57" stroke="#1D2A57" stroke-width="3"/>
+<rect x="23" y="41" width="74" height="17" rx="6" fill="#FFC93C" stroke="#1D2A57" stroke-width="3"/>
+<rect x="55" y="41" width="10" height="58" fill="#1D2A57" stroke="#1D2A57" stroke-width="3"/>
+<circle cx="60" cy="40" r="4.6" fill="#FFC93C" stroke="#1D2A57" stroke-width="3"/>
+<path d="M98 27l1.6 4.4 4.4 1.6-4.4 1.6L98 39l-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#FFC93C" stroke="#1D2A57" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="18" cy="86" r="3.2" fill="#FF6B57" stroke="#1D2A57" stroke-width="1.6"/>
+<circle cx="24" cy="97" r="2.1" fill="#1D2A57"/>
+<g class="motif" transform="translate(7 12)"><circle cx="13" cy="13" r="13" fill="#fff" stroke="#1D2A57" stroke-width="2.4"/><g transform="translate(4.5 4.5) scale(0.71)" fill="none" stroke="#1D2A57" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="5.5"/><path d="M12 3.2l3.4 3.4L12 10.2 8.6 6.6z"/></g></g>
+</svg></div>
+  <div class="card-body">
+    <h3>بوكس خطوبة</h3>
+    <p class="card-sub">كل حاجة تكمل لحظة القبول.</p>
+    <div class="card-foot">
+      <span class="price">950 <small>ج.م</small></span>
+      <button class="add" type="button" data-add="engagement" aria-label="ضيف بوكس خطوبة للسلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+    </div>
+  </div>
+</article>
+<article class="card reveal" data-occ="grad">
+  <span class="badge">لطلبة الثانوية</span>
+  <a class="card-link" href="box-study.html"><span>بوكس مذاكرة — شوف البوكس</span></a>
+  <div class="card-art"><svg viewBox="0 0 120 120" role="img" aria-label="بوكس مذاكرة">
+<rect width="120" height="120" rx="18" fill="#E7EEFF"/>
+<ellipse cx="60" cy="102" rx="29" ry="4.6" fill="rgba(29,42,87,.10)"/>
+<path d="M60 41c-9.5 0-13.6-5.2-11.4-9.2 2.1-3.4 8.4-2.1 11.4 4.2" fill="#FF6B57" stroke="#1D2A57" stroke-width="3" stroke-linejoin="round"/>
+<path d="M60 41c9.5 0 13.6-5.2 11.4-9.2-2.1-3.4-8.4-2.1-11.4 4.2" fill="#FF6B57" stroke="#1D2A57" stroke-width="3" stroke-linejoin="round"/>
+<rect x="29" y="55" width="62" height="44" rx="8" fill="#1D2A57" stroke="#1D2A57" stroke-width="3"/>
+<rect x="23" y="41" width="74" height="17" rx="6" fill="#FFC93C" stroke="#1D2A57" stroke-width="3"/>
+<rect x="55" y="41" width="10" height="58" fill="#FF6B57" stroke="#1D2A57" stroke-width="3"/>
+<circle cx="60" cy="40" r="4.6" fill="#FFC93C" stroke="#1D2A57" stroke-width="3"/>
+<path d="M98 27l1.6 4.4 4.4 1.6-4.4 1.6L98 39l-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#FFC93C" stroke="#1D2A57" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="18" cy="86" r="3.2" fill="#FF6B57" stroke="#1D2A57" stroke-width="1.6"/>
+<circle cx="24" cy="97" r="2.1" fill="#1D2A57"/>
+<g class="motif" transform="translate(7 12)"><circle cx="13" cy="13" r="13" fill="#fff" stroke="#1D2A57" stroke-width="2.4"/><g transform="translate(4.5 4.5) scale(0.71)" fill="none" stroke="#1D2A57" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h7v15H4zM13 4.5h7v15h-7z"/></g></g>
+</svg></div>
+  <div class="card-body">
+    <h3>بوكس مذاكرة</h3>
+    <p class="card-sub">حد داخل امتحانات؟ ابعتله بوكس.</p>
+    <div class="card-foot">
+      <span class="price">350 <small>ج.م</small></span>
+      <button class="add" type="button" data-add="study" aria-label="ضيف بوكس مذاكرة للسلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+    </div>
+  </div>
+</article>
+<article class="card reveal" data-occ="birthday">
+  <span class="badge coral">الأكثر مبيعًا</span>
+  <a class="card-link" href="box-birthday.html"><span>بوكس عيد ميلاد — شوف البوكس</span></a>
+  <div class="card-art"><svg viewBox="0 0 120 120" role="img" aria-label="بوكس عيد ميلاد">
+<rect width="120" height="120" rx="18" fill="#FFF0F4"/>
+<ellipse cx="60" cy="102" rx="29" ry="4.6" fill="rgba(29,42,87,.10)"/>
+<path d="M60 41c-9.5 0-13.6-5.2-11.4-9.2 2.1-3.4 8.4-2.1 11.4 4.2" fill="#FFC93C" stroke="#1D2A57" stroke-width="3" stroke-linejoin="round"/>
+<path d="M60 41c9.5 0 13.6-5.2 11.4-9.2-2.1-3.4-8.4-2.1-11.4 4.2" fill="#FFC93C" stroke="#1D2A57" stroke-width="3" stroke-linejoin="round"/>
+<rect x="29" y="55" width="62" height="44" rx="8" fill="#FF6B57" stroke="#1D2A57" stroke-width="3"/>
+<rect x="23" y="41" width="74" height="17" rx="6" fill="#1D2A57" stroke="#1D2A57" stroke-width="3"/>
+<rect x="55" y="41" width="10" height="58" fill="#FFC93C" stroke="#1D2A57" stroke-width="3"/>
+<circle cx="60" cy="40" r="4.6" fill="#1D2A57" stroke="#1D2A57" stroke-width="3"/>
+<path d="M98 27l1.6 4.4 4.4 1.6-4.4 1.6L98 39l-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#FFC93C" stroke="#1D2A57" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="18" cy="86" r="3.2" fill="#FF6B57" stroke="#1D2A57" stroke-width="1.6"/>
+<circle cx="24" cy="97" r="2.1" fill="#1D2A57"/>
+<g class="motif" transform="translate(7 12)"><circle cx="13" cy="13" r="13" fill="#fff" stroke="#1D2A57" stroke-width="2.4"/><g transform="translate(4.5 4.5) scale(0.71)" fill="none" stroke="#1D2A57" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="8.6" rx="5.6" ry="6.4"/><path d="M12 15c-1.1 2.6.8 3.4 0 6"/></g></g>
+</svg></div>
+  <div class="card-body">
+    <h3>بوكس عيد ميلاد</h3>
+    <p class="card-sub">بالونات وشمعة وكارت.. كله في بوكس.</p>
+    <div class="card-foot">
+      <span class="price">550 <small>ج.م</small></span>
+      <button class="add" type="button" data-add="birthday" aria-label="ضيف بوكس عيد ميلاد للسلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+    </div>
+  </div>
+</article>
+<article class="card reveal" data-occ="thanks">
+  <span class="badge">هدية سريعة</span>
+  <a class="card-link" href="box-thanks.html"><span>بوكس شكر — شوف البوكس</span></a>
+  <div class="card-art"><svg viewBox="0 0 120 120" role="img" aria-label="بوكس شكر">
+<rect width="120" height="120" rx="18" fill="#FFF7DC"/>
+<ellipse cx="60" cy="102" rx="29" ry="4.6" fill="rgba(29,42,87,.10)"/>
+<path d="M60 41c-9.5 0-13.6-5.2-11.4-9.2 2.1-3.4 8.4-2.1 11.4 4.2" fill="#1D2A57" stroke="#1D2A57" stroke-width="3" stroke-linejoin="round"/>
+<path d="M60 41c9.5 0 13.6-5.2 11.4-9.2-2.1-3.4-8.4-2.1-11.4 4.2" fill="#1D2A57" stroke="#1D2A57" stroke-width="3" stroke-linejoin="round"/>
+<rect x="29" y="55" width="62" height="44" rx="8" fill="#FFC93C" stroke="#1D2A57" stroke-width="3"/>
+<rect x="23" y="41" width="74" height="17" rx="6" fill="#FF6B57" stroke="#1D2A57" stroke-width="3"/>
+<rect x="55" y="41" width="10" height="58" fill="#1D2A57" stroke="#1D2A57" stroke-width="3"/>
+<circle cx="60" cy="40" r="4.6" fill="#FF6B57" stroke="#1D2A57" stroke-width="3"/>
+<path d="M98 27l1.6 4.4 4.4 1.6-4.4 1.6L98 39l-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#FFC93C" stroke="#1D2A57" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="18" cy="86" r="3.2" fill="#FF6B57" stroke="#1D2A57" stroke-width="1.6"/>
+<circle cx="24" cy="97" r="2.1" fill="#1D2A57"/>
+<g class="motif" transform="translate(7 12)"><circle cx="13" cy="13" r="13" fill="#fff" stroke="#1D2A57" stroke-width="2.4"/><g transform="translate(4.5 4.5) scale(0.71)" fill="none" stroke="#1D2A57" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="6.4" r="2.6"/><circle cx="17.2" cy="10" r="2.6"/><circle cx="15.2" cy="16.2" r="2.6"/><circle cx="8.8" cy="16.2" r="2.6"/><circle cx="6.8" cy="10" r="2.6"/></g></g>
+</svg></div>
+  <div class="card-body">
+    <h3>بوكس شكر</h3>
+    <p class="card-sub">هدية صغيرة تقول «شكرًا» بدالك.</p>
+    <div class="card-foot">
+      <span class="price">300 <small>ج.م</small></span>
+      <button class="add" type="button" data-add="thanks" aria-label="ضيف بوكس شكر للسلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+    </div>
+  </div>
+</article>
+<article class="card reveal" data-occ="birthday">
+  <span class="badge">للسهرة</span>
+  <a class="card-link" href="box-friends.html"><span>بوكس صحاب — شوف البوكس</span></a>
+  <div class="card-art"><svg viewBox="0 0 120 120" role="img" aria-label="بوكس صحاب">
+<rect width="120" height="120" rx="18" fill="#E7EEFF"/>
+<ellipse cx="60" cy="102" rx="29" ry="4.6" fill="rgba(29,42,87,.10)"/>
+<path d="M60 41c-9.5 0-13.6-5.2-11.4-9.2 2.1-3.4 8.4-2.1 11.4 4.2" fill="#FFC93C" stroke="#1D2A57" stroke-width="3" stroke-linejoin="round"/>
+<path d="M60 41c9.5 0 13.6-5.2 11.4-9.2-2.1-3.4-8.4-2.1-11.4 4.2" fill="#FFC93C" stroke="#1D2A57" stroke-width="3" stroke-linejoin="round"/>
+<rect x="29" y="55" width="62" height="44" rx="8" fill="#1D2A57" stroke="#1D2A57" stroke-width="3"/>
+<rect x="23" y="41" width="74" height="17" rx="6" fill="#FF6B57" stroke="#1D2A57" stroke-width="3"/>
+<rect x="55" y="41" width="10" height="58" fill="#FFC93C" stroke="#1D2A57" stroke-width="3"/>
+<circle cx="60" cy="40" r="4.6" fill="#FF6B57" stroke="#1D2A57" stroke-width="3"/>
+<path d="M98 27l1.6 4.4 4.4 1.6-4.4 1.6L98 39l-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#FFC93C" stroke="#1D2A57" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="18" cy="86" r="3.2" fill="#FF6B57" stroke="#1D2A57" stroke-width="1.6"/>
+<circle cx="24" cy="97" r="2.1" fill="#1D2A57"/>
+<g class="motif" transform="translate(7 12)"><circle cx="13" cy="13" r="13" fill="#fff" stroke="#1D2A57" stroke-width="2.4"/><g transform="translate(4.5 4.5) scale(0.71)" fill="none" stroke="#1D2A57" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7.5h11v6.8a4.2 4.2 0 0 1-4.2 4.2H8.7a4.2 4.2 0 0 1-4.2-4.2z"/><path d="M15.5 9h2.2a2.4 2.4 0 0 1 0 4.8h-2.2"/></g></g>
+</svg></div>
+  <div class="card-body">
+    <h3>بوكس صحاب</h3>
+    <p class="card-sub">اتنين كوب وقهوة ولعبة ورق.</p>
+    <div class="card-foot">
+      <span class="price">520 <small>ج.م</small></span>
+      <button class="add" type="button" data-add="friends" aria-label="ضيف بوكس صحاب للسلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+    </div>
+  </div>
+</article>
+<article class="card reveal" data-occ="baby">
+  <span class="badge">هدية بيبي</span>
+  <a class="card-link" href="box-baby.html"><span>بوكس مولود جديد — شوف البوكس</span></a>
+  <div class="card-art"><svg viewBox="0 0 120 120" role="img" aria-label="بوكس مولود جديد">
+<rect width="120" height="120" rx="18" fill="#EDF4FF"/>
+<ellipse cx="60" cy="102" rx="29" ry="4.6" fill="rgba(29,42,87,.10)"/>
+<path d="M60 41c-9.5 0-13.6-5.2-11.4-9.2 2.1-3.4 8.4-2.1 11.4 4.2" fill="#1D2A57" stroke="#1D2A57" stroke-width="3" stroke-linejoin="round"/>
+<path d="M60 41c9.5 0 13.6-5.2 11.4-9.2-2.1-3.4-8.4-2.1-11.4 4.2" fill="#1D2A57" stroke="#1D2A57" stroke-width="3" stroke-linejoin="round"/>
+<rect x="29" y="55" width="62" height="44" rx="8" fill="#FFC93C" stroke="#1D2A57" stroke-width="3"/>
+<rect x="23" y="41" width="74" height="17" rx="6" fill="#FF6B57" stroke="#1D2A57" stroke-width="3"/>
+<rect x="55" y="41" width="10" height="58" fill="#1D2A57" stroke="#1D2A57" stroke-width="3"/>
+<circle cx="60" cy="40" r="4.6" fill="#FF6B57" stroke="#1D2A57" stroke-width="3"/>
+<path d="M98 27l1.6 4.4 4.4 1.6-4.4 1.6L98 39l-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#FFC93C" stroke="#1D2A57" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="18" cy="86" r="3.2" fill="#FF6B57" stroke="#1D2A57" stroke-width="1.6"/>
+<circle cx="24" cy="97" r="2.1" fill="#1D2A57"/>
+<g class="motif" transform="translate(7 12)"><circle cx="13" cy="13" r="13" fill="#fff" stroke="#1D2A57" stroke-width="2.4"/><g transform="translate(4.5 4.5) scale(0.71)" fill="none" stroke="#1D2A57" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.8l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></g></g>
+</svg></div>
+  <div class="card-body">
+    <h3>بوكس مولود جديد</h3>
+    <p class="card-sub">هدية البيبي اللي الكل بيسأل عليها.</p>
+    <div class="card-foot">
+      <span class="price">700 <small>ج.م</small></span>
+      <button class="add" type="button" data-add="baby" aria-label="ضيف بوكس مولود جديد للسلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+    </div>
+  </div>
+</article>
+<article class="card reveal" data-occ="thanks">
+  <span class="badge">لأمهاتنا</span>
+  <a class="card-link" href="box-mama.html"><span>بوكس مامتك — شوف البوكس</span></a>
+  <div class="card-art"><svg viewBox="0 0 120 120" role="img" aria-label="بوكس مامتك">
+<rect width="120" height="120" rx="18" fill="#FFF0F4"/>
+<ellipse cx="60" cy="102" rx="29" ry="4.6" fill="rgba(29,42,87,.10)"/>
+<path d="M60 41c-9.5 0-13.6-5.2-11.4-9.2 2.1-3.4 8.4-2.1 11.4 4.2" fill="#1D2A57" stroke="#1D2A57" stroke-width="3" stroke-linejoin="round"/>
+<path d="M60 41c9.5 0 13.6-5.2 11.4-9.2-2.1-3.4-8.4-2.1-11.4 4.2" fill="#1D2A57" stroke="#1D2A57" stroke-width="3" stroke-linejoin="round"/>
+<rect x="29" y="55" width="62" height="44" rx="8" fill="#FF6B57" stroke="#1D2A57" stroke-width="3"/>
+<rect x="23" y="41" width="74" height="17" rx="6" fill="#FFC93C" stroke="#1D2A57" stroke-width="3"/>
+<rect x="55" y="41" width="10" height="58" fill="#1D2A57" stroke="#1D2A57" stroke-width="3"/>
+<circle cx="60" cy="40" r="4.6" fill="#FFC93C" stroke="#1D2A57" stroke-width="3"/>
+<path d="M98 27l1.6 4.4 4.4 1.6-4.4 1.6L98 39l-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#FFC93C" stroke="#1D2A57" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="18" cy="86" r="3.2" fill="#FF6B57" stroke="#1D2A57" stroke-width="1.6"/>
+<circle cx="24" cy="97" r="2.1" fill="#1D2A57"/>
+<g class="motif" transform="translate(7 12)"><circle cx="13" cy="13" r="13" fill="#fff" stroke="#1D2A57" stroke-width="2.4"/><g transform="translate(4.5 4.5) scale(0.71)" fill="none" stroke="#1D2A57" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.2s-7.2-4.5-7.2-9.2a4.1 4.1 0 0 1 7.2-2.7 4.1 4.1 0 0 1 7.2 2.7c0 4.7-7.2 9.2-7.2 9.2z"/></g></g>
+</svg></div>
+  <div class="card-body">
+    <h3>بوكس مامتك</h3>
+    <p class="card-sub">لأنها بتتعب ومحدش بيسأل.</p>
+    <div class="card-foot">
+      <span class="price">480 <small>ج.م</small></span>
+      <button class="add" type="button" data-add="mama" aria-label="ضيف بوكس مامتك للسلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+    </div>
+  </div>
+</article>
+<article class="card reveal" data-occ="grad">
+  <span class="badge">للتخرج</span>
+  <a class="card-link" href="box-graduation.html"><span>بوكس تخرج — شوف البوكس</span></a>
+  <div class="card-art"><svg viewBox="0 0 120 120" role="img" aria-label="بوكس تخرج">
+<rect width="120" height="120" rx="18" fill="#FFF7DC"/>
+<ellipse cx="60" cy="102" rx="29" ry="4.6" fill="rgba(29,42,87,.10)"/>
+<path d="M60 41c-9.5 0-13.6-5.2-11.4-9.2 2.1-3.4 8.4-2.1 11.4 4.2" fill="#FF6B57" stroke="#1D2A57" stroke-width="3" stroke-linejoin="round"/>
+<path d="M60 41c9.5 0 13.6-5.2 11.4-9.2-2.1-3.4-8.4-2.1-11.4 4.2" fill="#FF6B57" stroke="#1D2A57" stroke-width="3" stroke-linejoin="round"/>
+<rect x="29" y="55" width="62" height="44" rx="8" fill="#1D2A57" stroke="#1D2A57" stroke-width="3"/>
+<rect x="23" y="41" width="74" height="17" rx="6" fill="#FFC93C" stroke="#1D2A57" stroke-width="3"/>
+<rect x="55" y="41" width="10" height="58" fill="#FF6B57" stroke="#1D2A57" stroke-width="3"/>
+<circle cx="60" cy="40" r="4.6" fill="#FFC93C" stroke="#1D2A57" stroke-width="3"/>
+<path d="M98 27l1.6 4.4 4.4 1.6-4.4 1.6L98 39l-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#FFC93C" stroke="#1D2A57" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="18" cy="86" r="3.2" fill="#FF6B57" stroke="#1D2A57" stroke-width="1.6"/>
+<circle cx="24" cy="97" r="2.1" fill="#1D2A57"/>
+<g class="motif" transform="translate(7 12)"><circle cx="13" cy="13" r="13" fill="#fff" stroke="#1D2A57" stroke-width="2.4"/><g transform="translate(4.5 4.5) scale(0.71)" fill="none" stroke="#1D2A57" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.8l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></g></g>
+</svg></div>
+  <div class="card-body">
+    <h3>بوكس تخرج</h3>
+    <p class="card-sub">خلّص وخلاص.. فرحته تستاهل.</p>
+    <div class="card-foot">
+      <span class="price">600 <small>ج.م</small></span>
+      <button class="add" type="button" data-add="graduation" aria-label="ضيف بوكس تخرج للسلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+    </div>
+  </div>
+</article>
+<article class="card reveal" data-occ="wedding">
+  <span class="badge">للعروسة</span>
+  <a class="card-link" href="box-wedding.html"><span>بوكس فرح — شوف البوكس</span></a>
+  <div class="card-art"><svg viewBox="0 0 120 120" role="img" aria-label="بوكس فرح">
+<rect width="120" height="120" rx="18" fill="#FFE7E2"/>
+<ellipse cx="60" cy="102" rx="29" ry="4.6" fill="rgba(29,42,87,.10)"/>
+<path d="M60 41c-9.5 0-13.6-5.2-11.4-9.2 2.1-3.4 8.4-2.1 11.4 4.2" fill="#FFC93C" stroke="#1D2A57" stroke-width="3" stroke-linejoin="round"/>
+<path d="M60 41c9.5 0 13.6-5.2 11.4-9.2-2.1-3.4-8.4-2.1-11.4 4.2" fill="#FFC93C" stroke="#1D2A57" stroke-width="3" stroke-linejoin="round"/>
+<rect x="29" y="55" width="62" height="44" rx="8" fill="#FF6B57" stroke="#1D2A57" stroke-width="3"/>
+<rect x="23" y="41" width="74" height="17" rx="6" fill="#1D2A57" stroke="#1D2A57" stroke-width="3"/>
+<rect x="55" y="41" width="10" height="58" fill="#FFC93C" stroke="#1D2A57" stroke-width="3"/>
+<circle cx="60" cy="40" r="4.6" fill="#1D2A57" stroke="#1D2A57" stroke-width="3"/>
+<path d="M98 27l1.6 4.4 4.4 1.6-4.4 1.6L98 39l-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#FFC93C" stroke="#1D2A57" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="18" cy="86" r="3.2" fill="#FF6B57" stroke="#1D2A57" stroke-width="1.6"/>
+<circle cx="24" cy="97" r="2.1" fill="#1D2A57"/>
+<g class="motif" transform="translate(7 12)"><circle cx="13" cy="13" r="13" fill="#fff" stroke="#1D2A57" stroke-width="2.4"/><g transform="translate(4.5 4.5) scale(0.71)" fill="none" stroke="#1D2A57" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.2s-7.2-4.5-7.2-9.2a4.1 4.1 0 0 1 7.2-2.7 4.1 4.1 0 0 1 7.2 2.7c0 4.7-7.2 9.2-7.2 9.2z"/></g></g>
+</svg></div>
+  <div class="card-body">
+    <h3>بوكس فرح</h3>
+    <p class="card-sub">هدية العروسة قبل يوم الفرح.</p>
+    <div class="card-foot">
+      <span class="price">1200 <small>ج.م</small></span>
+      <button class="add" type="button" data-add="wedding" aria-label="ضيف بوكس فرح للسلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+    </div>
+  </div>
+</article>
+<article class="card reveal" data-occ="eid">
+  <span class="badge">للعيد</span>
+  <a class="card-link" href="box-eid.html"><span>بوكس عيدية — شوف البوكس</span></a>
+  <div class="card-art"><svg viewBox="0 0 120 120" role="img" aria-label="بوكس عيدية">
+<rect width="120" height="120" rx="18" fill="#FFF3D6"/>
+<ellipse cx="60" cy="102" rx="29" ry="4.6" fill="rgba(29,42,87,.10)"/>
+<path d="M60 41c-9.5 0-13.6-5.2-11.4-9.2 2.1-3.4 8.4-2.1 11.4 4.2" fill="#1D2A57" stroke="#1D2A57" stroke-width="3" stroke-linejoin="round"/>
+<path d="M60 41c9.5 0 13.6-5.2 11.4-9.2-2.1-3.4-8.4-2.1-11.4 4.2" fill="#1D2A57" stroke="#1D2A57" stroke-width="3" stroke-linejoin="round"/>
+<rect x="29" y="55" width="62" height="44" rx="8" fill="#FFC93C" stroke="#1D2A57" stroke-width="3"/>
+<rect x="23" y="41" width="74" height="17" rx="6" fill="#FF6B57" stroke="#1D2A57" stroke-width="3"/>
+<rect x="55" y="41" width="10" height="58" fill="#1D2A57" stroke="#1D2A57" stroke-width="3"/>
+<circle cx="60" cy="40" r="4.6" fill="#FF6B57" stroke="#1D2A57" stroke-width="3"/>
+<path d="M98 27l1.6 4.4 4.4 1.6-4.4 1.6L98 39l-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#FFC93C" stroke="#1D2A57" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="18" cy="86" r="3.2" fill="#FF6B57" stroke="#1D2A57" stroke-width="1.6"/>
+<circle cx="24" cy="97" r="2.1" fill="#1D2A57"/>
+<g class="motif" transform="translate(7 12)"><circle cx="13" cy="13" r="13" fill="#fff" stroke="#1D2A57" stroke-width="2.4"/><g transform="translate(4.5 4.5) scale(0.71)" fill="none" stroke="#1D2A57" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="6.4" r="2.6"/><circle cx="17.2" cy="10" r="2.6"/><circle cx="15.2" cy="16.2" r="2.6"/><circle cx="8.8" cy="16.2" r="2.6"/><circle cx="6.8" cy="10" r="2.6"/></g></g>
+</svg></div>
+  <div class="card-body">
+    <h3>بوكس عيدية</h3>
+    <p class="card-sub">العيدية بشكل مختلف شوية.</p>
+    <div class="card-foot">
+      <span class="price">250 <small>ج.م</small></span>
+      <button class="add" type="button" data-add="eid" aria-label="ضيف بوكس عيدية للسلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+    </div>
+  </div>
+</article>
+<article class="card reveal" data-occ="thanks">
+  <span class="badge">للمسافرين</span>
+  <a class="card-link" href="box-travel.html"><span>بوكس سفر — شوف البوكس</span></a>
+  <div class="card-art"><svg viewBox="0 0 120 120" role="img" aria-label="بوكس سفر">
+<rect width="120" height="120" rx="18" fill="#EDF4FF"/>
+<ellipse cx="60" cy="102" rx="29" ry="4.6" fill="rgba(29,42,87,.10)"/>
+<path d="M60 41c-9.5 0-13.6-5.2-11.4-9.2 2.1-3.4 8.4-2.1 11.4 4.2" fill="#FF6B57" stroke="#1D2A57" stroke-width="3" stroke-linejoin="round"/>
+<path d="M60 41c9.5 0 13.6-5.2 11.4-9.2-2.1-3.4-8.4-2.1-11.4 4.2" fill="#FF6B57" stroke="#1D2A57" stroke-width="3" stroke-linejoin="round"/>
+<rect x="29" y="55" width="62" height="44" rx="8" fill="#1D2A57" stroke="#1D2A57" stroke-width="3"/>
+<rect x="23" y="41" width="74" height="17" rx="6" fill="#FFC93C" stroke="#1D2A57" stroke-width="3"/>
+<rect x="55" y="41" width="10" height="58" fill="#FF6B57" stroke="#1D2A57" stroke-width="3"/>
+<circle cx="60" cy="40" r="4.6" fill="#FFC93C" stroke="#1D2A57" stroke-width="3"/>
+<path d="M98 27l1.6 4.4 4.4 1.6-4.4 1.6L98 39l-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#FFC93C" stroke="#1D2A57" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="18" cy="86" r="3.2" fill="#FF6B57" stroke="#1D2A57" stroke-width="1.6"/>
+<circle cx="24" cy="97" r="2.1" fill="#1D2A57"/>
+<g class="motif" transform="translate(7 12)"><circle cx="13" cy="13" r="13" fill="#fff" stroke="#1D2A57" stroke-width="2.4"/><g transform="translate(4.5 4.5) scale(0.71)" fill="none" stroke="#1D2A57" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="8.6" rx="5.6" ry="6.4"/><path d="M12 15c-1.1 2.6.8 3.4 0 6"/></g></g>
+</svg></div>
+  <div class="card-body">
+    <h3>بوكس سفر</h3>
+    <p class="card-sub">لحد مسافر أو راجع من السفر.</p>
+    <div class="card-foot">
+      <span class="price">650 <small>ج.م</small></span>
+      <button class="add" type="button" data-add="travel" aria-label="ضيف بوكس سفر للسلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+    </div>
+  </div>
+</article>
+  </div>
+
+  <div class="occ-empty" data-occ-empty hidden>
+    <p>مفيش بوكسات في المناسبة دي لسه. جرّب «جمّع بوكسك» واعمل بوكس على مزاجك.</p>
+    <a class="btn btn-coral" href="build.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2l1.9 5.4 5.4 1.9-5.4 1.9L12 17.8l-1.9-5.4L4.7 10.5l5.4-1.9z"/><path d="M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg> جمّع بوكسك</a>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <b>بوكس</b>
+      <p>بوكسات هدايا بتتجهز في إسكندرية، وممكن تظبطها على مزاجك.</p>
+      <div class="pay-row">
+        <span class="pay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 14.5h4"/></svg> إنستاباي</span>
+        <span class="pay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg> فودافون كاش</span>
+        <span class="pay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5h11v9h-11z"/><path d="M13.5 10h3.6l3.4 3.2v2.3h-7z"/><circle cx="6.5" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg> كاش عند الاستلام</span>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="index.html">الرئيسية</a>
+      <a href="occasions.html">المناسبات</a>
+      <a href="build.html">جمّع بوكسك</a>
+      <a href="cart.html">السلة</a>
+      <a href="track.html">تتبع طلبك</a>
+      <a href="https://wa.me/201285877968">كلّمنا على واتساب</a>
+    </div>
+    <div class="copy">بوكس — إسكندرية · الطلب بيتأكد على واتساب قبل التجهيز</div>
+  </div>
+</footer>
+<div class="toast" data-toast role="status" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 6.5"/></svg><span data-toast-text>اتضاف للسلة</span></div>
+<script src="app.js"></script><script src="order.js"></script></body>
+</html>
