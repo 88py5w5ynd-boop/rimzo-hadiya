@@ -1,6 +1,6 @@
 
 :root{--paper:#F4EFE6;--paper2:#EAE2D4;--ink:#17120D;--muted:#6B6157;--acc:#B4451F;--sage:#59614A;--line:rgba(23,18,13,.16)}
-body{--cardbg:#fff;--soft:var(--paper2);--line:rgba(23,18,13,.16);--muted:var(--muted);--fd:'Alexandria';--acc:var(--ink);--accon:var(--paper);--accink:var(--acc);--cr:2px;--pill:40px;background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-size:15.5px;line-height:1.85}
+body{--cardbg:#fff;--soft:var(--paper2);--line:rgba(23,18,13,.16);--muted:var(--muted);--fd:'Alexandria';--acc:#B4451F;--accon:#fff;--accink:var(--acc);--cr:2px;--pill:40px;background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-size:15.5px;line-height:1.85}
 h1,h2,h3,h4,.disp{font-family:'Alexandria',system-ui,sans-serif;font-weight:700;line-height:1.18;letter-spacing:-.6px}
 .wrap{width:min(1240px,100% - 40px);margin-inline:auto}
 .small{font-size:12.5px;letter-spacing:.4px;color:var(--muted)}
