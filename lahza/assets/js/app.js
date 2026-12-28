@@ -132,7 +132,7 @@
     return '<a class="card reveal" href="product.html?id=' + p.id + '">' +
       '<div class="card-media">' +
         (p.badge ? '<span class="badge">' + p.badge + "</span>" : "") +
-        '<img src="assets/img/' + p.img + '" alt="' + p.name + '" loading="lazy">' +
+        '<img src="assets/img/' + p.img + '" alt="' + p.name + '">' +
       "</div>" +
       '<div class="card-body">' +
         '<span class="card-cat">' + catName(p.cat) + "</span>" +
@@ -146,7 +146,7 @@
     if (rail) {
       rail.innerHTML = CATS.map(function (c) {
         return '<a class="cat" href="#shop" data-cat="' + c.id + '">' +
-          '<img src="assets/img/' + c.img + '" alt="' + c.name + '" loading="lazy">' +
+          '<img src="assets/img/' + c.img + '" alt="' + c.name + '">' +
           "<small>" + c.note + "</small><span>" + c.name + "</span></a>";
       }).join("");
       rail.addEventListener("click", function (e) {
