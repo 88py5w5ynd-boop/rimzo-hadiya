@@ -31,7 +31,7 @@ h1,h2,h3,h4,.display{font-family:'Baloo Bhaijaan 2','Cairo',sans-serif;font-weig
 .brand small{display:block;font-family:'Cairo';font-size:11px;font-weight:700;opacity:.65;line-height:1.1}
 .nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .nav::-webkit-scrollbar{display:none}
-.nav a{flex:0 0 auto;padding:9px 15px;border-radius:999px;border:2px solid transparent;font-size:14.5px;font-weight:800;text-decoration:none;white-space:nowrap;transition:background .2s,border-color .2s,transform .2s}
+.nav a{flex:0 0 auto;padding:9px 15px;border-radius:999px;border:2px solid transparent;font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap;transition:background .2s,border-color .2s,transform .2s}
 .nav a:hover{border-color:var(--cocoa)}
 .nav a.on{background:var(--lime);border-color:var(--cocoa)}
 .cart{position:relative;flex:0 0 auto;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--cocoa);color:var(--cream);text-decoration:none;border:var(--line);transition:transform .2s var(--ease)}
@@ -40,12 +40,12 @@ h1,h2,h3,h4,.display{font-family:'Baloo Bhaijaan 2','Cairo',sans-serif;font-weig
 .cart [data-cart-count]{position:absolute;top:-8px;left:-8px;min-width:22px;height:22px;border-radius:999px;background:var(--pink);color:#fff;font-size:12px;font-weight:800;display:none;place-items:center;border:2px solid var(--cream)}
 
 /* ---------- hero ---------- */
-.hero{background:var(--cocoa);color:var(--cream);padding:34px 0 40px;position:relative;overflow:hidden}
+.hero{background:var(--cocoa);color:var(--cream);padding:24px 0 28px;position:relative;overflow:hidden}
 .hero:before{content:"";position:absolute;inset:auto -80px -120px auto;width:340px;height:340px;border-radius:50%;background:var(--pink);opacity:.26;filter:blur(2px);animation:float 9s ease-in-out infinite}
 .hero:after{content:"";position:absolute;top:-90px;left:-70px;width:260px;height:260px;border-radius:50%;background:var(--lime);opacity:.15;animation:float 11s ease-in-out infinite reverse}
 .hero-in{position:relative;display:grid;gap:26px}
 @media(min-width:900px){
-  .hero{padding:56px 0 64px}
+  .hero{padding:40px 0 44px}
   .hero-in{grid-template-columns:1.02fr .98fr;align-items:center;gap:48px}
   .hero h1{font-size:clamp(44px,4.6vw,64px)}
   .hero p{font-size:18px}
@@ -72,20 +72,20 @@ h1,h2,h3,h4,.display{font-family:'Baloo Bhaijaan 2','Cairo',sans-serif;font-weig
 .hero-shot{margin:0;border:3px solid var(--cream);border-radius:20px;overflow:hidden;box-shadow:8px 8px 0 rgba(255,241,222,.16);position:relative}
 .hero-shot img{width:100%;display:block;aspect-ratio:3/2;object-fit:cover;transition:transform 1.2s var(--ease)}
 .hero-shot:hover img{transform:scale(1.03)}
-.hero-badge{position:absolute;bottom:12px;right:12px;background:var(--lime);color:var(--cocoa);border:2px solid var(--cocoa);border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:800}
+.hero-badge{position:absolute;bottom:12px;right:12px;background:var(--lime);color:var(--cocoa);border:2px solid var(--cocoa);border-radius:999px;padding:6px 13px;font-size:12px;font-weight:800}
 
 /* ---------- ticker ---------- */
 .ticker{background:var(--lime);border-top:var(--line);border-bottom:var(--line);overflow:hidden;padding:10px 0}
-.ticker div{display:flex;gap:30px;white-space:nowrap;font-weight:800;font-size:14.5px;animation:slide 26s linear infinite;width:max-content}
+.ticker div{display:flex;gap:30px;white-space:nowrap;font-weight:800;font-size:14px;animation:slide 26s linear infinite;width:max-content}
 .ticker:hover div{animation-play-state:paused}
 .ticker span:before{content:"★";color:var(--pink);margin-left:9px}
 
 /* ---------- sections ---------- */
-section{padding:44px 0}
-section.tight{padding:26px 0}
-.shead{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:20px;flex-wrap:wrap}
-.shead h2{font-size:clamp(25px,4.6vw,38px)}
-.shead a{font-size:14.5px;font-weight:800;text-decoration:none;border-bottom:3px solid var(--pink);padding-bottom:2px;flex:0 0 auto;transition:color .2s}
+section{padding:32px 0}
+section.tight{padding:24px 0}
+.shead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.shead h2{font-size:clamp(22px,4.8vw,32px)}
+.shead a{font-size:14px;font-weight:800;text-decoration:none;border-bottom:3px solid var(--pink);padding-bottom:2px;flex:0 0 auto;transition:color .2s}
 .shead a:hover{color:var(--pink)}
 .sub{margin:6px 0 0;font-size:15px;opacity:.75;max-width:60ch}
 
@@ -101,12 +101,12 @@ section.tight{padding:26px 0}
 .card .art img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .5s var(--ease)}
 .card:hover .art img{transform:scale(1.05)}
 .card-b{padding:13px 14px 15px;display:flex;flex-direction:column;gap:7px;flex:1}
-.chip{align-self:flex-start;font-size:11.5px;font-weight:800;background:var(--cream);border:2px solid var(--cocoa);border-radius:999px;padding:3px 10px}
+.chip{align-self:flex-start;font-size:11px;font-weight:800;background:var(--cream);border:2px solid var(--cocoa);border-radius:999px;padding:3px 10px}
 .card h3{font-size:18px;line-height:1.3}
 .blurb{margin:0;font-size:14px;opacity:.82;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .card-f{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;flex-wrap:wrap}
 .price{font-family:'Baloo Bhaijaan 2';font-size:19px;font-weight:800;white-space:nowrap}
-.go{font-size:12.5px;font-weight:800;color:var(--pink);white-space:nowrap}
+.go{font-size:12px;font-weight:800;color:var(--pink);white-space:nowrap}
 
 /* offers */
 .offer-grid{display:grid;gap:18px}
@@ -118,7 +118,7 @@ section.tight{padding:26px 0}
 .offer:hover .art img{transform:scale(1.05)}
 .offer-b{padding:16px 18px 18px;display:grid;gap:8px}
 .offer-b h3{font-size:22px}
-.offer-b p{margin:0;font-size:14.5px;opacity:.82}
+.offer-b p{margin:0;font-size:14px;opacity:.82}
 .offer-b .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;flex-wrap:wrap}
 .tag{justify-self:start;background:var(--pink);color:#fff;border:2px solid var(--cocoa);border-radius:999px;padding:3px 11px;font-size:12px;font-weight:800}
 
@@ -136,12 +136,12 @@ section.tight{padding:26px 0}
 .strip a{display:block;border:var(--line);border-radius:18px;overflow:hidden;background:var(--milk);text-decoration:none;box-shadow:var(--sh-sm);transition:transform .2s var(--ease)}
 .strip a:hover{transform:translateY(-3px)}
 .strip img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-.strip figcaption{font-size:13.5px;font-weight:800;padding:9px 12px}
+.strip figcaption{font-size:13px;font-weight:800;padding:9px 12px}
 
 /* filters */
 .filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:20px;scrollbar-width:none}
 .filters::-webkit-scrollbar{display:none}
-.fchip{flex:0 0 auto;padding:10px 16px;border-radius:999px;border:2px solid var(--cocoa);background:var(--milk);font-family:'Cairo';font-size:14.5px;font-weight:800;cursor:pointer;transition:background .18s,color .18s,transform .18s}
+.fchip{flex:0 0 auto;padding:10px 16px;border-radius:999px;border:2px solid var(--cocoa);background:var(--milk);font-family:'Cairo';font-size:14px;font-weight:800;cursor:pointer;transition:background .18s,color .18s,transform .18s}
 .fchip:hover{transform:translateY(-2px)}
 .fchip.on{background:var(--cocoa);color:var(--cream)}
 
@@ -181,7 +181,7 @@ section.tight{padding:26px 0}
 .wcard:hover{transform:translate(-2px,-3px);box-shadow:var(--sh)}
 .wcard .ico{width:44px;height:44px;border-radius:14px;background:var(--lime);border:2px solid var(--cocoa);display:grid;place-items:center;font-size:20px;margin-bottom:10px}
 .wcard h3{font-size:18px;margin-bottom:5px}
-.wcard p{margin:0;font-size:14.5px;opacity:.82}
+.wcard p{margin:0;font-size:14px;opacity:.82}
 
 /* ---------- faq ---------- */
 details{background:var(--milk);border:var(--line);border-radius:16px;padding:14px 16px;margin-bottom:11px;transition:box-shadow .2s}
@@ -206,7 +206,7 @@ details p{margin:10px 0 0;font-size:15px;opacity:.85}
 .del{border:0;background:transparent;font-size:13px;font-weight:800;color:var(--pink);cursor:pointer;text-decoration:underline;padding:0}
 .form{display:grid;gap:14px;margin-top:10px}
 label{font-size:14px;font-weight:800;display:block;margin-bottom:6px}
-input,select,textarea{width:100%;padding:13px 14px;border:2px solid var(--cocoa);border-radius:13px;background:var(--milk);font-family:'Cairo';font-size:15.5px;color:var(--cocoa);transition:box-shadow .18s,border-color .18s}
+input,select,textarea{width:100%;padding:13px 14px;border:2px solid var(--cocoa);border-radius:13px;background:var(--milk);font-family:'Cairo';font-size:15px;color:var(--cocoa);transition:box-shadow .18s,border-color .18s}
 input:focus,select:focus,textarea:focus{outline:none;box-shadow:var(--sh-sm)}
 textarea{min-height:88px;resize:vertical}
 .tot{background:var(--cocoa);color:var(--cream);border-radius:18px;padding:18px;margin-top:18px}
@@ -216,7 +216,7 @@ textarea{min-height:88px;resize:vertical}
 .empty p{opacity:.75;font-size:16px}
 
 /* ---------- toast ---------- */
-.toast{position:fixed;inset:auto 0 96px;margin:0 auto;width:max-content;max-width:90%;background:var(--cocoa);color:var(--cream);border:2px solid var(--lime);padding:12px 20px;border-radius:999px;font-weight:800;font-size:14.5px;opacity:0;transform:translateY(14px);transition:.25s;z-index:200;pointer-events:none}
+.toast{position:fixed;inset:auto 0 96px;margin:0 auto;width:max-content;max-width:90%;background:var(--cocoa);color:var(--cream);border:2px solid var(--lime);padding:12px 20px;border-radius:999px;font-weight:800;font-size:14px;opacity:0;transform:translateY(14px);transition:.25s;z-index:200;pointer-events:none}
 .toast.on{opacity:1;transform:translateY(0)}
 
 /* ---------- floating whatsapp ---------- */
@@ -229,12 +229,12 @@ textarea{min-height:88px;resize:vertical}
 /* ---------- footer ---------- */
 footer{background:var(--cocoa);color:var(--cream);padding:38px 0 90px;margin-top:14px}
 footer h3{font-size:20px;margin-bottom:10px}
-footer p,footer li{font-size:14.5px;opacity:.9;margin:0 0 8px;line-height:1.7}
+footer p,footer li{font-size:14px;opacity:.9;margin:0 0 8px;line-height:1.7}
 footer a{color:var(--lime);text-decoration:none;font-weight:700}
 footer a:hover{text-decoration:underline}
 .fgrid{display:grid;gap:24px}
 @media(min-width:760px){.fgrid{grid-template-columns:1.3fr 1fr 1fr}}
-.fbot{border-top:1px solid rgba(255,241,222,.22);margin-top:24px;padding-top:16px;font-size:12.5px;opacity:.65}
+.fbot{border-top:1px solid rgba(255,241,222,.22);margin-top:24px;padding-top:16px;font-size:12px;opacity:.65}
 
 /* ---------- animations ---------- */
 html.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--d,0ms)}
@@ -260,7 +260,7 @@ html.js .reveal.in{opacity:1;transform:none}
   .top-in{flex-wrap:wrap;row-gap:6px}
   .brand{font-size:17px;flex:1 1 auto}
   .brand small{font-size:10px}
-  body{font-size:15.5px}
+  body{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -329,20 +329,30 @@ a.fchip.on,a.fchip:hover{color:var(--cream)}
 .fcount{font-size:14px;font-weight:800;opacity:.7;margin:12px 0 4px}
 
 /* ===== الرئيسية المختصرة ===== */
-.home .hero{padding:18px 0 24px}
+.home .hero{padding:14px 0 18px}
 .home .hero h1{font-size:clamp(28px,7.6vw,42px);letter-spacing:-.5px}
 .home .hero-txt p{font-size:15px;margin:8px 0 12px}
 .home .hero-in{gap:14px}
 .home .hero .cta{gap:10px;margin-top:2px}
-.home .btn{padding:12px 18px;font-size:15px}
+.home .card .art{aspect-ratio:16/9}
+.home .card .blurb{display:none}
+.home .card-b{padding:11px 12px 12px;gap:5px}
+.home .card h3{font-size:17px}
+.home .grid{gap:12px}
+.home .offer-grid{gap:14px}
+.home .offer .art{aspect-ratio:16/9}
+.home .offer-b{padding:13px 14px 14px;gap:6px}
+.home .offer-b h3{font-size:19px}
+.home .offer-b p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.home .hero-shot{max-width:330px;margin-inline:auto}
 .home .stickers{gap:7px;margin-top:2px}
 .home .sticker{font-size:12px;padding:6px 10px}
 .home .ticker{padding:7px 0}
 .home .ticker span{font-size:13px}
-.home section{padding:26px 0}
-.home section.tight{padding:18px 0}
+.home section{padding:20px 0}
+.home section.tight{padding:16px 0}
 .home .shead{margin-bottom:14px}
-.home .shead h2{font-size:clamp(21px,5.4vw,30px)}
+.home .shead h2{font-size:clamp(20px,5vw,26px)}
 .home .shead .sub{font-size:14px;margin-top:4px}
 .home .grid{gap:14px}
 .home .steps{gap:10px}

@@ -100,7 +100,7 @@ window.PRODUCTS = [
   },
   {
     id: 'ny-offer-2',
-    name: 'بوكس راس السنة — عرض أقل من ١٠٠٠ج',
+    name: 'بوكس راس السنة — عرض أقل من ١٠٠٠ ج.م',
     priceLabel: 'أقل من ١٠٠٠ ج.م',
     price: null,
     cat: 'offer',
