@@ -198,7 +198,7 @@ details p{margin:10px 0 0;font-size:15px;opacity:.85}
 .citem .thumb{width:84px;height:84px;border-radius:14px;border:2px solid var(--cocoa);overflow:hidden;background:var(--cream)}
 .citem .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .citem h3{font-size:16px;margin:0 0 4px}
-.citem .cprice{font-size:14px;font-weight:800;white-space:nowrap}
+.citem .cprice{font-size:16px;font-weight:800;white-space:nowrap;color:var(--choco)}
 .qty{display:flex;align-items:center;gap:8px;margin-top:8px}
 .qty button{width:32px;height:32px;border-radius:9px;border:2px solid var(--cocoa);background:var(--cream);font-weight:800;font-size:16px;cursor:pointer;line-height:1;transition:background .15s}
 .qty button:hover{background:var(--lime)}
