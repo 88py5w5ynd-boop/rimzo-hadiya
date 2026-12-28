@@ -76,9 +76,9 @@ section{padding:28px 0}
 .chip{align-self:flex-start;font-size:10.5px;font-weight:800;background:var(--cream);border:2px solid var(--cocoa);border-radius:999px;padding:2px 8px}
 .card h3{font-size:16px;line-height:1.3}
 .blurb{margin:0;font-size:12.5px;opacity:.8;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card-f{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px}
-.price{font-family:'Baloo Bhaijaan 2';font-size:17px;font-weight:800}
-.go{font-size:11.5px;font-weight:800;color:var(--pink)}
+.card-f{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:6px;padding-top:6px;flex-wrap:wrap}
+.price{font-family:'Baloo Bhaijaan 2';font-size:16px;font-weight:800;white-space:nowrap}
+.go{font-size:11px;font-weight:800;color:var(--pink);white-space:nowrap}
 
 /* ---------- filters ---------- */
 .filters{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px;scrollbar-width:none}
@@ -148,3 +148,11 @@ footer a{color:var(--lime);text-decoration:none;font-weight:700}
 .fgrid{display:grid;gap:18px}
 @media(min-width:760px){.fgrid{grid-template-columns:1.2fr 1fr 1fr}}
 .fbot{border-top:1px solid rgba(255,241,222,.22);margin-top:18px;padding-top:12px;font-size:11.5px;opacity:.65}
+
+@media(max-width:600px){
+  .top-in{flex-wrap:wrap;row-gap:6px}
+  .brand{font-size:16px;flex:1 1 auto}
+  .brand small{font-size:9px}
+  .nav{order:3;width:100%;justify-content:center;gap:8px}
+  .nav a{font-size:12.5px;padding:5px 11px}
+}
