@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#111111"/>
-  <rect x="5" y="5" width="54" height="54" fill="none" stroke="#C9A227" stroke-width="1.4"/>
-  <text x="32" y="45" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="34" fill="#C9A227">ل</text>
+  <rect width="64" height="64" fill="#1B3B32"/>
+  <rect x="14" y="26" width="36" height="24" fill="none" stroke="#B08D57" stroke-width="2"/>
+  <rect x="14" y="26" width="36" height="8" fill="#B08D57"/>
+  <rect x="30" y="26" width="4" height="24" fill="#B08D57"/>
+  <path d="M32 26c-6 0-9-3-9-6s5-4 9 6c4-10 9-9 9-6s-3 6-9 6z" fill="none" stroke="#B08D57" stroke-width="2"/>
 </svg>

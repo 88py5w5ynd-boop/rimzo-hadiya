@@ -1,255 +1,219 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>لحظة | هدايا بتتغلف بإيد</title>
-<meta name="description" content="لحظة — بوكسات شوكولاتة وورد وعطور وإكسسوارات وهدايا مكتوبة. بنجهزها وبنغلفها بإيد، والتوصيل لكل مصر. الدفع إنستاباي أو فودافون كاش أو كاش عند الاستلام.">
-<meta name="theme-color" content="#111111">
-<meta property="og:title" content="لحظة | هدايا بتتغلف بإيد">
-<meta property="og:description" content="بوكسات شوكولاتة، ورد، عطور، وهدايا مكتوبة. توصيل لكل مصر.">
-<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لحظة | هدايا بتتجهز بإيد</title>
+<meta name="description" content="بوكسات هدايا بتتجهز بإيدينا: شوكولاتة، ورد، عطور، إكسسوارات وهدايا مكتوبة بخط اليد. توصيل للإسكندرية والقاهرة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=20261228b">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/amiri-700-ar.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/cairo-ar.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add("js");</script>
-<link rel="stylesheet" href="assets/css/style.css?v=2">
 </head>
-<body data-page="home">
+<body>
 
-<header class="site-header" id="siteHeader">
-  <div class="wrap header-in">
-    <a class="brand" href="index.html" aria-label="لحظة — الرئيسية">
-      <b>لحظة</b>
-      <span>هدايا بتتغلف بإيد</span>
-    </a>
-    <nav class="nav" aria-label="أقسام الموقع">
-      <a href="#shop">الهدايا</a>
-      <a href="#occasions">المناسبات</a>
-      <a href="#how">بنجهزها إزاي</a>
-      <a href="#faq">أسئلة</a>
-    </nav>
-    <div class="header-actions">
-      <button class="menu-btn" type="button" id="menuBtn" aria-label="القائمة" aria-expanded="false" aria-controls="mmenu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-      <a class="cart-btn" href="cart.html" aria-label="السلة">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 7h12l1.5 12.5a1.5 1.5 0 0 1-1.5 1.6H6a1.5 1.5 0 0 1-1.5-1.6L6 7Z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>
-        <span class="cart-count" id="cartCount" hidden>0</span>
-      </a>
-    </div>
+<header class="site-head">
+  <a class="brand" href="index.html">
+    <span class="brand-name">لحظة</span>
+    <span class="brand-sub">هدايا بتتجهز بإيد</span>
+  </a>
+  <nav class="nav" aria-label="أقسام الموقع">
+    <a href="boxes.html">البوكسات</a>
+    <a href="index.html#written">الهدية المكتوبة</a>
+    <a href="about.html">عن لحظة</a>
+    <a href="faq.html">أسئلة شائعة</a>
+  </nav>
+  <div class="head-actions">
+    <a class="cart-link" href="cart.html">السلة <span class="cart-count" data-cart-count>٠</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mmenu">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </header>
 
-<nav class="mmenu" id="mmenu" aria-label="قائمة الموقع">
-  <a href="index.html">الرئيسية</a>
-  <a href="index.html#shop">الهدايا</a>
-  <a href="index.html#occasions">المناسبات</a>
-  <a href="index.html#how">بنجهزها إزاي</a>
-  <a href="index.html#faq">أسئلة</a>
-  <a href="cart.html">السلة</a>
-  <a class="mmenu-wa" href="https://wa.me/201285877968" target="_blank" rel="noopener">اطلب على واتساب</a>
-</nav>
-
+<div class="mmenu" id="mmenu" hidden>
+  <div class="mmenu-top">
+    <span class="brand-name">لحظة</span>
+    <button class="mmenu-close" id="menuClose" type="button" aria-label="اقفل القائمة">×</button>
+  </div>
+  <nav aria-label="قائمة الموبايل">
+    <a href="index.html">الرئيسية</a>
+    <a href="boxes.html">البوكسات</a>
+    <a href="index.html#written">الهدية المكتوبة</a>
+    <a href="about.html">عن لحظة</a>
+    <a href="faq.html">أسئلة شائعة</a>
+    <a href="cart.html">السلة</a>
+  </nav>
+  <p class="mmenu-note">توصيل للإسكندرية والقاهرة وباقي المحافظات.<br>الدفع: إنستاباي أو فودافون كاش أو كاش عند الاستلام.</p>
+</div>
 
 <main>
-  <section class="hero">
-    <div class="wrap hero-copy">
-      <span class="kicker">هدايا بتتغلف بإيد</span>
-      <h1>هدية تفضل <em>في الدماغ</em></h1>
-      <p>بوكسات شوكولاتة، ورد، عطور، وهدايا مكتوبة. بنجهزها وبنغلفها، وبتوصل لحد باب البيت.</p>
-      <div class="hero-cta">
-        <a class="btn" href="#shop">اتفرج على الهدايا</a>
-        <a class="btn ghost" href="https://wa.me/201285877968?text=%D9%85%D8%B3%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D9%87%D8%AF%D8%A7%D9%8A%D8%A7" target="_blank" rel="noopener">اطلب على واتساب</a>
-      </div>
-      <div class="hero-note"><i></i><span>توصيل لكل مصر — والدفع إنستاباي أو فودافون كاش أو كاش عند الاستلام</span></div>
-    </div>
-    <div class="hero-media">
-      <img src="assets/img/hero.jpg" alt="بوكس هدية أسود مربوط بشريطة ذهبي بجانبه ورد أحمر" fetchpriority="high">
-    </div>
-    <a class="hero-foot" href="product.html?id=box-wine">
-      <span>من الهدايا: بوكس ليلة نبيتي</span>
-      <b>1,250 ج.م</b>
-    </a>
+
+  <section class="hero-media">
+    <img src="assets/img/hero.jpg" alt="بوكس هدايا كريمي بشريطة خضرا وورد أبيض" fetchpriority="high">
   </section>
 
-  <div class="strip">
-    <div class="wrap">
-      <ul>
-        <li>تغليف بإيد</li>
-        <li>كارت بكلامك</li>
-        <li>توصيل لكل مصر</li>
-        <li>الدفع عند الاستلام</li>
-      </ul>
+  <div class="hero-copy">
+    <span class="eyebrow">لحظة — هدايا بتتجهز بإيد</span>
+    <h1 class="h-display">الهدية اللي تفضل</h1>
+    <p class="lede">بوكسات بنجهزها واحدة واحدة: شوكولاتة، ورد، عطر، إكسسوار، وكارت مكتوب بخط اليد. بتتغلف هاند ميد وتوصل لباب البيت.</p>
+    <div class="hero-actions">
+      <a class="btn" href="boxes.html">شوف البوكسات</a>
+      <a class="btn ghost" href="#written">الهدية المكتوبة</a>
     </div>
   </div>
 
-  <section class="section" id="cats">
+  <div class="strip">
     <div class="wrap">
-      <div class="section-head reveal">
-        <span class="kicker">الأقسام</span>
-        <h2>دور على اللي يناسب</h2>
-        <p class="lead">خمس أقسام، وكل هدية بنجهزها على مزاجك.</p>
+      <div class="strip-inner">
+        <a href="boxes.html?occ=birthday">عيد ميلاد</a>
+        <a href="boxes.html?occ=wedding">خطوبة وزفاف</a>
+        <a href="boxes.html?occ=newborn">مولود جديد</a>
+        <a href="boxes.html?occ=thankyou">شكر وتقدير</a>
+        <a href="boxes.html?occ=graduation">تخرج</a>
       </div>
     </div>
-    <div class="cats" id="catRail" aria-label="أقسام الهدايا"></div>
-  </section>
+  </div>
 
-  <section class="section tight" id="shop">
+  <section class="section">
     <div class="wrap">
-      <div class="section-head head-row reveal">
-        <div>
-          <span class="kicker">الهدايا</span>
-          <h2>مختارات لحظة</h2>
-        </div>
-        <a class="link-more" href="cart.html">السلة</a>
-      </div>
-      <div class="chips" id="chips" role="tablist" aria-label="فلترة الهدايا"></div>
-      <div class="grid" id="productGrid"></div>
+      <span class="eyebrow">البوكسات</span>
+      <h2 class="h-2">اختار على حسب المناسبة</h2>
+      <p class="lede">كل بوكس بيتجهز في نفس اليوم اللي بيتبعت فيه، ومفيش حاجة بتتجهز قبلها وتقعد.</p>
+      <div class="grid" id="homeGrid"></div>
+      <div class="hero-actions"><a class="btn ghost" href="boxes.html">كل البوكسات</a></div>
     </div>
   </section>
 
-  <section class="feature">
-    <img src="assets/img/occ.jpg" alt="ثلاث بوكسات هدايا سودا ونبيتي وكريمي مربوطة بشريط ذهبي">
-    <div class="wrap feature-in">
-      <span class="kicker">بوكس جاهز</span>
-      <h2>لو مستعجل، خد البوكس المجهز</h2>
-      <p>بنجهز لك بوكس كامل: شوكولاتة، وردة، وكارت بكلامك. يتغلف ويتقفل ويتوصل في نفس اليوم داخل الإسكندرية.</p>
-      <a class="btn" href="https://wa.me/201285877968?text=%D9%85%D8%B3%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D9%88%D9%83%D8%B3%20%D9%85%D8%AC%D9%87%D8%B2" target="_blank" rel="noopener">اطلب بوكس مجهز</a>
-    </div>
-  </section>
-
-  <section class="section light" id="written">
-    <div class="wrap written">
-      <div class="written-media reveal">
-        <img src="assets/img/card1.jpg" alt="كارت ورقي كريمي بختم شمع ذهبي بجانبه مظروف أسود ووردة">
-        <span class="tag">بنكتبه بخط إيد</span>
-      </div>
-      <div class="reveal">
-        <span class="kicker">هدايا مكتوبة</span>
-        <h2>الكلام اللي مش عارف تقوله، ابعته مكتوب</h2>
-        <p>بنكتب الكارت بخط إيد بالكلام اللي تقوله بالحرف، ونختمه بختم شمع. ولو عايز تجهزها بنفسك، عندنا علبة كلام فيها كروت فاضية وقلم وختم.</p>
-        <ul>
-          <li>بنكتب الكلام اللي تبعته، من غير تغيير</li>
-          <li>ختم شمع ذهبي ومظروف أسود</li>
-          <li>ممكن نكتب اسم واحد بس أو كلام طويل</li>
-        </ul>
-        <a class="btn dark" href="product.html?id=written-card" style="margin-top:22px">شوف الكارت</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="occasions">
+  <section class="section section-line">
     <div class="wrap">
-      <div class="section-head reveal">
-        <span class="kicker">المناسبات</span>
-        <h2>المناسبة إيه؟</h2>
-        <p class="lead">اختار المناسبة، وابعت لنا على واتساب، ونجهز لك اللي يليق بيها.</p>
-      </div>
-      <div class="occ-list" id="occList"></div>
-    </div>
-  </section>
-
-  <section class="section light" id="how">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="kicker">بنجهزها إزاي</span>
-        <h2>ثلاث خطوات وخلاص</h2>
-      </div>
+      <span class="eyebrow">بنجهزها إزاي</span>
+      <h2 class="h-2">تلات خطوات وخلاص</h2>
       <div class="steps">
-        <div class="step reveal">
-          <span class="sn">01</span>
+        <div class="step">
+          <span class="step-num">١</span>
           <div>
-            <h3>اختار الهدية</h3>
-            <p>شوف الهدايا واختار اللي عاجبك، وحطها في السلة. لو محتار، ابعت لنا على واتساب وقول المناسبة والميزانية.</p>
+            <h3>تختار البوكس</h3>
+            <p>تفتح البوكس اللي عاجبك، تختار المقاس والتغليف، وتكتب لنا الكلام اللي عايزه على الكارت.</p>
           </div>
         </div>
-        <div class="step reveal">
-          <span class="sn">02</span>
+        <div class="step">
+          <span class="step-num">٢</span>
           <div>
-            <h3>اكتب الكلام</h3>
-            <p>في صفحة السلة اكتب اسمك ورقمك والعنوان، ولو عايز كارت اكتب الكلام اللي تحبه. بنكتبه بخط إيد.</p>
+            <h3>إحنا بنجهزه</h3>
+            <p>بنغلف البوكس بإيدينا، بنكتب الكارت بخط اليد، وبنبعتلك صورة قبل ما يطلع من عندنا.</p>
           </div>
         </div>
-        <div class="step reveal">
-          <span class="sn">03</span>
+        <div class="step">
+          <span class="step-num">٣</span>
           <div>
-            <h3>الطلب يوصلك</h3>
-            <p>بنبعت لك رسالة واتساب بتأكيد الطلب والإجمالي. الدفع إنستاباي أو فودافون كاش، أو كاش عند الاستلام.</p>
+            <h3>بيوصلك</h3>
+            <p>يوم ليومين جوه الإسكندرية، ويومين لثلاثة للقاهرة وباقي المحافظات. والدفع كاش أو إنستاباي أو فودافون كاش.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="faq">
+  <section class="section section-line" id="written">
     <div class="wrap">
-      <div class="section-head reveal">
-        <span class="kicker">أسئلة</span>
-        <h2>اللي الناس بتسأل عليه</h2>
-      </div>
-      <div class="faq">
-        <details>
-          <summary>التوصيل بياخد قد إيه؟ <span class="plus">+</span></summary>
-          <div class="a">داخل الإسكندرية الطلب بيوصل في نفس اليوم لو اتأكد قبل 4 العصر. لباقي المحافظات يوم إلى يومين، وبنبعت لك رسالة بالتوقيت المتوقع قبل ما ننزل.</div>
-        </details>
-        <details>
-          <summary>أقدر أدفع إزاي؟ <span class="plus">+</span></summary>
-          <div class="a">إنستاباي أو فودافون كاش على 01285877968، أو كاش عند الاستلام. لو دفعت تحويل، بنبعت لك رسالة تأكيد أول ما المبلغ يوصل.</div>
-        </details>
-        <details>
-          <summary>ممكن أغيّر الكارت بعد ما أطلب؟ <span class="plus">+</span></summary>
-          <div class="a">آه، لو لسه مجهزناش. كلمنا على واتساب في نفس اليوم وقول الكلام الجديد، وبنغيّره قبل التغليف.</div>
-        </details>
-        <details>
-          <summary>الورد بيقعد قد إيه؟ <span class="plus">+</span></summary>
-          <div class="a">الورد الطبيعي بيقعد من يومين لثلاثة لو اتحط في ميه واتقص طرفه. بنبعته في علبة محفوظة من غير ميه عشان يوصل زي ما هو.</div>
-        </details>
-        <details>
-          <summary>بتوصلوا بره مصر؟ <span class="plus">+</span></summary>
-          <div class="a">لأ، التوصيل داخل مصر بس. لو بره مصر، ممكن نبعت لك صورة الهدية قبل ما تتسلم، وتدفع هنا وتوصّلها انت.</div>
-        </details>
+      <div class="written">
+        <div class="written-media">
+          <img src="assets/img/written.jpg" alt="كارت كريمي فاضي على مظروف وقلم ذهبي">
+        </div>
+        <div class="written-body">
+          <span class="eyebrow">الهدية المكتوبة</span>
+          <h2 class="h-2">الكلام اللي بتقوله بنكتبه بإيدنا</h2>
+          <p class="lede">الهدية الحلوة بتبقى أحلى لما معاها كلمة. ابعتلنا اللي عايز تقوله، وإحنا نكتبه بخط اليد على كارت كريمي بحرف ذهبي، ونقفله بمظروف وشمع أحمر.</p>
+          <p class="written-quote">«مش عارف أكتب ايه؟» بنبعتلك تلات صيغ تختار منها، وتعدل فيها براحتك.</p>
+          <a class="btn" href="product.html?id=written-letter">اعرف أكتر عن الهدية المكتوبة</a>
+        </div>
       </div>
     </div>
   </section>
+
+  <section class="section section-line">
+    <div class="wrap">
+      <span class="eyebrow">آراء عملاء</span>
+      <h2 class="h-2">ناس طلبت مننا</h2>
+      <div class="quotes">
+        <div class="quote">
+          <p>«طلبت بوكس لعيد ميلاد أمي، وصل قبل الميعاد والكارت كان أحلى حاجة فيه.»</p>
+          <cite>منة — سموحة، الإسكندرية</cite>
+        </div>
+        <div class="quote">
+          <p>«الشوكولاتة تحفة والتغليف شكله غالي أوي، حسيت إني جايبها من محل كبير.»</p>
+          <cite>كريم — المندرة، الإسكندرية</cite>
+        </div>
+        <div class="quote">
+          <p>«طلبت بوكيه للمكتب، والورد عيش أكتر من أسبوع.»</p>
+          <cite>سارة — سيدي جابر، الإسكندرية</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-line">
+    <div class="wrap">
+      <span class="eyebrow">أسئلة شائعة</span>
+      <h2 class="h-2">قبل ما تطلب</h2>
+      <div class="faq">
+        <details open>
+          <summary>بتوصلوا فين؟</summary>
+          <div class="faq-a">الإسكندرية كلها، والقاهرة والجيزة، وباقي المحافظات بالتوصيل. رسوم التوصيل بتظهر في السلة على حسب المحافظة.</div>
+        </details>
+        <details>
+          <summary>التوصيل بياخد قد ايه؟</summary>
+          <div class="faq-a">يوم ليومين جوه الإسكندرية، ويومين لثلاثة لباقي المحافظات. لو الطلب مستعجل، اكتب ده في الملاحظات وإحنا نكلمك نأكد الميعاد.</div>
+        </details>
+        <details>
+          <summary>أقدر أغير الكارت بعد ما أطلب؟</summary>
+          <div class="faq-a">أيوه، كلمنا على واتساب قبل ما نجهز البوكس وإحنا نغير الكلام.</div>
+        </details>
+        <details>
+          <summary>الدفع إزاي؟</summary>
+          <div class="faq-a">إنستاباي، فودافون كاش، أو كاش عند الاستلام. بتختار الطريقة في آخر صفحة الطلب.</div>
+        </details>
+      </div>
+      <div class="hero-actions"><a class="btn ghost" href="faq.html">كل الأسئلة</a></div>
+    </div>
+  </section>
+
 </main>
 
-<footer class="site-footer">
+<footer class="site-foot">
   <div class="wrap">
-    <div class="footer-brand">لحظة</div>
-    <p class="footer-line">هدايا بتتغلف بإيد، وكلام بيتكتب بخط إيد. من الإسكندرية لكل مصر.</p>
-    <div class="footer-cols">
-      <div class="footer-col">
+    <div class="foot-brand">لحظة</div>
+    <div class="foot-tag">هدايا بتتجهز بإيد</div>
+    <div class="foot-cols">
+      <div class="foot-col">
         <h4>الموقع</h4>
         <a href="index.html">الرئيسية</a>
-        <a href="#shop">الهدايا</a>
-        <a href="#occasions">المناسبات</a>
+        <a href="boxes.html">البوكسات</a>
+        <a href="about.html">عن لحظة</a>
+        <a href="faq.html">أسئلة شائعة</a>
+      </div>
+      <div class="foot-col">
+        <h4>الطلب</h4>
         <a href="cart.html">السلة</a>
-      </div>
-      <div class="footer-col">
-        <h4>كلمنا</h4>
         <a href="https://wa.me/201285877968" target="_blank" rel="noopener">واتساب</a>
-        <a href="tel:+201285877968">01285877968</a>
-        <span>من 11 الصبح لـ 11 بالليل</span>
+        <p>01285877968</p>
       </div>
-      <div class="footer-col">
-        <h4>الدفع</h4>
-        <div class="pay-chips">
-          <span>إنستاباي</span>
-          <span>فودافون كاش</span>
-          <span>كاش عند الاستلام</span>
-        </div>
+      <div class="foot-col">
+        <h4>التوصيل والدفع</h4>
+        <p>الإسكندرية والقاهرة والجيزة، وباقي المحافظات بالتوصيل.</p>
+        <p>إنستاباي · فودافون كاش · كاش عند الاستلام</p>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span>لحظة © 2026 — كل الحقوق محفوظة</span>
-      <span>الأسعار شاملة التغليف</span>
+    <div class="foot-bottom">
+      <span>لحظة — كل الحقوق محفوظة ٢٠٢٦</span>
+      <span>الأسعار بالجنيه المصري</span>
     </div>
   </div>
 </footer>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/js/data.js?v=2"></script>
-<script src="assets/js/app.js?v=2"></script>
+<script src="assets/js/data.js?v=20261228b"></script>
+<script src="assets/js/app.js?v=20261228b"></script>
 </body>
 </html>

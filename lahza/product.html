@@ -1,115 +1,98 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>الهدية | لحظة</title>
-<meta name="description" content="تفاصيل الهدية من لحظة — شوكولاتة وورد وعطور وهدايا مكتوبة، بتغليف بإيد وتوصيل لكل مصر.">
-<meta name="theme-color" content="#111111">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>البوكس | لحظة</title>
+<meta name="description" content="تفاصيل البوكس: صور، مقاسات، تغليف هاند ميد وكارت مكتوب بخط اليد.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=20261228b">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/amiri-700-ar.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/cairo-ar.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add("js");</script>
-<link rel="stylesheet" href="assets/css/style.css?v=2">
 </head>
-<body data-page="product">
+<body>
 
-<header class="site-header" id="siteHeader">
-  <div class="wrap header-in">
-    <a class="brand" href="index.html" aria-label="لحظة — الرئيسية">
-      <b>لحظة</b>
-      <span>هدايا بتتغلف بإيد</span>
-    </a>
-    <nav class="nav" aria-label="أقسام الموقع">
-      <a href="index.html#shop">الهدايا</a>
-      <a href="index.html#occasions">المناسبات</a>
-      <a href="index.html#how">بنجهزها إزاي</a>
-      <a href="index.html#faq">أسئلة</a>
-    </nav>
-    <div class="header-actions">
-      <button class="menu-btn" type="button" id="menuBtn" aria-label="القائمة" aria-expanded="false" aria-controls="mmenu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-      <a class="cart-btn" href="cart.html" aria-label="السلة">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 7h12l1.5 12.5a1.5 1.5 0 0 1-1.5 1.6H6a1.5 1.5 0 0 1-1.5-1.6L6 7Z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>
-        <span class="cart-count" id="cartCount" hidden>0</span>
-      </a>
-    </div>
+<header class="site-head">
+  <a class="brand" href="index.html">
+    <span class="brand-name">لحظة</span>
+    <span class="brand-sub">هدايا بتتجهز بإيد</span>
+  </a>
+  <nav class="nav" aria-label="أقسام الموقع">
+    <a href="boxes.html">البوكسات</a>
+    <a href="index.html#written">الهدية المكتوبة</a>
+    <a href="about.html">عن لحظة</a>
+    <a href="faq.html">أسئلة شائعة</a>
+  </nav>
+  <div class="head-actions">
+    <a class="cart-link" href="cart.html">السلة <span class="cart-count" data-cart-count>٠</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mmenu">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </header>
 
-<nav class="mmenu" id="mmenu" aria-label="قائمة الموقع">
-  <a href="index.html">الرئيسية</a>
-  <a href="index.html#shop">الهدايا</a>
-  <a href="index.html#occasions">المناسبات</a>
-  <a href="index.html#how">بنجهزها إزاي</a>
-  <a href="index.html#faq">أسئلة</a>
-  <a href="cart.html">السلة</a>
-  <a class="mmenu-wa" href="https://wa.me/201285877968" target="_blank" rel="noopener">اطلب على واتساب</a>
-</nav>
-
-
-<main class="page-head">
-  <div class="wrap">
-    <div class="crumbs" id="pdpCrumbs"><a href="index.html">الرئيسية</a><i>›</i><span>الهدية</span></div>
-    <div class="pdp" id="pdp"></div>
+<div class="mmenu" id="mmenu" hidden>
+  <div class="mmenu-top">
+    <span class="brand-name">لحظة</span>
+    <button class="mmenu-close" id="menuClose" type="button" aria-label="اقفل القائمة">×</button>
   </div>
+  <nav aria-label="قائمة الموبايل">
+    <a href="index.html">الرئيسية</a>
+    <a href="boxes.html">البوكسات</a>
+    <a href="index.html#written">الهدية المكتوبة</a>
+    <a href="about.html">عن لحظة</a>
+    <a href="faq.html">أسئلة شائعة</a>
+    <a href="cart.html">السلة</a>
+  </nav>
+  <p class="mmenu-note">توصيل للإسكندرية والقاهرة وباقي المحافظات.<br>الدفع: إنستاباي أو فودافون كاش أو كاش عند الاستلام.</p>
+</div>
 
-  <section class="section" id="related">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="kicker">شوف كمان</span>
-        <h2>هدايا قريبة من دي</h2>
-      </div>
-      <div class="grid" id="relatedGrid"></div>
-    </div>
-  </section>
+<main>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="مسار الصفحة">
+      <a href="index.html">الرئيسية</a>
+      <span>·</span>
+      <a href="boxes.html">البوكسات</a>
+      <span>·</span>
+      <span id="crumbName">البوكس</span>
+    </nav>
+    <div id="productRoot"></div>
+  </div>
 </main>
 
-<footer class="site-footer">
+<footer class="site-foot">
   <div class="wrap">
-    <div class="footer-brand">لحظة</div>
-    <p class="footer-line">هدايا بتتغلف بإيد، وكلام بيتكتب بخط إيد. من الإسكندرية لكل مصر.</p>
-    <div class="footer-cols">
-      <div class="footer-col">
+    <div class="foot-brand">لحظة</div>
+    <div class="foot-tag">هدايا بتتجهز بإيد</div>
+    <div class="foot-cols">
+      <div class="foot-col">
         <h4>الموقع</h4>
         <a href="index.html">الرئيسية</a>
-        <a href="index.html#shop">الهدايا</a>
-        <a href="index.html#occasions">المناسبات</a>
+        <a href="boxes.html">البوكسات</a>
+        <a href="about.html">عن لحظة</a>
+        <a href="faq.html">أسئلة شائعة</a>
+      </div>
+      <div class="foot-col">
+        <h4>الطلب</h4>
         <a href="cart.html">السلة</a>
-      </div>
-      <div class="footer-col">
-        <h4>كلمنا</h4>
         <a href="https://wa.me/201285877968" target="_blank" rel="noopener">واتساب</a>
-        <a href="tel:+201285877968">01285877968</a>
-        <span>من 11 الصبح لـ 11 بالليل</span>
+        <p>01285877968</p>
       </div>
-      <div class="footer-col">
-        <h4>الدفع</h4>
-        <div class="pay-chips">
-          <span>إنستاباي</span>
-          <span>فودافون كاش</span>
-          <span>كاش عند الاستلام</span>
-        </div>
+      <div class="foot-col">
+        <h4>التوصيل والدفع</h4>
+        <p>الإسكندرية والقاهرة والجيزة، وباقي المحافظات بالتوصيل.</p>
+        <p>إنستاباي · فودافون كاش · كاش عند الاستلام</p>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span>لحظة © 2026 — كل الحقوق محفوظة</span>
-      <span>الأسعار شاملة التغليف</span>
+    <div class="foot-bottom">
+      <span>لحظة — كل الحقوق محفوظة ٢٠٢٦</span>
+      <span>الأسعار بالجنيه المصري</span>
     </div>
   </div>
 </footer>
 
-<div class="buybar">
-  <div class="bp">
-    <b id="barPrice"><span class="num">0</span> <span class="cur">ج.م</span></b>
-    <small>شامل التغليف</small>
-  </div>
-  <button class="btn" type="button" id="barAdd">ضيف للسلة</button>
-</div>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/js/data.js?v=2"></script>
-<script src="assets/js/app.js?v=2"></script>
+<script src="assets/js/data.js?v=20261228b"></script>
+<script src="assets/js/app.js?v=20261228b"></script>
 </body>
 </html>
