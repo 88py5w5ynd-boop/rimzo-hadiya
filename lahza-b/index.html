@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لحظة — معاينة ب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=Almarai:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --violet:#6C4BFF; --pink:#FF7BA9; --sky:#57C7FF; --mint:#5FE0C0;
+    --ink:#171334; --muted:#5C5878; --card:#FFFFFF;
+    --sh-1:0 12px 26px rgba(108,75,255,.16);
+    --sh-2:0 26px 52px rgba(108,75,255,.18), 0 8px 18px rgba(23,19,52,.06);
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:'Almarai',system-ui,sans-serif;font-size:15px;line-height:1.75;color:var(--ink);
+    background:
+      radial-gradient(600px 420px at 88% 4%, #E9E4FF 0%, rgba(233,228,255,0) 70%),
+      radial-gradient(520px 420px at 6% 26%, #FFE8F1 0%, rgba(255,232,241,0) 72%),
+      radial-gradient(620px 480px at 50% 98%, #E4FBF4 0%, rgba(228,251,244,0) 74%),
+      linear-gradient(170deg,#F7F6FF 0%,#FDF7FB 52%,#F4FEFB 100%);
+    overflow-x:hidden;
+  }
+  .wrap{max-width:470px;margin:0 auto;padding:0 18px;position:relative;z-index:2}
+  .display{font-family:'Alexandria',sans-serif;font-weight:800;line-height:1.15;letter-spacing:-.6px}
+
+  header{padding:16px 0 4px;display:flex;align-items:center;justify-content:space-between}
+  .brand{font-family:'Alexandria',sans-serif;font-weight:800;font-size:23px;display:flex;align-items:center;gap:8px}
+  .brand span{
+    width:26px;height:26px;border-radius:9px;display:block;
+    background:linear-gradient(140deg,var(--violet),var(--pink));
+    box-shadow:0 6px 14px rgba(108,75,255,.35), inset 0 -3px 6px rgba(0,0,0,.12);
+  }
+  .tag-b{
+    font-size:11px;font-weight:700;color:#4B3BE0;background:rgba(255,255,255,.75);
+    border:1px solid rgba(108,75,255,.22);border-radius:999px;padding:6px 11px;
+    box-shadow:0 4px 12px rgba(108,75,255,.10);
+  }
+
+  .hero{position:relative;padding-top:10px}
+  h1{font-size:36px;margin-top:6px}
+  h1 em{
+    font-style:normal;
+    background:linear-gradient(100deg,var(--violet) 10%,var(--pink) 90%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .sub{font-size:14.5px;color:var(--muted);margin-top:12px;max-width:33ch;line-height:1.8}
+
+  /* كرات 3D */
+  .orb{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+  .orb-1{
+    width:92px;height:92px;top:64px;left:-34px;
+    background:radial-gradient(circle at 32% 28%, #fff 0%, #C9B8FF 26%, #6C4BFF 78%, #4B2FCC 100%);
+    box-shadow:0 18px 34px rgba(108,75,255,.35);
+  }
+  .orb-2{
+    width:58px;height:58px;top:210px;right:-22px;
+    background:radial-gradient(circle at 34% 30%, #fff 0%, #FFC3D8 30%, #FF7BA9 80%, #E1548A 100%);
+    box-shadow:0 14px 26px rgba(255,123,169,.35);
+  }
+  .orb-3{
+    width:40px;height:40px;top:330px;left:6px;
+    background:radial-gradient(circle at 34% 30%, #fff 0%, #BFF3E6 30%, #5FE0C0 82%, #2FBFA0 100%);
+    box-shadow:0 10px 20px rgba(95,224,192,.35);
+  }
+
+  .cta-row{display:flex;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+  .btn{
+    font-family:'Alexandria',sans-serif;font-weight:700;font-size:15.5px;color:#fff;text-decoration:none;
+    padding:15px 26px;border-radius:16px;
+    background:linear-gradient(140deg,#7B57FF,#5B39F0 55%,#8F5BFF);
+    box-shadow:0 12px 24px rgba(91,57,240,.34), inset 0 2px 0 rgba(255,255,255,.35), inset 0 -4px 8px rgba(0,0,0,.18);
+    transition:transform .16s ease,box-shadow .16s ease;
+  }
+  .btn:active{transform:translateY(3px);box-shadow:0 6px 14px rgba(91,57,240,.3), inset 0 2px 0 rgba(255,255,255,.3)}
+  .ghost{
+    font-family:'Alexandria',sans-serif;font-weight:700;font-size:14px;color:#4B3BE0;text-decoration:none;
+    background:rgba(255,255,255,.85);padding:14px 20px;border-radius:16px;
+    box-shadow:0 8px 18px rgba(23,19,52,.08);border:1px solid rgba(108,75,255,.14);
+  }
+
+  /* لوحة 3D */
+  .stage{perspective:1000px;margin-top:26px;position:relative;z-index:2}
+  .plate{
+    position:relative;background:linear-gradient(165deg,#FFFFFF,#F3F0FF);
+    border-radius:28px;padding:10px;
+    box-shadow:var(--sh-2);
+    transform:rotateX(7deg) rotateY(-5deg) rotateZ(.6deg);
+    transform-style:preserve-3d;
+  }
+  .plate img{width:100%;aspect-ratio:1/.86;object-fit:cover;border-radius:20px;display:block}
+  .float{
+    position:absolute;background:#fff;border-radius:16px;padding:9px 13px;
+    box-shadow:0 14px 28px rgba(23,19,52,.16);transform:translateZ(50px);
+  }
+  .float b{display:block;font-family:'Alexandria',sans-serif;font-size:16px;line-height:1.2}
+  .float small{font-size:10.5px;color:var(--muted)}
+  .f-1{top:-16px;right:-6px}
+  .f-2{bottom:-16px;left:-6px;display:flex;align-items:center;gap:7px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#2FD08E;box-shadow:0 0 0 4px rgba(47,208,142,.16)}
+
+  /* قسم الكروت */
+  .section{padding:34px 0 10px}
+  .sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+  h2{font-size:23px}
+  .sec-head span{font-size:11.5px;font-weight:700;color:#4B3BE0;background:rgba(255,255,255,.8);border-radius:999px;padding:5px 11px;box-shadow:0 6px 14px rgba(23,19,52,.06)}
+
+  .card{
+    background:var(--card);border-radius:24px;padding:9px;margin-bottom:15px;
+    box-shadow:var(--sh-1), 0 18px 40px rgba(23,19,52,.07);
+    border:1px solid rgba(255,255,255,.9);
+    transition:transform .2s ease,box-shadow .2s ease;
+  }
+  .card:active{transform:translateY(2px);box-shadow:var(--sh-1)}
+  .card-img{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/11;background:#EEE9FF}
+  .card-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .badge{
+    position:absolute;top:9px;right:9px;font-size:10.5px;font-weight:700;color:#3B2EA8;
+    background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-radius:999px;padding:5px 10px;
+    box-shadow:0 6px 14px rgba(23,19,52,.14);
+  }
+  .card-body{padding:12px 11px 8px}
+  .card-body h3{font-family:'Alexandria',sans-serif;font-weight:700;font-size:17px;line-height:1.4}
+  .card-body p{font-size:12px;color:var(--muted);margin-top:2px}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+  .price{font-family:'Alexandria',sans-serif;font-weight:800;font-size:19px}
+  .price small{font-family:'Almarai',sans-serif;font-weight:400;font-size:11.5px;color:var(--muted);margin-right:2px}
+  .mini{
+    font-family:'Alexandria',sans-serif;font-weight:700;font-size:12.5px;color:#fff;text-decoration:none;
+    padding:10px 16px;border-radius:12px;
+    background:linear-gradient(140deg,#7B57FF,#5B39F0);
+    box-shadow:0 8px 16px rgba(91,57,240,.28), inset 0 -3px 6px rgba(0,0,0,.16);
+  }
+
+  footer{padding:16px 0 44px;text-align:center;font-size:11.5px;color:var(--muted)}
+  footer b{display:block;font-family:'Alexandria',sans-serif;font-size:14px;color:var(--ink);margin-bottom:3px}
+
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span></span> لحظة</div>
+    <span class="tag-b">الاتجاه ب — 3D حديث</span>
+  </header>
+
+  <section class="hero">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <h1 class="display">كل هدية ليها<br><em>بُعد تاني</em></h1>
+    <p class="sub">بوكسات شوكولاتة وورد وعطور، بتتجهز بعناية وتوصلك جاهزة للتسليم في نفس اليوم.</p>
+    <div class="cta-row">
+      <a class="btn" href="#boxes">اختار هديتك</a>
+      <a class="ghost" href="#">إزاي بنجهزها</a>
+    </div>
+
+    <div class="stage">
+      <div class="plate">
+        <img src="img/roses.jpg" alt="بوكيه ورد بلاش">
+        <div class="float f-1"><b>1,250 جنيه</b><small>بوكيه ورد بلاش</small></div>
+        <div class="float f-2"><span class="dot"></span><small>متاح للتوصيل النهارده</small></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section class="section" id="boxes">
+    <div class="sec-head">
+      <h2 class="display">البوكسات</h2>
+      <span>٣ اختيارات</span>
+    </div>
+
+    <article class="card">
+      <div class="card-img"><img src="img/choc.jpg" alt="بوكس شوكولاتة ناين"><span class="badge">عيد ميلاد</span></div>
+      <div class="card-body">
+        <h3>بوكس شوكولاتة ناين</h3>
+        <p>تسع قطع دارك بحشو البندق والكراميل</p>
+        <div class="card-foot">
+          <div class="price">850 <small>جنيه</small></div>
+          <a class="mini" href="#">اعرف أكتر</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-img"><img src="img/roses.jpg" alt="بوكيه ورد بلاش"><span class="badge">خطوبة وزفاف</span></div>
+      <div class="card-body">
+        <h3>بوكيه ورد بلاش</h3>
+        <p>ورد جوري بلاش وأبيض مع أوكاليبتس</p>
+        <div class="card-foot">
+          <div class="price">1,250 <small>جنيه</small></div>
+          <a class="mini" href="#">اعرف أكتر</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-img"><img src="img/perfume.jpg" alt="عطر ليل"><span class="badge">هدية رجالي</span></div>
+      <div class="card-body">
+        <h3>عطر ليل</h3>
+        <p>مسك وعود وخشب الصندل</p>
+        <div class="card-foot">
+          <div class="price">1,600 <small>جنيه</small></div>
+          <a class="mini" href="#">اعرف أكتر</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <footer>
+    <b>لحظة</b>
+    توصيل القاهرة والإسكندرية · دفع عند الاستلام
+  </footer>
+</div>
+</body>
+</html>

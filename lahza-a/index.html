@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لحظة — معاينة أ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --purple:#6B2BFF; --purple-soft:#8B5CFF; --coral:#FF5A5F; --cream:#FFF7EC;
+    --ink:#1B0F33; --yellow:#FFD166; --mint:#B8F2E6;
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--cream); color:var(--ink);
+    font-family:'Cairo',system-ui,sans-serif; font-size:15px; line-height:1.7;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:470px;margin:0 auto;padding:0 18px;position:relative}
+  .display{font-family:'Baloo Bhaijaan 2','Cairo',sans-serif;font-weight:800;line-height:1.02;letter-spacing:-.5px}
+
+  /* الهيدر */
+  header{padding:16px 0 6px;display:flex;align-items:center;justify-content:space-between}
+  .brand{font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:800;font-size:27px;color:var(--ink);display:flex;align-items:center;gap:7px}
+  .brand i{width:11px;height:11px;background:var(--coral);border-radius:50%;display:block;margin-top:9px}
+  .tag-a{
+    font-weight:700;font-size:11.5px;background:var(--yellow);color:var(--ink);
+    padding:6px 11px;border-radius:999px;transform:rotate(4deg);border:2px solid var(--ink);
+  }
+
+  /* الهيرو */
+  .hero{position:relative;padding:6px 0 0}
+  .blob{position:absolute;z-index:0;pointer-events:none}
+  .blob-1{width:250px;height:230px;background:var(--purple);opacity:.13;top:30px;right:-110px;
+    border-radius:58% 42% 46% 54%/52% 48% 52% 48%}
+  .blob-2{width:170px;height:160px;background:var(--coral);opacity:.16;top:300px;left:-80px;
+    border-radius:44% 56% 62% 38%/48% 42% 58% 52%}
+  h1{position:relative;z-index:1;font-size:47px;margin:6px 0 0}
+  h1 .hl{position:relative;display:inline-block;color:var(--purple)}
+  h1 .hl::after{content:"";position:absolute;right:-2px;left:-2px;bottom:6px;height:14px;background:var(--yellow);z-index:-1;border-radius:3px;transform:rotate(-1deg)}
+  .sub{position:relative;z-index:1;font-size:15px;line-height:1.75;margin:14px 0 0;max-width:34ch;color:#3B2C57}
+
+  .cta-row{display:flex;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap;position:relative;z-index:1}
+  .btn{
+    font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:800;font-size:17px;
+    background:var(--coral);color:#fff;text-decoration:none;padding:14px 26px;
+    border-radius:999px;border:2.5px solid var(--ink);box-shadow:5px 5px 0 var(--ink);
+    display:inline-block;transition:transform .15s ease,box-shadow .15s ease;
+  }
+  .btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+  .chip{font-size:12px;font-weight:700;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:7px 12px;transform:rotate(-3deg)}
+
+  /* صورة الهيرو */
+  .hero-art{position:relative;margin:24px 0 0;z-index:1}
+  .hero-art .frame{
+    width:100%;aspect-ratio:1/1.02;overflow:hidden;border:3px solid var(--ink);
+    border-radius:46% 54% 40% 60%/55% 45% 55% 45%;
+    background:var(--purple-soft);box-shadow:8px 8px 0 var(--purple);
+  }
+  .hero-art img{width:100%;height:100%;object-fit:cover;display:block}
+  .sticker{
+    position:absolute;font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:800;font-size:13.5px;
+    padding:9px 14px;border:2.5px solid var(--ink);border-radius:14px;background:var(--mint);
+    box-shadow:3px 3px 0 var(--ink);
+  }
+  .st-1{top:8px;right:-6px;transform:rotate(7deg)}
+  .st-2{bottom:14px;left:-8px;background:var(--yellow);transform:rotate(-8deg)}
+
+  /* شريط متحرك */
+  .ticker{margin:26px -18px 0;background:var(--purple);color:var(--cream);padding:11px 0;overflow:hidden;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+  .ticker-track{display:flex;gap:26px;white-space:nowrap;font-weight:700;font-size:13.5px;animation:slide 22s linear infinite;width:max-content}
+  .ticker-track span{display:flex;align-items:center;gap:26px}
+  .ticker-track b{color:var(--yellow);font-size:16px}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(50%)}}
+
+  /* البوكسات */
+  .section{padding:30px 0 40px}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:18px}
+  h2{font-size:27px}
+  .sec-head small{font-size:12.5px;font-weight:700;color:var(--purple);background:#F0E9FF;border-radius:999px;padding:5px 11px;white-space:nowrap}
+
+  .card{
+    background:#fff;border:2.5px solid var(--ink);border-radius:22px;
+    box-shadow:6px 6px 0 var(--ink);overflow:hidden;margin-bottom:16px;
+    transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .card:active{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
+  .card-img{position:relative;aspect-ratio:4/3;overflow:hidden;border-bottom:2.5px solid var(--ink)}
+  .card-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .card-occ{
+    position:absolute;top:10px;right:10px;background:var(--yellow);border:2px solid var(--ink);
+    border-radius:999px;font-size:11px;font-weight:700;padding:4px 10px;
+  }
+  .card-body{padding:14px 15px 16px}
+  .card-body h3{font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:700;font-size:20px;line-height:1.3}
+  .card-body p{font-size:12.5px;color:#6B5C82;margin-top:3px}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+  .price{font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:800;font-size:22px;color:var(--purple)}
+  .price small{font-family:'Cairo',sans-serif;font-weight:600;font-size:12.5px;color:#6B5C82;margin-right:2px}
+  .mini{
+    font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:700;font-size:14px;text-decoration:none;
+    color:#fff;background:var(--ink);padding:9px 16px;border-radius:999px;white-space:nowrap;
+  }
+
+  footer{padding:0 0 40px;text-align:center;font-size:12px;color:#6B5C82}
+  footer b{font-family:'Baloo Bhaijaan 2',sans-serif;font-size:15px;color:var(--ink);display:block;margin-bottom:4px}
+
+  @media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+  @media (min-width:520px){body{font-size:15.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">لحظة <i></i></div>
+    <span class="tag-a">الاتجاه أ — جريء وترند</span>
+  </header>
+
+  <section class="hero">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <h1 class="display">هدايا<br>بتفرقع <span class="hl">شكل</span></h1>
+    <p class="sub">بوكسات جاهزة للهدايا: شوكولاتة، ورد، وعطور. بتتجهز في نفس اليوم وتوصلك لباب البيت في القاهرة والإسكندرية.</p>
+
+    <div class="cta-row">
+      <a class="btn" href="#boxes">اطلب دلوقتي</a>
+      <span class="chip">توصيل نفس اليوم</span>
+    </div>
+
+    <div class="hero-art">
+      <div class="frame"><img src="img/choc.jpg" alt="بوكس شوكولاتة ناين"></div>
+      <span class="sticker st-1">الأكثر طلبًا</span>
+      <span class="sticker st-2">من ٨٥٠ جنيه</span>
+    </div>
+  </section>
+</div>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>تغليف هاند ميد <b>★</b> كارت بخط اليد <b>★</b> دفع عند الاستلام <b>★</b> توصيل ٢٤ ساعة <b>★</b></span>
+    <span>تغليف هاند ميد <b>★</b> كارت بخط اليد <b>★</b> دفع عند الاستلام <b>★</b> توصيل ٢٤ ساعة <b>★</b></span>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="section" id="boxes">
+    <div class="sec-head">
+      <h2 class="display">أشهر ٣ بوكسات</h2>
+      <small>أسعار بالجنيه</small>
+    </div>
+
+    <article class="card">
+      <div class="card-img"><img src="img/roses.jpg" alt="بوكيه ورد بلاش"><span class="card-occ">خطوبة وزفاف</span></div>
+      <div class="card-body">
+        <h3>بوكيه ورد بلاش</h3>
+        <p>ورد جوري بلاش وأبيض مع أوكاليبتس</p>
+        <div class="card-foot">
+          <div class="price">1,250 <small>جنيه</small></div>
+          <a class="mini" href="#">اعرف أكتر</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-img"><img src="img/choc.jpg" alt="بوكس شوكولاتة ناين"><span class="card-occ">عيد ميلاد</span></div>
+      <div class="card-body">
+        <h3>بوكس شوكولاتة ناين</h3>
+        <p>تسع قطع دارك بحشو البندق والكراميل</p>
+        <div class="card-foot">
+          <div class="price">850 <small>جنيه</small></div>
+          <a class="mini" href="#">اعرف أكتر</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-img"><img src="img/perfume.jpg" alt="عطر ليل"><span class="card-occ">هدية رجالي</span></div>
+      <div class="card-body">
+        <h3>عطر ليل</h3>
+        <p>مسك وعود وخشب الصندل</p>
+        <div class="card-foot">
+          <div class="price">1,600 <small>جنيه</small></div>
+          <a class="mini" href="#">اعرف أكتر</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <footer>
+    <b>لحظة</b>
+    هدايا بتتجهز بإيدينا في الإسكندرية · 0102 000 0000
+  </footer>
+</div>
+</body>
+</html>
