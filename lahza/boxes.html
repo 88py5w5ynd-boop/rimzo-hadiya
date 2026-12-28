@@ -1,124 +1,100 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>البوكسات | لحظة</title>
-<meta name="description" content="كل بوكسات لحظة: شوكولاتة، ورد، عطور، إكسسوارات وهدايا مكتوبة. فلتر بالمناسبة.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>البوكسات — لحظة</title>
+<meta name="description" content="كل بوكسات لحظة: شوكولاتة، ورد، عطور، إكسسوار، وبوكسات المناسبات، بأسعار بالجنيه.">
+<link rel="icon" href="assets/img/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261228k">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=20261228v1">
 </head>
-<body>
+<body data-page="boxes">
 
-<header class="site-head">
-  <a class="brand" href="index.html">
-    <span class="brand-name">لحظة</span>
-    <span class="brand-sub">هدايا بتتجهز بإيد</span>
-  </a>
-  <nav class="nav" aria-label="أقسام الموقع">
-    <a href="boxes.html">البوكسات</a>
-    <a href="index.html#written">الهدية المكتوبة</a>
-    <a href="about.html">عن لحظة</a>
-    <a href="faq.html">أسئلة شائعة</a>
-  </nav>
-  <div class="head-actions">
-    <a class="cart-link" href="cart.html">السلة <span class="cart-count" data-cart-count>٠</span></a>
-    <button class="menu-btn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mmenu">
-      <span></span><span></span><span></span>
-    </button>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="index.html">لحظة <i></i></a>
+    <nav class="hdr-links">
+      <a href="boxes.html">البوكسات</a>
+      <a href="index.html#occasions">المناسبات</a>
+      <a href="index.html#how">بنجهزها إزاي</a>
+      <a href="track.html">تتبع طلبك</a>
+      <a href="about.html">عننا</a>
+    </nav>
+    <div class="hdr-actions">
+      <a class="icon-btn cart-btn" href="cart.html" aria-label="السلة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 7h12l-1.2 12H7.2L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg>
+        <span class="badge"></span>
+      </a>
+      <button class="icon-btn menu-btn" aria-label="المنيو" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
   </div>
 </header>
 
-<div class="mmenu" id="mmenu" hidden>
-  <div class="mmenu-top">
-    <span class="brand-name">لحظة</span>
-    <button class="mmenu-close" id="menuClose" type="button" aria-label="اقفل القائمة">×</button>
+<div class="menu">
+  <div class="menu-top">
+    <a class="brand" href="index.html">لحظة <i></i></a>
+    <button class="icon-btn js-close" aria-label="اقفل">✕</button>
   </div>
-  <nav aria-label="قائمة الموبايل">
-    <a href="index.html">الرئيسية</a>
-    <a href="boxes.html">البوكسات</a>
-    <a href="index.html#written">الهدية المكتوبة</a>
-    <a href="about.html">عن لحظة</a>
-    <a href="faq.html">أسئلة شائعة</a>
-    <a href="cart.html">السلة</a>
+  <nav class="menu-links">
+    <a href="boxes.html">البوكسات <em>٧ بوكسات</em></a>
+    <a href="index.html#occasions">المناسبات <em>اختار مناسبتك</em></a>
+    <a href="index.html#how">بنجهزها إزاي <em>٣ خطوات</em></a>
+    <a href="track.html">تتبع طلبك <em>برقم الطلب</em></a>
+    <a href="about.html">عننا وتواصل <em>كلّمنا</em></a>
+    <a href="cart.html">السلة <em>راجع طلبك</em></a>
   </nav>
-  <p class="mmenu-note">توصيل للإسكندرية والقاهرة وباقي المحافظات.<br>الدفع: إنستاباي أو فودافون كاش أو كاش عند الاستلام.</p>
+  <div class="menu-foot">
+    <a class="btn block" href="https://wa.me/201285877968" target="_blank" rel="noopener">كلّمنا على واتساب</a>
+  </div>
 </div>
 
 <main>
-
-  <section class="hero-media">
-    <img src="assets/img/boxes.jpg" alt="بوكسات هدايا كريمي بشرايط خضرا وذهبي" fetchpriority="high">
-  </section>
-
-  <div class="wrap page-head">
-    <span class="eyebrow">البوكسات</span>
-    <h1 class="h-2">كل اللي بنجهزه</h1>
-    <p class="lede">سبعة بوكسات، كل واحد بيتجهز على حسب المناسبة. اختار المناسبة وهنوريك اللي يليق بيها.</p>
-    <div class="filters" role="group" aria-label="فلتر بالمناسبة">
-      <button type="button" data-occ="all" aria-pressed="true">كل المناسبات</button>
-      <button type="button" data-occ="birthday" aria-pressed="false">عيد ميلاد</button>
-      <button type="button" data-occ="wedding" aria-pressed="false">خطوبة وزفاف</button>
-      <button type="button" data-occ="newborn" aria-pressed="false">مولود جديد</button>
-      <button type="button" data-occ="thankyou" aria-pressed="false">شكر وتقدير</button>
-      <button type="button" data-occ="graduation" aria-pressed="false">تخرج</button>
-    </div>
-    <p class="grid-count" id="boxesCount"></p>
-  </div>
-
-  <section class="section tight">
+  <section class="page-head">
     <div class="wrap">
+      <div class="crumbs"><a href="index.html">الرئيسية</a> · <span>البوكسات</span></div>
+      <h1 class="display">كل البوكسات</h1>
+      <p>سبعة بوكسات، كل واحد بيتجهز على حسب المناسبة. اختار المناسبة أو سيبها على «الكل».</p>
+      <div class="filters" style="margin-top:16px">
+        <button data-occ="all" class="on">الكل</button>
+        <button data-occ="birthday">عيد ميلاد</button>
+        <button data-occ="wedding">خطوبة وزفاف</button>
+        <button data-occ="newborn">مولود جديد</button>
+        <button data-occ="thankyou">شكر وتقدير</button>
+        <button data-occ="graduation">تخرج</button>
+      </div>
+      <p class="count" id="boxesCount"></p>
       <div class="grid" id="boxesGrid"></div>
     </div>
   </section>
 
-  <section class="section tight section-line">
-    <div class="wrap center">
-      <h2 class="h-2">مش لاقي اللي في دماغك؟</h2>
-      <p class="lede">ابعتلنا على واتساب قولنا المناسبة والميزانية، وإحنا نجهزلك بوكس على مقاسك.</p>
-      <div class="hero-actions" style="justify-content:center">
-        <a class="btn" href="https://wa.me/201285877968" target="_blank" rel="noopener">كلمنا على واتساب</a>
-      </div>
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head rv"><div><h2 class="display">محتاج حاجة مخصوصة؟</h2>
+        <p>نقدر نجهز بوكس على مقاسك، كلّمنا على واتساب وقولنا إيه اللي في دماغك.</p></div></div>
+      <a class="btn" href="https://wa.me/201285877968" target="_blank" rel="noopener">اتكلم معانا</a>
     </div>
   </section>
-
 </main>
 
-<footer class="site-foot">
+<footer class="foot">
   <div class="wrap">
-    <div class="foot-brand">لحظة</div>
-    <div class="foot-tag">هدايا بتتجهز بإيد</div>
-    <div class="foot-cols">
-      <div class="foot-col">
-        <h4>الموقع</h4>
-        <a href="index.html">الرئيسية</a>
-        <a href="boxes.html">البوكسات</a>
-        <a href="about.html">عن لحظة</a>
-        <a href="faq.html">أسئلة شائعة</a>
-      </div>
-      <div class="foot-col">
-        <h4>الطلب</h4>
-        <a href="cart.html">السلة</a>
-        <a href="https://wa.me/201285877968" target="_blank" rel="noopener">واتساب</a>
-        <p>01285877968</p>
-      </div>
-      <div class="foot-col">
-        <h4>التوصيل والدفع</h4>
-        <p>الإسكندرية والقاهرة والجيزة، وباقي المحافظات بالتوصيل.</p>
-        <p>إنستاباي · فودافون كاش · كاش عند الاستلام</p>
-      </div>
+    <div class="brand">لحظة <i></i></div>
+    <p>بوكسات هدايا بتتجهز بإيدينا: شوكولاتة، ورد، عطور، وكروت بخط اليد. توصيل لكل محافظات مصر.</p>
+    <div class="foot-links">
+      <a href="boxes.html">البوكسات</a>
+      <a href="index.html#how">بنجهزها إزاي</a>
+      <a href="track.html">تتبع طلبك</a>
+      <a href="about.html">عننا وتواصل</a>
     </div>
-    <div class="foot-bottom">
-      <span>لحظة — كل الحقوق محفوظة ٢٠٢٦</span>
-      <span>الأسعار بالجنيه المصري</span>
-    </div>
+    <p style="margin-top:14px">واتساب: <a href="https://wa.me/201285877968" target="_blank" rel="noopener" style="border-bottom:1px solid rgba(255,247,236,.4)">0128 587 7968</a> · الدفع: إنستاباي، فودافون كاش، أو عند الاستلام</p>
+    <div class="foot-bottom"><span>لحظة — هدايا بتحكي</span><span>توصيل لكل محافظات مصر</span></div>
   </div>
 </footer>
 
-<script src="assets/js/data.js?v=20261228k"></script>
-<script src="assets/js/app.js?v=20261228k"></script>
+<script src="assets/js/data.js?v=20261228v1"></script>
+<script src="assets/js/app.js?v=20261228v1"></script>
 </body>
 </html>

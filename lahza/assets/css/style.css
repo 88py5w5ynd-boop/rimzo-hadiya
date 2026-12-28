@@ -1,479 +1,363 @@
-/* لحظة — نسخة فاتحة فخم، إحساس مجلة */
-
-:root{
-  --ivory:#FAF7F2;
-  --ivory-2:#F2ECE3;
-  --green:#1B3B32;
-  --gold:#B08D57;
-  --white:#FFFFFF;
-  --line:rgba(27,59,50,.14);
-  --line-2:rgba(27,59,50,.08);
-  --muted:rgba(27,59,50,.66);
-  --serif:'Amiri',Georgia,'Times New Roman',serif;
-  --sans:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
-}
+/* لحظة — الاتجاه أ: جريء وترند */
 
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{
-  margin:0;
-  background:var(--ivory);
-  color:var(--green);
-  font-family:var(--sans);
-  font-weight:400;
-  font-size:16px;
-  line-height:1.9;
-  -webkit-font-smoothing:antialiased;
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
+:root{
+  --purple:#6B2BFF; --purple-2:#8B5CFF; --coral:#FF5A5F; --cream:#FFF7EC;
+  --ink:#1B0F33; --yellow:#FFD166; --mint:#B8F2E6; --paper:#FFFFFF;
+  --muted:#6B5C82; --line:#E8DCC8;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --sp-1:10px; --sp-2:18px; --sp-3:28px; --sp-4:44px; --sp-5:64px;
+  --measure:33ch;
 }
-body.lock{overflow:hidden}
+body{
+  margin:0;background:var(--cream);color:var(--ink);
+  font-family:'Cairo',system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.75;
+  overflow-x:clip;
+}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
-button{font-family:inherit;color:inherit}
-h1,h2,h3,h4{margin:0;font-family:var(--serif);font-weight:700;line-height:1.18;letter-spacing:0}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,h4{margin:0}
 p{margin:0}
-ul,ol{margin:0;padding:0;list-style:none}
-input,select,textarea{font-family:inherit;font-size:16px;color:inherit}
-
-.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
-.section{padding:64px 0}
-.section.tight{padding:44px 0}
-.section-line{border-top:1px solid var(--line)}
-
-.eyebrow{
-  font-size:11px;letter-spacing:.2em;color:var(--gold);
-  font-weight:600;margin-bottom:14px;display:block;
-}
-.h-display{font-size:clamp(2.3rem,9.5vw,4.6rem);line-height:1.1}
-.h-2{font-size:clamp(1.75rem,6.4vw,3rem);line-height:1.16}
-.h-3{font-size:clamp(1.25rem,4.4vw,1.7rem)}
-.lede{color:var(--muted);font-size:15.5px;max-width:44ch;margin-top:14px}
-.small{font-size:13px;color:var(--muted)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.display{font-family:'Baloo Bhaijaan 2','Cairo',sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.5px}
+.muted{color:var(--muted)}
 .center{text-align:center}
-.center .lede{margin-inline:auto}
 
-/* ===== الهيدر ===== */
-.site-head{
-  display:flex;align-items:center;justify-content:space-between;gap:16px;
-  padding:20px 22px;max-width:1160px;margin:0 auto;
-}
-.brand{display:flex;flex-direction:column;gap:1px}
-.brand-name{font-family:var(--serif);font-size:1.7rem;line-height:1;letter-spacing:.02em}
-.brand-sub{font-size:10.5px;letter-spacing:.16em;color:var(--gold)}
-.nav{display:none;gap:30px;font-size:14px}
-.nav a{padding:6px 0;border-bottom:1px solid transparent}
-.nav a:hover{border-color:var(--gold)}
-.head-actions{display:flex;align-items:center;gap:16px}
-.cart-link{font-size:13.5px;display:flex;align-items:center;gap:6px;letter-spacing:.02em}
-.cart-count{
-  min-width:20px;height:20px;border-radius:50%;background:var(--green);color:var(--ivory);
-  font-size:11px;display:none;align-items:center;justify-content:center;padding:0 4px;
-}
-.menu-btn{
-  width:42px;height:42px;border:1px solid var(--line);background:transparent;
-  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
-  border-radius:2px;cursor:pointer;padding:0;
-}
-.menu-btn span{display:block;width:18px;height:1.5px;background:var(--green);transition:transform .25s}
-.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
-.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
-.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
-
-.mmenu{
-  position:fixed;inset:0;z-index:60;background:var(--ivory);
-  padding:22px;display:flex;flex-direction:column;
-}
-.mmenu[hidden]{display:none}
-.mmenu-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
-.mmenu-close{
-  background:transparent;border:1px solid var(--line);width:42px;height:42px;border-radius:2px;
-  font-size:22px;line-height:1;cursor:pointer;
-}
-.mmenu nav{display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line)}
-.mmenu nav a{
-  font-family:var(--serif);font-size:1.65rem;padding:16px 2px;border-bottom:1px solid var(--line);
-}
-.mmenu-note{margin-top:auto;font-size:12.5px;color:var(--muted);line-height:1.9;padding-top:24px}
-
-/* ===== الهيرو ===== */
-.hero-media{position:relative;overflow:hidden;background:var(--ivory-2)}
-.hero-media img{width:100%;height:60vh;min-height:380px;max-height:620px;object-fit:cover}
-.hero-copy{padding:38px 22px 4px;max-width:1160px;margin:0 auto}
-.hero-copy .h-display{margin-top:2px}
-.hero-copy .lede{max-width:36ch}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-
+/* ---------- أزرار ---------- */
 .btn{
+  font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:800;font-size:16px;line-height:1;
+  background:var(--coral);color:#fff;padding:15px 24px;border-radius:999px;
+  border:2.5px solid var(--ink);box-shadow:5px 5px 0 var(--ink);
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:16px 26px;font-size:14px;font-weight:600;letter-spacing:.01em;
-  border:1px solid var(--green);background:var(--green);color:var(--ivory);
-  border-radius:2px;cursor:pointer;transition:background .2s,color .2s,opacity .2s;
+  transition:transform .15s var(--ease),box-shadow .15s var(--ease);
 }
-.btn:hover{opacity:.9}
-.btn.ghost{background:transparent;color:var(--green)}
-.btn.ghost:hover{background:rgba(27,59,50,.05);opacity:1}
-.btn.block{width:100%}
-.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.btn.purple{background:var(--purple)}
+.btn.dark{background:var(--ink);color:var(--cream)}
+.btn.ghost{background:#fff;color:var(--ink)}
+.btn.sm{font-size:14px;padding:11px 18px;box-shadow:3px 3px 0 var(--ink)}
+.btn.block{display:flex;width:100%}
 
-/* ===== شريط المناسبات ===== */
-.strip{
-  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  margin-top:44px;
+/* ---------- الهيدر ---------- */
+.hdr{position:sticky;top:0;z-index:60;background:rgba(255,247,236,.94);backdrop-filter:blur(10px);border-bottom:2.5px solid var(--ink)}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:10px;height:64px}
+.brand{display:flex;align-items:center;gap:7px;font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:800;font-size:25px}
+.brand i{width:10px;height:10px;background:var(--coral);border-radius:50%;display:block;margin-top:9px}
+.hdr-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{
+  width:42px;height:42px;border-radius:14px;background:#fff;border:2px solid var(--ink);
+  display:grid;place-items:center;position:relative;transition:transform .15s var(--ease)
 }
-.strip-inner{
-  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
-  gap:8px 24px;padding:16px 0;
+.icon-btn:active{transform:translate(2px,2px)}
+.cart-btn svg{width:20px;height:20px}
+.badge{
+  position:absolute;top:-8px;left:-8px;min-width:21px;height:21px;padding:0 5px;
+  background:var(--coral);color:#fff;border:2px solid var(--ink);border-radius:999px;
+  font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:800;font-size:11px;line-height:17px;
+  display:none;place-items:center;
 }
-.strip-break{flex-basis:100%;height:0}
+.badge.on{display:grid}
+.badge.pop{animation:badgePop .42s var(--ease)}
+@keyframes badgePop{0%{transform:scale(.5)}55%{transform:scale(1.25)}100%{transform:scale(1)}}
+.menu-btn span{display:block;width:18px;height:2.5px;background:var(--ink);border-radius:2px;margin:3.5px 0;transition:transform .25s var(--ease),opacity .2s}
+
+/* منيو الموبايل */
+.menu{
+  position:fixed;inset:0;z-index:90;background:var(--cream);
+  transform:translateY(-102%);transition:transform .38s var(--ease);
+  display:flex;flex-direction:column;padding:18px;
+}
+.menu.on{transform:none}
+.menu-top{display:flex;align-items:center;justify-content:space-between;height:64px}
+.menu-links{display:flex;flex-direction:column;gap:6px;margin-top:18px}
+.menu-links a{
+  font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:800;font-size:26px;padding:12px 4px;
+  border-bottom:2px solid var(--line);display:flex;align-items:center;justify-content:space-between;
+}
+.menu-links a em{font-family:'Cairo',sans-serif;font-style:normal;font-size:12px;font-weight:600;color:var(--purple)}
+.menu-foot{margin-top:auto;padding-top:20px}
+
+/* ---------- هيرو ---------- */
+.hero{position:relative;padding:var(--sp-3) 0 0}
+.hero .blob{position:absolute;pointer-events:none;z-index:0}
+.blob-1{width:250px;height:230px;background:var(--purple);opacity:.12;top:10px;right:-70px;border-radius:58% 42% 46% 54%/52% 48% 52% 48%}
+.blob-2{width:170px;height:160px;background:var(--coral);opacity:.15;top:290px;left:-56px;border-radius:44% 56% 62% 38%/48% 42% 58% 52%}
+.hero h1{position:relative;z-index:1;font-size:46px;margin-top:4px}
+.hero h1 .hl{position:relative;display:inline-block;color:var(--purple)}
+.hero h1 .hl::after{content:"";position:absolute;right:-2px;left:-2px;bottom:4px;height:14px;background:var(--yellow);border-radius:3px;transform:rotate(-1deg);z-index:-1}
+.hero .lead{position:relative;z-index:1;font-size:15px;line-height:1.8;margin-top:14px;max-width:var(--measure);color:#3B2C57}
+.hero-cta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px;position:relative;z-index:1}
+.chip{font-size:12px;font-weight:700;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:7px 12px;transform:rotate(-3deg)}
+.hero-art{position:relative;margin-top:26px;z-index:1}
+.hero-art .frame{
+  width:100%;aspect-ratio:1/1.02;overflow:hidden;border:3px solid var(--ink);
+  border-radius:46% 54% 40% 60%/55% 45% 55% 45%;box-shadow:8px 8px 0 var(--purple);background:var(--purple-2);
+}
+.hero-art img{width:100%;height:100%;object-fit:cover}
+.sticker{
+  position:absolute;font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:800;font-size:13.5px;
+  padding:9px 14px;border:2.5px solid var(--ink);border-radius:14px;background:var(--mint);box-shadow:3px 3px 0 var(--ink);
+}
+.st-1{top:10px;right:-6px;transform:rotate(7deg)}
+.st-2{bottom:14px;left:-8px;background:var(--yellow);transform:rotate(-8deg)}
+
+/* شريط متحرك */
+.ticker{background:var(--purple);color:var(--cream);padding:11px 0;overflow:hidden;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);margin-top:var(--sp-3)}
+.ticker-track{display:flex;gap:26px;white-space:nowrap;font-weight:700;font-size:13.5px;animation:slide 24s linear infinite;width:max-content}
+.ticker-track span{display:flex;align-items:center;gap:26px}
+.ticker-track b{color:var(--yellow);font-size:16px}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(50%)}}
+
+/* ---------- أقسام ---------- */
+.section{padding:var(--sp-5) 0 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:20px}
+.sec-head h2{font-size:30px}
+.sec-head .kicker{font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--purple);background:#F0E9FF;border-radius:999px;padding:5px 11px;white-space:nowrap}
+.sec-head p{font-size:13px;color:var(--muted);margin-top:2px}
+.sec-head .more{font-size:13px;font-weight:700;color:var(--purple);border-bottom:2px solid var(--yellow);white-space:nowrap}
+
+/* شريط المناسبات */
+.strip{display:flex;gap:9px;overflow-x:auto;padding:2px 0 12px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.strip::-webkit-scrollbar{display:none}
 .strip a{
-  display:block;white-space:nowrap;font-size:12.5px;text-align:center;
-  padding:3px 0;letter-spacing:.03em;color:var(--green);
-  border-bottom:1px solid transparent;
+  flex:0 0 auto;scroll-snap-align:start;display:flex;align-items:center;gap:7px;
+  background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:10px 16px;
+  font-size:13.5px;font-weight:700;box-shadow:3px 3px 0 var(--ink);
 }
-.strip a:hover{border-color:var(--gold)}
+.strip a.on{background:var(--purple);color:#fff}
+.strip a i{width:9px;height:9px;border-radius:3px;display:block;background:var(--coral)}
+.strip a:nth-child(2) i{background:var(--yellow)}
+.strip a:nth-child(3) i{background:var(--mint)}
+.strip a:nth-child(4) i{background:var(--purple-2)}
+.strip a:nth-child(5) i{background:#7BD389}
 
-/* ===== شبكة البوكسات ===== */
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:30px 16px;margin-top:34px}
-.card{display:block}
-.card-media{position:relative;overflow:hidden;background:var(--ivory-2);aspect-ratio:4/5}
-.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
-.card:hover .card-media img{transform:scale(1.035)}
-.card-body{padding-top:13px}
-.card-title{font-family:var(--serif);font-size:1.13rem;line-height:1.35}
-.card-meta{display:flex;align-items:baseline;gap:8px;margin-top:5px}
-.card-price{font-size:13px;color:var(--gold);font-weight:600;letter-spacing:.02em}
-.card-occ{font-size:11.5px;color:var(--muted)}
-
-/* ===== بنجهزها إزاي ===== */
-.steps{margin-top:34px;display:grid;gap:30px}
-.step{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
-.step-num{font-family:var(--serif);font-size:2.2rem;color:var(--gold);line-height:1}
-.step h3{font-size:1.2rem;margin-bottom:6px}
-.step p{font-size:14.5px;color:var(--muted)}
-
-/* ===== الهدية المكتوبة ===== */
-.written{display:grid;gap:28px}
-.written-media{overflow:hidden;background:var(--ivory-2)}
-.written-media img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.written-body{display:flex;flex-direction:column;justify-content:center}
-.written-quote{
-  font-family:var(--serif);font-size:1.35rem;line-height:1.6;margin-top:18px;
-  border-right:2px solid var(--gold);padding-right:16px;color:var(--green);
+/* شبكة الكروت */
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+.card{
+  background:#fff;border:2.5px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);
+  overflow:hidden;transition:transform .18s var(--ease),box-shadow .18s var(--ease);
 }
-.written-body .btn{margin-top:26px;align-self:flex-start}
+.card:active{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
+.card-media{position:relative;aspect-ratio:4/3;overflow:hidden;border-bottom:2.5px solid var(--ink);background:#F3ECFF}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.card:hover .card-media img{transform:scale(1.02)}
+.card-occ{position:absolute;top:10px;right:10px;background:var(--yellow);border:2px solid var(--ink);border-radius:999px;font-size:11px;font-weight:700;padding:4px 10px}
+.card-body{padding:14px 15px 16px}
+.card-body h3{font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:700;font-size:20px;line-height:1.3}
+.card-body p{font-size:12.5px;color:var(--muted);margin-top:3px}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.price{font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:800;font-size:22px;color:var(--purple);white-space:nowrap}
+.price small{font-family:'Cairo',sans-serif;font-weight:600;font-size:12.5px;color:var(--muted);margin-right:2px}
+.empty{background:#fff;border:2.5px dashed var(--ink);border-radius:18px;padding:26px;text-align:center;font-size:14px}
 
-/* ===== آراء العملاء ===== */
-.quotes{margin-top:30px;display:grid;gap:0}
-.quote{padding:24px 0;border-top:1px solid var(--line)}
-.quote:last-child{border-bottom:1px solid var(--line)}
-.quote p{font-family:var(--serif);font-size:1.12rem;line-height:1.7}
-.quote cite{display:block;margin-top:10px;font-style:normal;font-size:12px;color:var(--muted);letter-spacing:.04em}
+/* فلتر */
+.filters{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scroll-snap-type:x proximity;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{
+  flex:0 0 auto;scroll-snap-align:start;background:#fff;border:2px solid var(--ink);border-radius:999px;
+  padding:9px 15px;font-size:13px;font-weight:700;
+}
+.filters button.on{background:var(--ink);color:var(--cream)}
 
-/* ===== الأسئلة الشائعة ===== */
-.faq{margin-top:26px;border-top:1px solid var(--line)}
-.faq details{border-bottom:1px solid var(--line)}
+/* خطوات */
+.steps{display:grid;gap:14px}
+.step{background:#fff;border:2.5px solid var(--ink);border-radius:20px;padding:18px;box-shadow:5px 5px 0 var(--ink);position:relative}
+.step b{font-family:'Baloo Bhaijaan 2',sans-serif;font-size:34px;line-height:1;color:var(--purple)}
+.step h3{font-family:'Baloo Bhaijaan 2',sans-serif;font-size:19px;margin-top:6px}
+.step p{font-size:13px;color:var(--muted);margin-top:4px}
+
+/* ليه لحظة */
+.why{display:grid;gap:12px}
+.why div{display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:14px}
+.why i{width:30px;height:30px;flex:0 0 30px;border-radius:10px;background:var(--mint);border:2px solid var(--ink);display:grid;place-items:center;font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:800;font-size:14px}
+.why b{font-family:'Baloo Bhaijaan 2',sans-serif;font-size:16px;display:block;line-height:1.4}
+.why span{font-size:12.5px;color:var(--muted)}
+
+/* الأسئلة */
+.faq{display:grid;gap:10px}
+.faq details{background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:0;box-shadow:4px 4px 0 var(--ink);overflow:hidden}
 .faq summary{
-  list-style:none;cursor:pointer;padding:18px 0;display:flex;align-items:center;justify-content:space-between;
-  gap:14px;font-size:15px;font-weight:600;
+  list-style:none;cursor:pointer;padding:15px 16px;font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:700;font-size:16.5px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
 }
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-family:var(--sans);color:var(--gold);font-size:19px;line-height:1;flex:none}
-.faq details[open] summary::after{content:"−"}
-.faq .faq-a{padding:0 0 20px;font-size:14.5px;color:var(--muted);max-width:62ch}
+.faq summary::after{content:"+";font-size:22px;color:var(--purple);line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq .faq-a{padding:0 16px 16px;font-size:13.5px;color:#3B2C57}
 
-/* ===== الفوتر ===== */
-.site-foot{background:var(--green);color:var(--ivory);margin-top:40px;padding:52px 22px 34px}
-.site-foot .wrap{padding:0}
-.foot-brand{font-family:var(--serif);font-size:1.8rem;line-height:1}
-.foot-tag{font-size:11px;letter-spacing:.18em;color:rgba(250,247,242,.6);margin-top:8px}
-.foot-cols{display:grid;gap:30px;margin-top:36px}
-.foot-col h4{font-family:var(--sans);font-size:12px;letter-spacing:.14em;color:rgba(250,247,242,.6);font-weight:600;margin-bottom:12px}
-.foot-col a,.foot-col p{display:block;font-size:14px;color:rgba(250,247,242,.92);margin-bottom:9px}
-.foot-col a:hover{color:#fff}
-.foot-bottom{
-  border-top:1px solid rgba(250,247,242,.16);margin-top:36px;padding-top:20px;
-  display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;
-  font-size:11.5px;color:rgba(250,247,242,.62);letter-spacing:.03em;
-}
+/* ---------- الفوتر ---------- */
+.foot{margin-top:var(--sp-5);background:var(--ink);color:var(--cream);padding:34px 0 30px}
+.foot .brand{color:var(--cream);font-size:24px}
+.foot p{font-size:13px;color:#C9BEE0;margin-top:8px}
+.foot-links{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:16px}
+.foot-links a{font-size:13px;font-weight:600;border-bottom:1px solid rgba(255,247,236,.3)}
+.foot-bottom{margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,247,236,.18);font-size:11.5px;color:#A99DC4;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
-/* ===== صفحة البوكسات ===== */
-.page-head{padding-top:26px}
-.page-head .h-2{margin-top:6px}
-.filters{
-  display:flex;flex-wrap:wrap;gap:9px;margin-top:22px;
-}
-.filters button{
-  flex:none;background:transparent;border:1px solid var(--line);border-radius:2px;
-  padding:10px 16px;font-size:13px;cursor:pointer;white-space:nowrap;color:var(--green);
-  transition:background .2s,color .2s,border-color .2s;
-}
-.filters button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--ivory)}
-.grid-count{margin-top:18px;font-size:12.5px;color:var(--muted)}
-.empty{padding:50px 0;text-align:center;color:var(--muted);font-size:14.5px}
+/* ---------- صفحة البوكسات ---------- */
+.page-head{padding:var(--sp-3) 0 0}
+.page-head h1{font-size:38px}
+.page-head p{font-size:14px;color:var(--muted);margin-top:8px;max-width:var(--measure)}
+.count{font-size:12px;font-weight:700;color:var(--muted);margin:12px 0 14px}
 
-/* ===== صفحة المنتج ===== */
-.crumbs{font-size:12px;color:var(--muted);padding:18px 0 0;display:flex;gap:8px;flex-wrap:wrap}
-.crumbs a{color:var(--muted)}
-.crumbs span{color:var(--gold)}
-.p-gallery{margin-top:16px}
-.p-main{overflow:hidden;background:var(--ivory-2);aspect-ratio:1/1}
-.p-main img{width:100%;height:100%;object-fit:cover}
-.p-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
-.p-thumbs button{padding:0;border:1px solid transparent;background:var(--ivory-2);cursor:pointer;overflow:hidden}
-.p-thumbs button[aria-pressed="true"]{border-color:var(--gold)}
-.p-thumbs img{width:100%;aspect-ratio:1/1;object-fit:cover}
-.p-info{padding-top:26px}
-.p-title{font-size:clamp(1.85rem,7vw,2.8rem);line-height:1.2}
-.p-price{display:block;margin-top:12px;color:var(--green)}
-.p-price b{display:flex;align-items:baseline;gap:9px;font-size:2.45rem;line-height:1.1;font-weight:700;white-space:nowrap;letter-spacing:.02em}
-.p-price b .amt{font-size:2.45rem;line-height:1.1;letter-spacing:.03em}
-.p-price b .cur{font-size:1rem;font-weight:600;color:var(--gold);letter-spacing:0}
-.p-price small{display:block;margin-top:6px;font-size:12px;color:var(--gold);font-weight:600}
-.p-desc{margin-top:14px;font-size:15px;color:var(--muted)}
-.p-rule{border:0;border-top:1px solid var(--line);margin:26px 0}
-.opt{margin-bottom:24px}
-.opt-label{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:11px}
-.opt-label span{font-size:12px;letter-spacing:.1em;color:var(--gold);font-weight:600}
-.opt-label em{font-style:normal;font-size:11.5px;color:var(--muted)}
-.pills{display:flex;flex-wrap:wrap;gap:8px}
+/* ---------- صفحة المنتج ---------- */
+.p-grid{display:grid;gap:20px;padding-top:var(--sp-2)}
+.gallery .main{border:3px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:6px 6px 0 var(--purple);background:#F3ECFF}
+.gallery .main img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.thumbs{display:flex;gap:9px;margin-top:10px}
+.thumbs button{width:64px;height:64px;padding:0;border:2.5px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff}
+.thumbs button.on{box-shadow:0 0 0 3px var(--yellow)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.p-info h1{font-size:31px;line-height:1.15}
+.p-tag{font-size:13.5px;color:var(--muted);margin-top:6px}
+.p-price{display:flex;align-items:baseline;gap:6px;margin-top:14px}
+.p-price b{font-family:'Baloo Bhaijaan 2',sans-serif;font-size:38px;line-height:1;color:var(--purple)}
+.p-price .cur{font-family:'Cairo',sans-serif;font-weight:700;font-size:15px;color:var(--muted)}
+.p-note{font-size:11.5px;color:var(--muted);margin-top:4px}
+.opt{margin-top:18px}
+.opt-label{display:flex;align-items:center;justify-content:space-between;font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:700;font-size:15px;margin-bottom:8px}
+.opt-label em{font-family:'Cairo',sans-serif;font-style:normal;font-weight:600;font-size:12px;color:var(--purple)}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
 .pill input{position:absolute;opacity:0;pointer-events:none}
-.pill{position:relative;display:block}
 .pill span{
-  display:block;border:1px solid var(--line);border-radius:2px;padding:11px 15px;font-size:13.5px;
-  cursor:pointer;transition:background .18s,color .18s,border-color .18s;background:var(--white);
+  display:inline-block;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:9px 14px;
+  font-size:13px;font-weight:700;cursor:pointer;transition:background .15s,color .15s;
 }
-.pill input:checked + span{background:var(--green);border-color:var(--green);color:var(--ivory)}
-.pill input:focus-visible + span{outline:2px solid var(--gold);outline-offset:2px}
-.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:2px;background:var(--white)}
-.qty button{width:44px;height:46px;border:0;background:transparent;font-size:18px;cursor:pointer;color:var(--green)}
-.qty output{min-width:40px;text-align:center;font-size:15px;font-weight:600}
-.add-row{display:flex;gap:10px;align-items:stretch;margin-top:6px}
-.add-row .btn{flex:1}
-.p-notes{margin-top:18px;font-size:12.5px;color:var(--muted);display:grid;gap:4px}
-.p-notes b{color:var(--green);font-weight:600}
+.pill input:checked + span{background:var(--purple);color:#fff}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:12px 14px;margin-top:8px}
+.switch .sw-t{font-size:13.5px;font-weight:700}
+.switch .sw-t small{display:block;font-size:11.5px;font-weight:600;color:var(--muted)}
+.toggle{width:48px;height:28px;border-radius:999px;background:#E3DAF5;border:2px solid var(--ink);position:relative;flex:0 0 48px;transition:background .2s}
+.toggle::after{content:"";position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--ink);transition:transform .2s var(--ease)}
+.toggle.on{background:var(--mint)}
+.toggle.on::after{transform:translateX(-20px)}
+.qty{display:inline-flex;align-items:center;border:2.5px solid var(--ink);border-radius:999px;overflow:hidden;background:#fff}
+.qty button{width:40px;height:40px;background:#fff;border:0;font-family:'Baloo Bhaijaan 2',sans-serif;font-size:20px;font-weight:800}
+.qty span{min-width:34px;text-align:center;font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:800}
+.p-buy{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.p-buy .btn{flex:1;min-width:170px}
+.p-meta{margin-top:18px;display:grid;gap:8px;font-size:12.5px;color:var(--muted)}
+.p-meta div{display:flex;gap:8px}
+.p-meta b{color:var(--ink)}
+.inside{margin-top:22px;background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:16px}
+.inside h3{font-family:'Baloo Bhaijaan 2',sans-serif;font-size:17px}
+.inside ul{margin:8px 0 0;padding-inline-start:18px;font-size:13px;color:#3B2C57}
+.inside li{margin:3px 0}
+
+/* شريط الشراء */
+.buybar{
+  position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(255,247,236,.97);
+  backdrop-filter:blur(10px);border-top:2.5px solid var(--ink);padding:10px 16px;
+  display:flex;align-items:center;gap:12px;transform:translateY(115%);transition:transform .3s var(--ease);
+}
+.buybar.on{transform:none}
+.buybar .bb-price{font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:800;font-size:18px;line-height:1.1}
+.buybar .bb-price small{display:block;font-family:'Cairo',sans-serif;font-weight:600;font-size:10.5px;color:var(--muted)}
+.buybar .btn{flex:1}
+
+/* ---------- السلة ---------- */
+.cart-grid{display:grid;gap:18px;padding-top:var(--sp-2)}
+.c-item{display:flex;gap:12px;background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:10px;box-shadow:4px 4px 0 var(--ink);margin-bottom:12px}
+.c-item img{width:78px;height:78px;object-fit:cover;border-radius:12px;border:2px solid var(--ink);flex:0 0 78px}
+.c-item .ci-main{flex:1;min-width:0}
+.c-item h3{font-family:'Baloo Bhaijaan 2',sans-serif;font-size:16px;line-height:1.3}
+.c-item .ci-opts{font-size:11.5px;color:var(--muted);margin-top:2px}
+.c-item .ci-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.c-item .ci-price{font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:800;font-size:15px;color:var(--purple);white-space:nowrap}
+.c-item .rm{background:none;border:0;font-size:11.5px;font-weight:700;color:var(--coral);border-bottom:1.5px solid var(--coral);padding:0}
+.qty.sm button{width:32px;height:32px;font-size:17px}
+.qty.sm span{min-width:26px;font-size:14px}
+.sum{background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:16px;box-shadow:5px 5px 0 var(--ink)}
+.sum h3{font-family:'Baloo Bhaijaan 2',sans-serif;font-size:18px;margin-bottom:10px}
+.sum-row{display:flex;align-items:center;justify-content:space-between;font-size:13.5px;padding:6px 0}
+.sum-row b{font-family:'Baloo Bhaijaan 2',sans-serif;font-size:15px}
+.sum-row.total{border-top:2px dashed var(--line);margin-top:8px;padding-top:12px;font-size:15px}
+.sum-row.total b{font-size:22px;color:var(--purple)}
+.form{background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:16px;box-shadow:5px 5px 0 var(--ink)}
+.form h3{font-family:'Baloo Bhaijaan 2',sans-serif;font-size:18px;margin-bottom:12px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12.5px;font-weight:700;margin-bottom:5px}
+.field input,.field select,.field textarea{
+  width:100%;background:var(--cream);border:2px solid var(--ink);border-radius:12px;
+  padding:11px 12px;font-family:'Cairo',sans-serif;font-size:14px;color:var(--ink);
+}
+.field textarea{min-height:76px;resize:vertical}
+.field .hint{font-size:11px;color:var(--muted);margin-top:4px}
+.pay{display:grid;gap:8px}
+.pay label{display:flex;align-items:center;gap:10px;background:var(--cream);border:2px solid var(--ink);border-radius:12px;padding:11px 12px;font-size:13px;font-weight:700;cursor:pointer}
+.pay input{accent-color:var(--purple);width:17px;height:17px}
+.pay small{font-size:11px;font-weight:600;color:var(--muted);display:block}
+.err{background:#FFE9EA;border:2px solid var(--coral);color:#9B1B20;border-radius:12px;padding:10px 12px;font-size:12.5px;margin-bottom:12px;display:none}
+.err.on{display:block}
+
+/* تأكيد الطلب */
+.done{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:22px;box-shadow:7px 7px 0 var(--purple);text-align:center;margin-top:var(--sp-2)}
+.done .ok{width:64px;height:64px;border-radius:50%;background:var(--mint);border:3px solid var(--ink);display:grid;place-items:center;margin:0 auto 12px;font-family:'Baloo Bhaijaan 2',sans-serif;font-size:28px;font-weight:800}
+.done h2{font-size:26px}
+.done .num{font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:800;font-size:20px;color:var(--purple);background:#F0E9FF;border-radius:12px;padding:8px 14px;display:inline-block;margin-top:10px;letter-spacing:.04em}
+.done p{font-size:13px;color:var(--muted);margin-top:10px}
+.done .btn{margin-top:16px}
+.done-lines{text-align:right;margin-top:16px;border-top:2px dashed var(--line);padding-top:12px}
+
+/* تتبع الطلب */
+.track-box{background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:16px;box-shadow:5px 5px 0 var(--ink);margin-top:var(--sp-2)}
+.tl{margin-top:16px;display:grid;gap:0}
+.tl-item{display:flex;gap:12px;padding-bottom:16px;position:relative}
+.tl-item::before{content:"";position:absolute;top:22px;right:11px;bottom:-4px;width:2px;background:var(--line)}
+.tl-item:last-child::before{display:none}
+.tl-dot{width:24px;height:24px;flex:0 0 24px;border-radius:50%;border:2.5px solid var(--ink);background:#fff;display:grid;place-items:center;font-size:11px;font-weight:800;z-index:1}
+.tl-item.on .tl-dot{background:var(--mint)}
+.tl-item b{font-family:'Baloo Bhaijaan 2',sans-serif;font-size:15px;display:block;line-height:1.5}
+.tl-item span{font-size:12px;color:var(--muted)}
+
+/* توست */
 .toast{
-  position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:70;
-  background:var(--green);color:var(--ivory);padding:13px 20px;border-radius:2px;font-size:13.5px;
-  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100% - 44px);
+  position:fixed;bottom:92px;left:50%;transform:translate(-50%,12px);z-index:95;
+  background:var(--ink);color:var(--cream);border:2.5px solid var(--ink);
+  padding:11px 18px;border-radius:999px;font-size:13px;font-weight:700;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100% - 40px);text-align:center;
 }
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
-/* شريط الشراء — بيظهر بس لما الزرار الأصلي يخرج من الشاشة */
-.buybar{
-  position:fixed;inset-inline:0;bottom:0;z-index:50;
-  background:rgba(250,247,242,.97);border-top:1px solid var(--line);
-  padding:12px 18px calc(12px + env(safe-area-inset-bottom));
-  display:flex;align-items:center;gap:14px;
-  transform:translateY(115%);transition:transform .3s ease;
-  pointer-events:none;visibility:hidden;
-}
-.buybar.on{transform:none;pointer-events:auto;visibility:visible}
-.buybar-info{flex:1;min-width:0}
-.buybar-name{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.buybar-price{font-size:15px;font-weight:600}
-.buybar .btn{padding:13px 20px;font-size:13px;white-space:nowrap}
-/* مساحة محجوزة تحت الفوتر في صفحات المنتج عشان شريط الشراء ما يغطيش أي كلام */
-body.has-buybar .site-foot{padding-bottom:calc(34px + 104px)}
-body.is-confirm .page-head{display:none}
+/* ظهور عند السكرول */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.rv.in{opacity:1;transform:none}
 
-/* ===== السلة ===== */
-.cart-list{margin-top:26px;border-top:1px solid var(--line)}
-.cart-item{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
-.cart-item img{width:76px;aspect-ratio:1/1;object-fit:cover;background:var(--ivory-2)}
-.ci-title{font-family:var(--serif);font-size:1.08rem;line-height:1.35}
-.ci-opts{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.7}
-.ci-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
-.ci-price{font-size:14px;font-weight:600}
-.ci-remove{background:transparent;border:0;font-size:12px;color:var(--muted);cursor:pointer;text-decoration:underline;padding:0}
-.qty.sm button{width:36px;height:36px;font-size:16px}
-.qty.sm output{min-width:30px;font-size:13.5px}
-.summary{margin-top:26px;background:var(--white);border:1px solid var(--line-2);padding:22px}
-.sum-row{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:7px 0;color:var(--muted)}
-.sum-row.total{border-top:1px solid var(--line);margin-top:10px;padding-top:16px;font-size:1.1rem;color:var(--green);font-weight:700}
-.form{margin-top:14px;display:grid;gap:16px}
-.field{display:grid;gap:7px}
-.field label{font-size:12.5px;font-weight:600;letter-spacing:.02em}
-.field .hint{font-size:11.5px;color:var(--muted);font-weight:400}
-.field input,.field select,.field textarea{
-  width:100%;background:var(--white);border:1px solid var(--line);border-radius:2px;
-  padding:13px 14px;font-size:15px;outline:none;transition:border-color .18s;
-}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green)}
-.field textarea{min-height:92px;resize:vertical;line-height:1.7}
-.field.bad input,.field.bad select,.field.bad textarea{border-color:#A5402F}
-.err{font-size:11.5px;color:#A5402F;display:none}
-.field.bad .err{display:block}
-.pay{display:grid;gap:9px}
-.pay label{
-  display:flex;align-items:center;gap:12px;background:var(--white);border:1px solid var(--line);
-  border-radius:2px;padding:14px;cursor:pointer;font-size:14px;
-}
-.pay input{accent-color:var(--green);width:17px;height:17px;flex:none}
-.pay label:has(input:checked){border-color:var(--green);background:rgba(27,59,50,.04)}
-.pay .pay-note{display:block;font-size:11.5px;color:var(--muted)}
-.cart-note{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.9}
-.confirm{display:none;padding:56px 0 70px;text-align:center}
-.confirm.on{display:block}
-.confirm-mark{
-  width:64px;height:64px;border:1px solid var(--gold);border-radius:50%;margin:0 auto 22px;
-  display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:26px;
-}
-.confirm h2{font-size:clamp(1.8rem,7vw,2.6rem)}
-.order-no{
-  display:inline-block;margin-top:18px;border:1px dashed var(--gold);padding:9px 18px;
-  font-size:14px;letter-spacing:.06em;
-}
-.confirm p{color:var(--muted);font-size:14.5px;margin-top:16px;max-width:40ch;margin-inline:auto}
-.confirm .btn{margin-top:26px}
+/* فتات الخبز */
+.crumbs{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--muted);padding-top:14px;flex-wrap:wrap}
+.crumbs a{border-bottom:1px solid var(--line)}
+.crumbs span{color:var(--purple);font-weight:700}
 
-/* ===== عن لحظة ===== */
-.about-media img{width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--ivory-2)}
-.values{margin-top:34px;display:grid;gap:26px}
-.value{border-top:1px solid var(--line);padding-top:20px}
-.value h3{font-size:1.2rem;margin-bottom:7px}
-.value p{font-size:14.5px;color:var(--muted)}
-
-/* ===== استجابة ===== */
-@media (min-width:720px){
-  .site-head{padding:26px 22px}
-  .nav{display:flex}
+/* ---------- ديسكتوب ---------- */
+@media (min-width:560px){
+  .grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr 1fr}
+  .why{grid-template-columns:1fr 1fr}
+  .faq{grid-template-columns:1fr 1fr}
+  .hero h1{font-size:54px}
+}
+@media (min-width:860px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+  .hero h1{font-size:60px}
+  .hero-art{margin-top:0}
+  .p-grid{grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+  .gallery{position:sticky;top:86px}
+  .cart-grid{grid-template-columns:1.15fr .85fr;align-items:start}
+  .cart-side{position:sticky;top:86px}
+  .p-info h1{font-size:36px}
+  .menu{display:none}
   .menu-btn{display:none}
-  .hero-media img{height:72vh;max-height:720px}
-  .hero-copy{padding:52px 22px 0}
-  .grid{grid-template-columns:repeat(3,1fr);gap:44px 26px}
-  .card-title{font-size:1.22rem}
-  .steps{grid-template-columns:repeat(3,1fr);gap:34px}
-  .step{grid-template-columns:1fr;gap:10px}
-  .step-num{font-size:2.6rem}
-  .written{grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-  .written-media img{aspect-ratio:4/5}
-  .quotes{grid-template-columns:repeat(3,1fr);gap:0 34px}
-  .quote{border-bottom:1px solid var(--line)}
-  .foot-cols{grid-template-columns:1.4fr 1fr 1fr;gap:44px}
-  .section{padding:92px 0}
-  .section.tight{padding:64px 0}
-  .p-gallery{margin-top:8px}
-  .product-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:start}
-  .p-info{padding-top:6px}
-  .cart-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
-  .values{grid-template-columns:repeat(3,1fr);gap:34px}
-  .about-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
-  .strip-inner{gap:8px 34px}
-  .strip-break{display:none}
-  .filters{justify-content:center;flex-wrap:wrap;overflow:visible;margin:0;padding:26px 0 0}
+  .hdr-links{display:flex;gap:22px;align-items:center;font-size:14px;font-weight:700}
+  .hdr-links a{padding:4px 0;border-bottom:2px solid transparent;transition:border-color .2s}
+  .hdr-links a:hover{border-color:var(--yellow)}
 }
-@media (min-width:1000px){
-  .h-display{font-size:5.1rem}
-  .lede{font-size:16.5px}
+@media (max-width:859px){
+  .hdr-links{display:none}
 }
 @media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
   *{animation:none!important;transition:none!important}
-}
-
-/* ===== تخطيط السلة ===== */
-.cart-list-wrap{min-width:0}
-.form-wrap{margin-top:38px}
-.form-wrap h2{font-family:var(--serif)}
-.summary h2{font-size:1.1rem}
-@media (min-width:720px){
-  .cart-layout{display:grid;grid-template-columns:1.12fr .88fr;gap:0 56px;align-items:start}
-  .cart-list-wrap{grid-column:1;grid-row:1}
-  .summary{grid-column:2;grid-row:1 / span 2;position:sticky;top:20px;margin-top:26px}
-  .form-wrap{grid-column:1;grid-row:2;margin-top:44px}
-}
-
-/* ================= تظبيط ٢٨/١٢: إيقاع مسافات + سلّم خطوط + تفاعلية هادية ================= */
-:root{
-  --sp-2:16px;--sp-3:24px;--sp-4:34px;--sp-5:48px;--sp-6:72px;
-  --measure:62ch;
-  --ease:cubic-bezier(.22,.61,.36,1);
-}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-
-/* سلّم الخطوط */
-.h-2{font-size:clamp(1.7rem,6vw,2.75rem);line-height:1.18;text-wrap:balance}
-.h-3{font-size:clamp(1.2rem,4vw,1.55rem);line-height:1.3}
-.lede{font-size:15.5px;line-height:1.85;max-width:var(--measure)}
-.p-desc,.faq .faq-a,.step p,.value p,.quote p,.written-body p{max-width:var(--measure)}
-p,li{text-wrap:pretty}
-
-/* إيقاع الأقسام */
-.section{padding:var(--sp-6) 0}
-.section.tight{padding:var(--sp-5) 0}
-@media (min-width:720px){.section{padding:104px 0}.section.tight{padding:72px 0}}
-.section .lede{margin-top:var(--sp-2)}
-.section .grid,.section .steps,.section .quotes,.section .faq{margin-top:var(--sp-5)}
-.hero-copy{padding:38px 22px 0}
-.hero-copy .lede{margin-top:var(--sp-2)}
-.hero-actions{margin-top:var(--sp-4)}
-
-/* كروت أنفس */
-.card-body{padding-top:14px}
-.card-meta{margin-top:6px;gap:10px}
-.card-media img{transition:transform .8s var(--ease)}
-.card:hover .card-media img{transform:scale(1.02)}
-
-/* لينكات النافبار: خط بيتحرك */
-.nav a{position:relative;border-bottom:0;padding:6px 0}
-.nav a::after{
-  content:"";position:absolute;inset-inline:0;bottom:-2px;height:1px;background:var(--gold);
-  transform:scaleX(0);transform-origin:100% 50%;transition:transform .32s var(--ease);
-}
-.nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1)}
-
-/* شريط المناسبات: سحب أفقي بـ snap */
-.strip{margin-top:var(--sp-5);border:0}
-.strip .wrap{padding:0}
-.strip-inner{
-  display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;
-  gap:9px;padding:2px 22px 12px;overflow-x:auto;scroll-padding-inline:22px;
-  scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;
-}
-.strip-inner::-webkit-scrollbar{display:none}
-.strip-break{display:none}
-.strip a{
-  flex:none;scroll-snap-align:start;white-space:nowrap;font-size:12.5px;letter-spacing:.02em;
-  padding:10px 16px;border:1px solid var(--line);border-radius:2px;background:var(--white);
-  transition:border-color .2s,color .2s;
-}
-.strip a:hover{border-color:var(--gold);color:var(--gold)}
-@media (min-width:720px){
-  .strip-inner{flex-wrap:wrap;justify-content:center;overflow:visible;padding:0}
-}
-
-/* فلتر البوكسات: سحب أفقي على الموبايل */
-.filters{
-  display:flex;flex-wrap:nowrap;gap:8px;margin-top:22px;overflow-x:auto;
-  scroll-snap-type:x proximity;padding-bottom:8px;scrollbar-width:none;
-}
-.filters::-webkit-scrollbar{display:none}
-.filters button{scroll-snap-align:start}
-@media (min-width:720px){.filters{flex-wrap:wrap;overflow:visible;justify-content:center;padding:26px 0 0;margin:0}}
-
-/* معلومات سريعة */
-.quick{
-  display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);
-  border:1px solid var(--line);margin-top:var(--sp-4);
-}
-.quick > div{background:var(--ivory);padding:18px 15px}
-.quick .q-k{font-size:10.5px;letter-spacing:.14em;color:var(--gold);font-weight:600}
-.quick .q-v{font-size:13.5px;line-height:1.65;margin-top:6px}
-@media (min-width:720px){.quick{grid-template-columns:repeat(4,1fr)}}
-
-/* ظهور هادي عند السكرول */
-.reveal{opacity:0;transform:translateY(12px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
-
-/* صورة البارالاكس */
-.par{overflow:hidden}
-.par img{will-change:transform}
-
-/* بادج السلة: نبضة عند الإضافة */
-@keyframes badgePop{0%{transform:scale(.55)}55%{transform:scale(1.18)}100%{transform:scale(1)}}
-.cart-count.pop{animation:badgePop .45s var(--ease)}
-
-/* صفحة المنتج على الديسكتوب: الصورة ثابتة والنص بينزل */
-@media (min-width:720px){
-  .p-gallery{position:sticky;top:24px;align-self:start}
+  .rv{opacity:1;transform:none}
 }

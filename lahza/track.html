@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تتبع طلبك — لحظة</title>
+<meta name="description" content="اكتب رقم الطلب وشوف حالته وتفاصيله.">
+<link rel="icon" href="assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=20261228v1">
+</head>
+<body data-page="track">
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="index.html">لحظة <i></i></a>
+    <nav class="hdr-links">
+      <a href="boxes.html">البوكسات</a>
+      <a href="index.html#occasions">المناسبات</a>
+      <a href="index.html#how">بنجهزها إزاي</a>
+      <a href="track.html">تتبع طلبك</a>
+      <a href="about.html">عننا</a>
+    </nav>
+    <div class="hdr-actions">
+      <a class="icon-btn cart-btn" href="cart.html" aria-label="السلة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 7h12l-1.2 12H7.2L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg>
+        <span class="badge"></span>
+      </a>
+      <button class="icon-btn menu-btn" aria-label="المنيو" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu">
+  <div class="menu-top">
+    <a class="brand" href="index.html">لحظة <i></i></a>
+    <button class="icon-btn js-close" aria-label="اقفل">✕</button>
+  </div>
+  <nav class="menu-links">
+    <a href="boxes.html">البوكسات <em>٧ بوكسات</em></a>
+    <a href="index.html#occasions">المناسبات <em>اختار مناسبتك</em></a>
+    <a href="index.html#how">بنجهزها إزاي <em>٣ خطوات</em></a>
+    <a href="track.html">تتبع طلبك <em>برقم الطلب</em></a>
+    <a href="about.html">عننا وتواصل <em>كلّمنا</em></a>
+    <a href="cart.html">السلة <em>راجع طلبك</em></a>
+  </nav>
+  <div class="menu-foot">
+    <a class="btn block" href="https://wa.me/201285877968" target="_blank" rel="noopener">كلّمنا على واتساب</a>
+  </div>
+</div>
+
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumbs"><a href="index.html">الرئيسية</a> · <span>تتبع طلبك</span></div>
+      <h1 class="display">تتبع طلبك</h1>
+      <p>اكتب رقم الطلب اللي ظهرلك بعد ما أكدت (زي LHZ-1234).</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <form id="trackForm" class="track-box">
+      <div class="field" style="margin-bottom:10px">
+        <label for="tNo">رقم الطلب</label>
+        <input id="tNo" placeholder="LHZ-1234" autocapitalize="characters" autocomplete="off">
+      </div>
+      <button class="btn block" type="submit">شوف الطلب</button>
+      <p class="hint" style="margin-top:10px">الطلب بيتسجل على الجهاز اللي اتعمل منه. لو بعتّه من موبايل تاني، كلّمنا على واتساب برقم الطلب.</p>
+    </form>
+    <div id="trackOut"></div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="brand">لحظة <i></i></div>
+    <p>بوكسات هدايا بتتجهز بإيدينا: شوكولاتة، ورد، عطور، وكروت بخط اليد. توصيل لكل محافظات مصر.</p>
+    <div class="foot-links">
+      <a href="boxes.html">البوكسات</a>
+      <a href="index.html#how">بنجهزها إزاي</a>
+      <a href="track.html">تتبع طلبك</a>
+      <a href="about.html">عننا وتواصل</a>
+    </div>
+    <p style="margin-top:14px">واتساب: <a href="https://wa.me/201285877968" target="_blank" rel="noopener" style="border-bottom:1px solid rgba(255,247,236,.4)">0128 587 7968</a> · الدفع: إنستاباي، فودافون كاش، أو عند الاستلام</p>
+    <div class="foot-bottom"><span>لحظة — هدايا بتحكي</span><span>توصيل لكل محافظات مصر</span></div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js?v=20261228v1"></script>
+<script src="assets/js/app.js?v=20261228v1"></script>
+</body>
+</html>
