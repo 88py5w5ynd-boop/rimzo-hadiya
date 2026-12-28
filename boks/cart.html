@@ -77,10 +77,10 @@
       <ul class="c-list" data-cart-list></ul>
       <div class="totals">
         <div class="tot-row"><span>عدد البوكسات</span><span data-count>0</span></div>
-        <div class="tot-row"><span>التوصيل</span><span>بيتحدد على واتساب</span></div>
+        <div class="tot-row"><span>التوصيل</span><b data-ship>اختار المحافظة</b></div>
         <div class="tot-row big"><span>الإجمالي</span><b data-total>0 ج.م</b></div>
       </div>
-      <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5h11v9h-11z"/><path d="M13.5 10h3.6l3.4 3.2v2.3h-7z"/><circle cx="6.5" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><span>التوصيل بيتحسب حسب المنطقة، وبيتقالك على واتساب قبل ما نجهّز.</span></p>
+      <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5h11v9h-11z"/><path d="M13.5 10h3.6l3.4 3.2v2.3h-7z"/><circle cx="6.5" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><span>التوصيل لكل محافظات مصر، وبيتحسب على المحافظة اللي تختارها.</span></p>
     </section>
 
     <section class="form">
@@ -88,21 +88,54 @@
       <form data-order novalidate>
         <div class="field">
           <label for="f-name">اسمك</label>
-          <input id="f-name" name="name" type="text" placeholder="اكتب اسمك" autocomplete="name" required>
+          <input id="f-name" name="name" type="text" placeholder="الاسم" autocomplete="name" required>
         </div>
         <div class="two">
           <div class="field">
             <label for="f-phone">رقم الموبايل</label>
-            <input id="f-phone" name="phone" type="tel" inputmode="numeric" placeholder="01000000000" autocomplete="tel" required>
+            <input id="f-phone" name="phone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" autocomplete="tel" required>
           </div>
           <div class="field">
-            <label for="f-area">المنطقة</label>
-            <input id="f-area" name="area" type="text" placeholder="مثال: سموحة" required>
+            <label for="f-gov">المحافظة</label>
+            <select id="f-gov" name="gov" required>
+              <option value="">اختار المحافظة</option>
+              <option value="القاهرة" data-fee="65">القاهرة — 65 ج.م</option>
+              <option value="الجيزة" data-fee="65">الجيزة — 65 ج.م</option>
+              <option value="الإسكندرية" data-fee="55">الإسكندرية — 55 ج.م</option>
+              <option value="القليوبية" data-fee="65">القليوبية — 65 ج.م</option>
+              <option value="الدقهلية" data-fee="70">الدقهلية — 70 ج.م</option>
+              <option value="الشرقية" data-fee="70">الشرقية — 70 ج.م</option>
+              <option value="الغربية" data-fee="70">الغربية — 70 ج.م</option>
+              <option value="المنوفية" data-fee="70">المنوفية — 70 ج.م</option>
+              <option value="البحيرة" data-fee="70">البحيرة — 70 ج.م</option>
+              <option value="كفر الشيخ" data-fee="75">كفر الشيخ — 75 ج.م</option>
+              <option value="دمياط" data-fee="75">دمياط — 75 ج.م</option>
+              <option value="بورسعيد" data-fee="75">بورسعيد — 75 ج.م</option>
+              <option value="الإسماعيلية" data-fee="75">الإسماعيلية — 75 ج.م</option>
+              <option value="السويس" data-fee="75">السويس — 75 ج.م</option>
+              <option value="الفيوم" data-fee="80">الفيوم — 80 ج.م</option>
+              <option value="بني سويف" data-fee="80">بني سويف — 80 ج.م</option>
+              <option value="المنيا" data-fee="85">المنيا — 85 ج.م</option>
+              <option value="أسيوط" data-fee="85">أسيوط — 85 ج.م</option>
+              <option value="سوهاج" data-fee="85">سوهاج — 85 ج.م</option>
+              <option value="قنا" data-fee="90">قنا — 90 ج.م</option>
+              <option value="الأقصر" data-fee="90">الأقصر — 90 ج.م</option>
+              <option value="أسوان" data-fee="95">أسوان — 95 ج.م</option>
+              <option value="البحر الأحمر" data-fee="95">البحر الأحمر — 95 ج.م</option>
+              <option value="الوادي الجديد" data-fee="95">الوادي الجديد — 95 ج.م</option>
+              <option value="مطروح" data-fee="90">مطروح — 90 ج.م</option>
+              <option value="شمال سيناء" data-fee="95">شمال سيناء — 95 ج.م</option>
+              <option value="جنوب سيناء" data-fee="95">جنوب سيناء — 95 ج.م</option>
+            </select>
           </div>
         </div>
         <div class="field">
+          <label for="f-area">المنطقة أو الحي (اختياري)</label>
+          <input id="f-area" name="area" type="text" placeholder="اكتب المنطقة أو الحي">
+        </div>
+        <div class="field">
           <label for="f-addr">العنوان بالتفصيل</label>
-          <input id="f-addr" name="addr" type="text" placeholder="الشارع والعمارة والدور" autocomplete="street-address" required>
+          <input id="f-addr" name="addr" type="text" placeholder="العنوان بالتفصيل" autocomplete="street-address" required>
         </div>
         <div class="field">
           <label for="f-note">ملاحظات (اختياري)</label>
@@ -125,7 +158,7 @@
   <div class="wrap foot-in">
     <div>
       <b>بوكس</b>
-      <p>بوكسات هدايا بتتجهز في إسكندرية، وممكن تظبطها على مزاجك.</p>
+      <p>بوكسات هدايا بتتجهز بإيدينا، والتوصيل لكل محافظات مصر.</p>
       <div class="pay-row">
         <span class="pay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 14.5h4"/></svg> إنستاباي</span>
         <span class="pay-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg> فودافون كاش</span>
@@ -140,7 +173,7 @@
       <a href="track.html">تتبع طلبك</a>
       <a href="https://wa.me/201285877968">كلّمنا على واتساب</a>
     </div>
-    <div class="copy">بوكس — إسكندرية · الطلب بيتأكد على واتساب قبل التجهيز</div>
+    <div class="copy">بوكس — توصيل لكل مصر · الطلب بيتأكد على واتساب قبل التجهيز</div>
   </div>
 </footer>
 <div class="toast" data-toast role="status" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 6.5"/></svg><span data-toast-text>اتضاف للسلة</span></div>

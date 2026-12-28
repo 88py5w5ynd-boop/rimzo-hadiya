@@ -320,11 +320,14 @@
       lines.push('• ' + it.name + (it.detail ? ' (' + it.detail + ')' : '') + ' × ' + (it.qty || 1) + ' = ' + money(it.price * (it.qty || 1)));
     });
     lines.push('');
+    lines.push('البوكسات: ' + money(o.subtotal != null ? o.subtotal : o.total));
+    if (o.ship) lines.push('التوصيل: ' + money(o.ship));
     lines.push('الإجمالي: ' + money(o.total));
     lines.push('الدفع: ' + payLabel(o.pay));
     lines.push('الاسم: ' + o.name);
     lines.push('الموبايل: ' + o.phone);
-    lines.push('المنطقة: ' + o.area);
+    lines.push('المحافظة: ' + (o.gov || ''));
+    if (o.area) lines.push('المنطقة: ' + o.area);
     lines.push('العنوان: ' + o.addr);
     if (o.note) lines.push('ملاحظات: ' + o.note);
     lines.push('رقم الطلب: ' + o.id);
@@ -340,6 +343,14 @@
     var emptyEl = document.querySelector('[data-cart-empty]');
     var fullEl = document.querySelector('[data-cart-full]');
     var totEl = document.querySelector('[data-total]');
+    var shipEl = document.querySelector('[data-ship]');
+    var govEl = document.querySelector('#f-gov');
+    function shipFee() {
+      if (!govEl || !govEl.value) return null;
+      var op = govEl.options[govEl.selectedIndex];
+      var f = parseInt(op.getAttribute('data-fee'), 10);
+      return isNaN(f) ? null : f;
+    }
     var cntEl = document.querySelector('[data-count]');
     var form = document.querySelector('[data-order]');
     var errEl = document.querySelector('[data-err]');
@@ -370,10 +381,14 @@
         if (it.detail) li.querySelector('.c-det').textContent = it.detail;
         listEl.appendChild(li);
       });
-      totEl.textContent = money(total(items));
+      var fee = shipFee();
+      if (shipEl) shipEl.textContent = fee === null ? 'اختار المحافظة' : money(fee);
+      totEl.textContent = money(total(items) + (fee || 0));
       cntEl.textContent = count(items);
       paintCount();
     }
+
+    if (govEl) govEl.addEventListener('change', paint);
 
     listEl.addEventListener('click', function (e) {
       var t = e.target.closest('[data-inc],[data-dec],[data-del]');
@@ -402,6 +417,8 @@
       var name = (form.name.value || '').trim();
       var phone = (form.phone.value || '').replace(/[\s\-()]/g, '');
       var area = (form.area.value || '').trim();
+      var gov = (form.gov.value || '').trim();
+      var fee = shipFee();
       var addr = (form.addr.value || '').trim();
       var note = (form.note.value || '').trim();
       var pay = (form.querySelector('input[name="pay"]:checked') || {}).value || 'instapay';
@@ -409,16 +426,18 @@
       errEl.classList.remove('show');
       if (name.length < 3) return showErr('اكتب اسمك بالكامل');
       if (!/^01[0125][0-9]{8}$/.test(phone)) return showErr('رقم الموبايل لازم يبدأ بـ 01 ويكون 11 رقم');
-      if (area.length < 2) return showErr('اكتب المنطقة');
+      if (!gov) return showErr('اختار المحافظة عشان نحسب التوصيل');
       if (addr.length < 8) return showErr('اكتب العنوان بالتفصيل (الشارع والعمارة)');
 
       var order = {
         id: 'BKS-' + (1000 + Math.floor(Math.random() * 9000)),
         at: Date.now(),
         items: items,
-        total: total(items),
+        total: total(items) + (fee || 0),
+        ship: fee || 0,
+        subtotal: total(items),
         pay: pay,
-        name: name, phone: phone, area: area, addr: addr, note: note
+        name: name, phone: phone, gov: gov, area: area, addr: addr, note: note
       };
       var orders = readOrders();
       orders.unshift(order);

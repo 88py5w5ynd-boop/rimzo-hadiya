@@ -31,7 +31,9 @@
       rows += '<div class="csum-row"><span>الدفع</span><b>' + B.payLabel(o.pay) + '</b></div>';
       rows += '<div class="csum-row"><span>الاسم</span><b>' + o.name + '</b></div>';
       rows += '<div class="csum-row"><span>الموبايل</span><b>' + o.phone + '</b></div>';
-      rows += '<div class="csum-row"><span>العنوان</span><b>' + o.area + ' — ' + o.addr + '</b></div>';
+      rows += '<div class="csum-row"><span>المحافظة</span><b>' + (o.gov || '') + (o.area ? ' — ' + o.area : '') + '</b></div>';
+      rows += '<div class="csum-row"><span>العنوان</span><b>' + o.addr + '</b></div>';
+      if (o.ship) rows += '<div class="csum-row"><span>التوصيل</span><b>' + B.money(o.ship) + '</b></div>';
       if (o.note) rows += '<div class="csum-row"><span>ملاحظات</span><b>' + o.note + '</b></div>';
       rows += '<div class="csum-row total"><span>الإجمالي</span><b>' + B.money(o.total) + '</b></div>';
       sum.innerHTML = rows;

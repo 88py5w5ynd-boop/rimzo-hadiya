@@ -485,3 +485,6 @@ body.product-page{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
   html{scroll-behavior:auto}
   .rv{opacity:1!important;transform:none!important}
 }
+/* ---------- v4: اختيار المحافظة ---------- */
+.field select{font-family:inherit;font-size:15px;font-weight:700;padding:11px 12px;border:var(--line);border-radius:13px;background:#fff;color:var(--navy);width:100%;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--navy) 50%),linear-gradient(135deg,var(--navy) 50%,transparent 50%);background-position:calc(100% - 18px) 22px,calc(100% - 12px) 22px;background-size:6px 6px,6px 6px;background-repeat:no-repeat}
+.field select:invalid{color:#9AA4BF}
