@@ -46,7 +46,7 @@
   h1{font-size:50px;color:var(--ink);margin-top:4px}
   h1 .u{position:relative;color:var(--clay);display:inline-block}
   h1 .u::after{
-    content:"";position:absolute;right:0;left:0;bottom:4px;height:10px;
+    content:"";position:absolute;right:0;left:0;bottom:0;height:10px;
     background:var(--mustard);border-radius:2px;transform:rotate(-1.2deg);z-index:-1;
   }
   .rule{display:flex;align-items:center;gap:8px;margin:14px 0 0}
@@ -76,14 +76,14 @@
   }
   .arch img{width:100%;aspect-ratio:1/1.05;object-fit:cover;display:block}
   .pin{
-    position:absolute;font-family:'Lalezar',sans-serif;font-size:15px;line-height:1;
+    position:absolute;z-index:4;font-family:'Lalezar',sans-serif;font-size:15px;line-height:1;
     background:var(--mustard);border:2.5px solid var(--ink);padding:8px 12px 9px;
     box-shadow:3px 3px 0 var(--ink);border-radius:4px;
   }
   .pin-1{top:14px;left:-8px;transform:rotate(-6deg)}
   .pin-2{bottom:22px;right:-8px;background:var(--turq);color:var(--paper-2);transform:rotate(5deg)}
 
-  .zigzag{height:16px;margin:24px 0 0;
+  .zigzag{height:16px;margin:30px 0 0;position:relative;z-index:1;
     background:
       linear-gradient(135deg, var(--ink) 25%, transparent 25%) -8px 0/16px 16px,
       linear-gradient(45deg, var(--ink) 25%, transparent 25%) -8px 0/16px 16px;
