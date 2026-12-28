@@ -9,6 +9,7 @@
   /* ---------- أدوات ---------- */
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
+  function toAr(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
   function money(n) { return Math.round(n).toLocaleString('en-US') + ' جنيه'; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
   function read(key, fb) { try { var v = JSON.parse(localStorage.getItem(key)); return v == null ? fb : v; } catch (e) { return fb; } }
@@ -47,7 +48,7 @@
     if (!n) { b.classList.remove('on'); b.textContent = ''; }
     else {
       b.classList.add('on');
-      b.textContent = n;
+      b.textContent = toAr(n);
       if (animate && lastCount !== null && n > lastCount) {
         b.classList.remove('pop');
         void b.offsetWidth;
@@ -141,7 +142,7 @@
       grid.innerHTML = list.length ? list.map(cardHTML).join('') :
         '<p class="empty">مفيش بوكس في المناسبة دي دلوقتي. كلّمنا على واتساب وإحنا نجهزهولك.</p>';
       var c = $('#boxesCount');
-      if (c) c.textContent = list.length + ' بوكس';
+      if (c) c.textContent = toAr(list.length) + ' بوكس';
       $$('.filters button').forEach(function (b) { b.classList.toggle('on', b.dataset.occ === current); });
       $$('.rv', grid).forEach(function (el, i) {
         el.style.transitionDelay = Math.min(i, 5) * 55 + 'ms';
@@ -193,7 +194,7 @@
           '<label for="pMsg">تكتب إيه على الكارت؟</label>' +
           '<textarea id="pMsg" maxlength="180" placeholder="اكتب رسالتك هنا"></textarea></div>' +
         '<div class="opt"><div class="opt-label"><span>الكمية</span></div>' +
-          '<div class="qty"><button id="qMinus" aria-label="أقل">−</button><span id="qNum">1</span><button id="qPlus" aria-label="أكتر">+</button></div></div>' +
+          '<div class="qty"><button id="qMinus" aria-label="أقل">−</button><span id="qNum">١</span><button id="qPlus" aria-label="أكتر">+</button></div></div>' +
         '<div class="p-buy"><button class="btn" id="pAdd">ضيف للسلة</button>' +
           '<a class="btn ghost" href="boxes.html">شوف بوكسات تانية</a></div>' +
         '<div class="p-meta"><div><b>التوصيل:</b> لكل محافظات مصر، بيتحسب في السلة</div>' +
@@ -226,8 +227,8 @@
       state.card = !state.card; tCard.classList.toggle('on', state.card); tCard.setAttribute('aria-pressed', state.card);
       $('#pMsgWrap').style.display = state.card ? 'block' : 'none'; paint();
     });
-    $('#qMinus').addEventListener('click', function () { state.qty = Math.max(1, state.qty - 1); $('#qNum').textContent = state.qty; });
-    $('#qPlus').addEventListener('click', function () { state.qty = Math.min(20, state.qty + 1); $('#qNum').textContent = state.qty; });
+    $('#qMinus').addEventListener('click', function () { state.qty = Math.max(1, state.qty - 1); $('#qNum').textContent = toAr(state.qty); });
+    $('#qPlus').addEventListener('click', function () { state.qty = Math.min(20, state.qty + 1); $('#qNum').textContent = toAr(state.qty); });
     $$('.thumbs button').forEach(function (b) {
       b.addEventListener('click', function () {
         state.img = +b.dataset.i;
@@ -255,16 +256,20 @@
       if (bb) bb.textContent = Math.round(price()).toLocaleString('en-US') + ' جنيه';
       $('#bbAdd').addEventListener('click', function () { add(true); });
       var btn = $('#pAdd');
-      if ('IntersectionObserver' in window) {
-        var io = new IntersectionObserver(function (es) {
-          es.forEach(function (en) {
-            var hide = en.isIntersecting || en.boundingClientRect.top > window.innerHeight;
-            bar.classList.toggle('on', !hide);
-            document.body.classList.toggle('has-bar', !hide);
-          });
-        }, { threshold: 0 });
-        io.observe(btn);
+      var tick2 = false;
+      function syncBar() {
+        if (tick2) return;
+        tick2 = true;
+        requestAnimationFrame(function () {
+          tick2 = false;
+          var show = btn.getBoundingClientRect().bottom < 0;
+          bar.classList.toggle('on', show);
+          document.body.classList.toggle('has-bar', show);
+        });
       }
+      window.addEventListener('scroll', syncBar, { passive: true });
+      window.addEventListener('resize', syncBar);
+      syncBar();
     }
     document.title = p.name + ' — لحظة';
   }
@@ -307,7 +312,7 @@
             '<div class="ci-main"><h3>' + esc(p.name) + '</h3>' +
             '<div class="ci-opts">' + esc(opts) + (it.msg ? ' · «' + esc(it.msg) + '»' : '') + '</div>' +
             '<div class="ci-row"><div class="qty sm"><button data-act="minus" data-i="' + i + '">−</button>' +
-            '<span>' + (it.qty || 1) + '</span><button data-act="plus" data-i="' + i + '">+</button></div>' +
+            '<span>' + toAr(it.qty || 1) + '</span><button data-act="plus" data-i="' + i + '">+</button></div>' +
             '<div class="ci-price">' + money(unitPrice(it) * (it.qty || 1)) + '</div></div>' +
             '<div style="margin-top:6px"><button class="rm" data-act="rm" data-i="' + i + '">شيل من السلة</button></div>' +
             '</div></div>';
@@ -326,7 +331,7 @@
       if (s1) s1.textContent = money(sub);
       if (s2) s2.textContent = govSel && govSel.value ? money(f) : 'بيتحسب بالمحافظة';
       if (s3) s3.textContent = money(total);
-      if (s4) s4.textContent = count() + ' قطعة';
+      if (s4) s4.textContent = toAr(count()) + ' قطعة';
     }
 
     list.addEventListener('click', function (e) {
@@ -424,7 +429,7 @@
         '<div class="ok">✓</div>' +
         '<h2 class="display">وصلنا طلبك</h2>' +
         '<div class="num">' + o.no + '</div>' +
-        '<p>هنكلّمك على ' + esc(o.phone) + ' نأكد الطلب. لو حابب تبعتلنا التفاصيل على واتساب اضغط الزرار اللي تحت.</p>' +
+        '<p>هنكلّمك على <span dir="ltr" style="display:inline-block">' + esc(o.phone) + '</span> نأكد الطلب. لو حابب تبعتلنا التفاصيل على واتساب اضغط الزرار اللي تحت.</p>' +
         '<a class="btn" id="waBtn" href="https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(waText(o)) + '" target="_blank" rel="noopener">ابعت الطلب على واتساب</a>' +
         '<div class="done-lines">' +
           '<div class="sum-row"><span>المجموع</span><b>' + money(o.subtotal) + '</b></div>' +
