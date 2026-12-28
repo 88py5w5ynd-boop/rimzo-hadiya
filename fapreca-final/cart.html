@@ -38,27 +38,27 @@
     <p class="dr-note">الأسعار سعر بداية لكل شكل، وبنأكد النهائي معاك على واتساب قبل التجهيز.</p>
   </aside>
 </div>
-<div class="band"><h1>السلة</h1><p>الأشكال اللي اخترتها. كمّل الطلب على واتساب وبنأكد الشكل والتوصيل معاك.</p></div>
+<div class="band"><h1>السلة</h1><p>الأشكال اللي اخترتها. عدّل الكميات وكمّل الطلب على واتساب.</p></div>
 <div class="cart">
-  <div class="ci" data-price="180" data-qty="1"><img src="img/p1.jpg" alt="تغليف هدايا">
-      <div class="in"><h3>تغليف هدايا</h3><small>تغليف · كلاسيك</small>
-        <div class="row2"><div class="qty"><button data-q="-1">−</button><span>1</span><button data-q="1">+</button></div><span class="pr">180 ج.م</span></div>
-      </div></div><div class="ci" data-price="450" data-qty="1"><img src="img/p2.jpg" alt="بوكس هدية">
-      <div class="in"><h3>بوكس هدية</h3><small>هدايا · كلاسيك</small>
-        <div class="row2"><div class="qty"><button data-q="-1">−</button><span>1</span><button data-q="1">+</button></div><span class="pr">450 ج.م</span></div>
-      </div></div>
-  <div class="sum">
-    <div><span>عدد الأشكال</span><b id="cnt">2</b></div>
+  <div id="cartList"></div>
+  <div id="cartEmpty" class="empty" hidden>
+    <div class="empty-i"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></div>
+    <h2>السلة فاضية</h2>
+    <p>لسه مختارتش حاجة. اتفرج على الأشكال وابدأ من اللي يعجبك.</p>
+    <a class="btn btn-a" href="shop.html">اتفرج على الأشكال</a>
+  </div>
+  <div class="sum" id="cartSum">
+    <div><span>عدد الأشكال</span><b id="cnt">0</b></div>
     <div><span>التغليف</span><b>كلاسيك</b></div>
     <div><span>التوصيل</span><b>بيتفق على واتساب</b></div>
-    <div class="tot"><span>المجموع</span><b id="tot">630 ج.م</b></div>
+    <div class="tot"><span>المجموع</span><b id="tot">0 ج.م</b></div>
   </div>
   <div class="note">الأسعار دي سعر البداية لكل شكل، وبتتأكد نهائي حسب التغليف والحجم على واتساب قبل التجهيز. مفيش دفع أونلاين.</div>
-  <div style="display:grid;gap:9px;margin-top:14px">
-    <a class="btn btn-a btn-full" href="https://wa.me/201009091422?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85+%D9%81%D8%A7%D8%A8%D8%B1%D9%8A%D9%83%D8%A7+%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B7%D9%84%D8%A8+%D9%87%D8%AF%D9%8A%D8%A9.+%D8%A7%D9%84%D8%A3%D8%B4%D9%83%D8%A7%D9%84+%D8%A7%D9%84%D9%84%D9%8A+%D9%85%D8%AE%D8%AA%D8%A7%D8%B1%D9%87%D8%A7%3A+" target="_blank" rel="noopener">كمّل الطلب على واتساب</a>
+  <div class="cart-act" id="cartAct">
+    <a class="btn btn-a btn-full" id="waBtn" href="https://wa.me/201009091422?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85+%D9%81%D8%A7%D8%A8%D8%B1%D9%8A%D9%83%D8%A7+%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B7%D9%84%D8%A8+%D9%87%D8%AF%D9%8A%D8%A9.+%D8%A7%D9%84%D8%A3%D8%B4%D9%83%D8%A7%D9%84+%D8%A7%D9%84%D9%84%D9%8A+%D9%85%D8%AE%D8%AA%D8%A7%D8%B1%D9%87%D8%A7%3A+" target="_blank" rel="noopener">كمّل الطلب على واتساب</a>
     <a class="btn btn-o btn-full" href="shop.html">كمّل تسوق</a>
   </div>
-  <p style="font-size:12px;color:var(--mut);margin-top:12px">أو على واتساب مباشرة: <a href="https://wa.me/201009091422" target="_blank" rel="noopener" style="font-weight:800;color:var(--ink)">+20 100 909 1422</a></p>
+  <p style="font-size:12px;color:var(--mut);margin-top:12px;text-align:center">أو على واتساب مباشرة: <a href="https://wa.me/201009091422" target="_blank" rel="noopener" style="font-weight:800;color:var(--ink)">+20 100 909 1422</a></p>
 </div>
 <section class="trust" style="margin-top:26px"><div><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v10H4z"/><path d="M2 6h20v4H2zM12 6v14"/><path d="M12 6S10.5 2.5 8 3.2 8 6 8 6m4 0s1.5-3.5 4-2.8S16 6 16 6"/></svg><div><b>تغليف على المقاس</b><small>بيتفصّل على حسب الهدية</small></div></div><div><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><div><b>تأكيد قبل التجهيز</b><small>السعر والشكل</small></div></div><div><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg><div><b>توصيل</b><small>بيتفق على واتساب</small></div></div><div><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s6-5.4 6-10a6 6 0 1 0-12 0c0 4.6 6 10 6 10z"/><circle cx="12" cy="11" r="2.2"/></svg><div><b>مصر</b><small>توصيل لكل المحافظات</small></div></div></section>
 <footer class="ft">
