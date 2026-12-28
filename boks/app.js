@@ -127,15 +127,30 @@
         out.textContent = qty;
       });
     });
-    var addBtn = pv.querySelector('[data-add-qty]');
-    if (addBtn) {
-      addBtn.addEventListener('click', function () {
+    pv.querySelectorAll('[data-add-qty]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
         var p = PRODUCTS[pid];
         if (!p) return;
         add({ id: pid, name: p.name, price: p.price, tint: p.tint, qty: qty });
         qty = 1;
         out.textContent = 1;
       });
+    });
+
+    /* الشريط السفلي بيظهر بس لما زرار الشراء الأصلي يطلع بره الشاشة */
+    var inlineBar = pv.querySelector('.buybar');
+    var stickyBar = document.querySelector('[data-sticky-buy]');
+    if (inlineBar && stickyBar) {
+      var updSticky = function () {
+        var r = inlineBar.getBoundingClientRect();
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        var scrolled = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var notInView = r.top < 60 || r.bottom > vh - 90;
+        stickyBar.classList.toggle('show', scrolled > 120 && notInView);
+      };
+      window.addEventListener('scroll', updSticky, { passive: true });
+      window.addEventListener('resize', updSticky);
+      updSticky();
     }
   }
 

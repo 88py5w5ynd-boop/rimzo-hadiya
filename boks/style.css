@@ -20,7 +20,7 @@ body{
   font-family:'Cairo','Tajawal','Segoe UI',Tahoma,sans-serif;
   font-weight:600;
   -webkit-font-smoothing:antialiased;
-  padding-bottom:86px;
+  padding-bottom:calc(86px + env(safe-area-inset-bottom));
 }
 img,svg{display:block;max-width:100%}
 svg{width:1em;height:1em;flex:0 0 auto}
@@ -94,7 +94,7 @@ button{font-family:inherit}
 .btn-sky{background:var(--sky)}
 .btn-block{display:flex;width:100%}
 .btn-sm{font-size:13px;padding:10px 14px;border-radius:12px;box-shadow:3px 3px 0 var(--navy)}
-.btn[disabled]{opacity:.5;pointer-events:none}
+.btn[disabled]{opacity:.45;filter:saturate(.2);box-shadow:none;transform:none;pointer-events:none;cursor:not-allowed}
 
 /* ---------- strip ---------- */
 .strip{background:var(--navy);color:#fff;border-block:var(--line);overflow:hidden;margin:16px 0 24px;padding:9px 0}
@@ -200,6 +200,15 @@ button{font-family:inherit}
 .buy-row{display:flex;gap:9px}
 .buy-row .qty{flex:0 0 auto}
 .buy-row .btn{flex:1}
+.sticky-buy{position:fixed;inset-inline:0;bottom:calc(70px + env(safe-area-inset-bottom));z-index:66;background:#fff;border-top:var(--line);padding:9px 0;transform:translateY(130%);transition:transform .22s ease;pointer-events:none}
+.sticky-buy.show{transform:none;pointer-events:auto}
+.sticky-in{display:flex;align-items:center;gap:10px}
+.sticky-txt{display:grid;line-height:1.2;min-width:0}
+.sticky-txt span{font-size:10.5px;font-weight:800;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sticky-txt b{font-size:16px;font-weight:900;color:var(--coral)}
+.sticky-buy .btn{flex:1;max-width:210px;font-size:14px;padding:11px 12px}
+body.product-page{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+@media(min-width:820px){.sticky-buy{bottom:0}body.product-page{padding-bottom:80px}}
 .note{display:flex;gap:7px;align-items:flex-start;font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.6;margin-top:10px}
 .note svg{width:15px;height:15px;flex:0 0 auto;margin-top:1px;color:var(--coral)}
 @media(min-width:860px){
@@ -245,7 +254,7 @@ button{font-family:inherit}
 .summary-txt span{font-size:10.5px;font-weight:800;color:var(--muted)}
 .summary-txt b{font-size:17px;font-weight:900;color:var(--coral)}
 .summary .btn{flex:1}
-.build-body{padding-bottom:210px}
+.build-body{padding-bottom:calc(215px + env(safe-area-inset-bottom))}
 @media(min-width:820px){.summary{bottom:0}.build-body{padding-bottom:110px}}
 
 /* ---------- cart page ---------- */
