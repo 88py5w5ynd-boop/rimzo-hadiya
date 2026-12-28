@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>هدية مخصّصة — براند جيفت</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex"><meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="rz-prev" role="note">معاينة تصميم من رمزو — مش الموقع الرسمي</div>
+
+
+<header class="hd">
+  <div class="hd-in">
+    <a class="logo" href="index.html"><span class="mk">B</span>براند جيفت</a>
+    <div class="right">
+      <a class="pill" href="shop.html">المنتجات</a>
+      <a class="pill blue" href="cart.html">السلة <b class="js-count" hidden>0</b></a>
+    </div>
+  </div>
+</header>
+
+<main class="pdp">
+  <div class="ph"><img src="img/p6.jpg" alt="هدية مخصّصة"></div>
+  <div class="body">
+    <div class="cat">مخصّص</div>
+    <h1>هدية مخصّصة</h1>
+    <div class="price">350 ج.م </div>
+    <p class="desc">هدية بتتصمم على حسب المناسبة والاسم.</p>
+    <div class="spec">
+      <div><span>التجهيز</span><b>٣ لـ٥ أيام</b></div>
+      <div><span>الطباعة</span><b>بالاسم أو التصميم</b></div>
+      <div><span>الطلب</span><b>واتساب</b></div>
+    </div>
+    <div class="qty"><button id="minus" aria-label="أنقص">−</button><b id="qv">1</b><button id="plus" aria-label="زود">+</button></div>
+    <a class="wa" href="https://wa.me/201285877968?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D8%B9%D8%A7%D9%8A%D9%86%D8%A9%20%D9%85%D9%88%D9%82%D8%B9%20%D9%84%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A8%D8%B1%D8%A7%D9%86%D8%AF%20%D8%AC%D9%8A%D9%81%D8%AA%20%E2%80%94%20%D9%87%D8%AF%D9%8A%D8%A9%20%D9%85%D8%AE%D8%B5%D9%91%D8%B5%D8%A9" target="_blank" rel="noopener">اسأل عن المنتج على واتساب</a>
+  </div>
+</main>
+<div class="buybar">
+  <div class="p"><b>350 ج.م</b><span>هدية مخصّصة</span></div>
+  <button data-add="custom-gift" id="addBig">ضيفه للسلة</button>
+</div>
+
+<footer>
+  <b>براند جيفت — هدايا مطبوعة ومخصّصة</b>
+  <p>مدينة السادات — المنوفية<br>التجهيز للمجموعات من ١٠ قطع، والسعر بيتأكد على واتساب.</p>
+  <div class="lnk"><a href="shop.html">المنتجات</a><a href="about.html">مين إحنا</a><a href="faq.html">أسئلة</a><a href="https://wa.me/201285877968?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D8%B9%D8%A7%D9%8A%D9%86%D8%A9%20%D9%85%D9%88%D9%82%D8%B9%20%D9%84%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A8%D8%B1%D8%A7%D9%86%D8%AF%20%D8%AC%D9%8A%D9%81%D8%AA" target="_blank" rel="noopener">واتساب</a></div>
+  <div class="fbot">معاينة تصميم من رمزو — براند جيفت</div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+<script>
+(function(){
+  var q=1,v=document.getElementById('qv');
+  document.getElementById('plus').onclick=function(){q++;v.textContent=q;};
+  document.getElementById('minus').onclick=function(){if(q>1)q--;v.textContent=q;};
+  document.getElementById('addBig').addEventListener('click',function(){this.setAttribute('data-qty',q);},true);
+})();
+</script>
+</body></html>

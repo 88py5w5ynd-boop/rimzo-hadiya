@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ميك اب هدية — ديور بابا المجال</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex"><meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" content="#fdf6f3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="rz-prev" role="note">معاينة تصميم من رمزو — مش الموقع الرسمي</div>
+
+
+<header class="hd">
+  <a class="logo" href="index.html"><span class="mk">D</span>ديور بابا المجال</a>
+  <span class="sp"></span>
+  <a class="bag" href="cart.html">السلة <b class="js-count" hidden>0</b></a>
+</header>
+
+<main class="pdp">
+  <div class="ph"><img src="img/p4.jpg" alt="ميك اب هدية"></div>
+  <div class="dots"><i class="on"></i><i></i><i></i></div>
+  <div class="body">
+    <h1>ميك اب هدية</h1>
+    <div class="price">700 ج.م <s>800</s></div>
+    <p class="desc">مجموعة ميك اب بتتظبط كهدية على حسب اللي بتحبه.</p>
+    <div class="qty"><button id="minus" aria-label="أنقص">−</button><b id="qv">1</b><button id="plus" aria-label="زود">+</button></div>
+    <a class="wa" href="https://wa.me/201285877968?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D8%B9%D8%A7%D9%8A%D9%86%D8%A9%20%D9%85%D9%88%D9%82%D8%B9%20%D9%84%D9%85%D8%AA%D8%AC%D8%B1%20%D8%AF%D9%8A%D9%88%D8%B1%20%D8%A8%D8%A7%D8%A8%D8%A7%20%D8%A7%D9%84%D9%85%D8%AC%D8%A7%D9%84%20%E2%80%94%20%D9%85%D9%8A%D9%83%20%D8%A7%D8%A8%20%D9%87%D8%AF%D9%8A%D8%A9" target="_blank" rel="noopener">اسأل عن الهدية على واتساب</a>
+  </div>
+</main>
+<div class="buybar">
+  <div class="p"><b>700 ج.م</b><span>ميك اب هدية</span></div>
+  <button data-add="makeup-set" id="addBig">ضيفه للسلة</button>
+</div>
+
+<footer>
+  <div class="b">ديور بابا المجال</div>
+  <p>ورد وهدايا وميك اب — المنصورة — توصيل لكل مصر<br>بوكيهات الورد بتتجهز في نفس اليوم، والتوصيل بيتفق على واتساب.</p>
+  <a href="https://wa.me/201285877968?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D8%B9%D8%A7%D9%8A%D9%86%D8%A9%20%D9%85%D9%88%D9%82%D8%B9%20%D9%84%D9%85%D8%AA%D8%AC%D8%B1%20%D8%AF%D9%8A%D9%88%D8%B1%20%D8%A8%D8%A7%D8%A8%D8%A7%20%D8%A7%D9%84%D9%85%D8%AC%D8%A7%D9%84" target="_blank" rel="noopener">اطلب على واتساب</a>
+  <div class="fbot">معاينة تصميم من رمزو</div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+<script>
+(function(){
+  var q=1,v=document.getElementById('qv');
+  document.getElementById('plus').onclick=function(){q++;v.textContent=q;};
+  document.getElementById('minus').onclick=function(){if(q>1)q--;v.textContent=q;};
+  document.getElementById('addBig').addEventListener('click',function(){this.setAttribute('data-qty',q);},true);
+})();
+</script>
+</body></html>
