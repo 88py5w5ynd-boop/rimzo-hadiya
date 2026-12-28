@@ -1,0 +1,5 @@
+
+# build sources not for publishing
+*/build.py
+*/noimg.py
+*/gen*.py

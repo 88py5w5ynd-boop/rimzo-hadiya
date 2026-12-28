@@ -138,12 +138,12 @@
 
     var wa = d.getElementById('waBtn');
     if (wa) {
-      var msg = 'السلام عليكم فابريكا 👋\nعايز أطلب:\n';
+      var msg = 'استفسار عن معاينة موقع لمتجر فابريكا\n\nالطلب (معاينة):\n';
       for (var k = 0; k < c.length; k++) {
         msg += '• ' + c[k].name + ' (' + c[k].opt + ') × ' + c[k].qty + ' = ' + money(c[k].price * c[k].qty) + '\n';
       }
       msg += 'المجموع: ' + money(t) + '\nالمناسبة: ';
-      wa.href = 'https://wa.me/201009091422?text=' + encodeURIComponent(msg);
+      wa.href = 'https://wa.me/201285877968?text=' + encodeURIComponent(msg);
     }
     paintCounts();
   }

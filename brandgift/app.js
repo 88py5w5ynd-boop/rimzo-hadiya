@@ -157,7 +157,7 @@
         '<p class="pdp-blurb">' + esc(p.blurb) + '</p>' +
         '<div class="pdp-price">' + plabel(p) + '</div>' +
         (list ? '<div class="contents"><h2>إيه اللي جوه</h2><ul>' + list + '</ul></div>' : '') +
-        '<div class="pdp-actions"><button class="btn primary" id="add">ضيفه للسلة</button><a class="btn" style="background:var(--lime);box-shadow:var(--sh)" href="https://wa.me/' + S.wa + '?text=' + encodeURIComponent('عايز أطلب ' + p.name) + '" target="_blank" rel="noopener">اطلبه على واتساب</a><a class="btn" href="cart.html">السلة</a></div>' +
+        '<div class="pdp-actions"><button class="btn primary" id="add">ضيفه للسلة</button><a class="btn" style="background:var(--lime);box-shadow:var(--sh)" href="https://wa.me/' + S.wa + '?text=' + encodeURIComponent('استفسار عن معاينة موقع لمتجر Brand_Gift — ' + p.name) + '" target="_blank" rel="noopener">اطلبه على واتساب</a><a class="btn" href="cart.html">السلة</a></div>' +
         '<p class="note">' + esc(S.orderNote || '') + '</p>' +
       '</div>';
 
@@ -258,7 +258,7 @@
       var name = $('#f-name').value.trim(), phone = $('#f-phone').value.trim(),
           gov = $('#f-gov').value, addr = $('#f-addr').value.trim(), note = $('#f-note').value.trim();
       if (!name || !phone || !gov || !addr) { toast('كمّل الاسم والموبايل والمحافظة والعنوان'); return; }
-      var out = ['طلب جديد من موقع ' + (S.nameAr || S.name), ''];
+      var out = ['استفسار عن معاينة موقع لمتجر Brand_Gift\n\nالطلب (معاينة):' + '', ''];
       items.forEach(function (x) {
         out.push('• ' + x.p.name + ' × ' + x.qty + (x.p.price != null ? ' — ' + AR(x.p.price * x.qty) + ' ج.م' : ''));
       });
