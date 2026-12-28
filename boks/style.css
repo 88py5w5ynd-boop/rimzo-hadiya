@@ -58,7 +58,7 @@ button{font-family:inherit}
 @media(min-width:820px){.top-nav{display:flex}.tabbar{display:none}body{padding-bottom:0}}
 
 /* ---------- hero ---------- */
-.hero{margin:16px 0 10px}
+.hero{margin:12px 0 6px}
 .hero-card{position:relative;background:var(--sky);border:var(--line);border-radius:26px;padding:20px 16px 18px;overflow:hidden;box-shadow:8px 8px 0 rgba(255,107,87,.25)}
 .hero-card::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(29,42,87,.14) 1.5px,transparent 1.5px);background-size:14px 14px;opacity:.5;pointer-events:none}
 .hero-in{position:relative;display:grid;gap:14px}
@@ -70,7 +70,7 @@ button{font-family:inherit}
 .hero p{font-size:14.5px;line-height:1.75;color:#3B4970;margin:8px 0 0;max-width:36ch;font-weight:600}
 .hero-cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .hero-cta .btn{font-size:14px;padding:12px 13px}
-.hero-art{position:relative;display:grid;place-items:center;padding:2px 0;width:min(100%,330px);margin-inline:auto}
+.hero-art{position:relative;display:grid;place-items:center;padding:2px 0;width:min(100%,272px);margin-inline:auto}
 .hero-art svg{width:100%;height:auto;animation:float 5s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 .sticker{position:absolute;background:#fff;border:2px solid var(--navy);border-radius:999px;padding:3px 9px;font-size:10.5px;font-weight:800;box-shadow:2px 2px 0 var(--yellow);white-space:nowrap}
@@ -407,3 +407,81 @@ body.product-page{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 .big-cta .btn{background:var(--yellow);color:var(--navy)}
 @media(min-width:820px){.big-cta{grid-template-columns:1fr auto;align-items:center}.big-cta h2{font-size:26px}}
 @media(min-width:820px){.tabbar a{font-size:11px}}
+
+/* ---------- v3: ترتيب، سلّم أحجام، وتفاعل ---------- */
+:root{
+  --sp-1:6px;--sp-2:10px;--sp-3:14px;--sp-4:20px;--sp-5:28px;--sp-6:40px;
+  --fs-meta:11px;--fs-small:12.5px;--fs-body:14.5px;--fs-card:13px;--fs-h2:21px;--fs-h1:27px;
+}
+/* سلّم المسافات: نفس الإيقاع في كل صفحة */
+.sec{margin:var(--sp-5) 0}
+.sec:first-child{margin-top:var(--sp-4)}
+.sec.sec-tight{margin:var(--sp-4) 0 0}
+.sec-head{margin-bottom:var(--sp-3);align-items:flex-start;gap:8px;flex-direction:column}
+.sec-head>div{width:100%}
+.sec-head>a{align-self:flex-start;border:2px solid var(--navy);border-bottom:2px solid var(--navy);border-radius:999px;padding:5px 12px;background:#fff;box-shadow:2px 2px 0 var(--yellow);font-size:11.5px;line-height:1.4}
+@media(min-width:560px){.sec-head{flex-direction:row;align-items:center;gap:var(--sp-2)}.sec-head>div{width:auto}.sec-head>a{align-self:center}}
+.sec-head p{font-size:var(--fs-small);line-height:1.65;max-width:46ch}
+.sec-head h2{font-size:var(--fs-h2);line-height:1.25}
+.grid{gap:var(--sp-2)}
+.page-head{margin:var(--sp-4) 0 var(--sp-3)}
+.block>p{margin:0 0 var(--sp-3)}
+.contents,.opts,.buybar,.track-card,.confirm-card{margin-top:var(--sp-3)}
+[href^="#"]{scroll-margin-top:76px}
+/* سلّم الخطوط */
+.card h3{font-size:var(--fs-card);line-height:1.35}
+.price{font-size:var(--fs-card)}
+.card-sub{font-size:11px;line-height:1.5}
+.hero p{font-size:var(--fs-body);line-height:1.85}
+.p-desc{font-size:var(--fs-body);line-height:1.85}
+.review p{font-size:var(--fs-small);line-height:1.8}
+.faq p{font-size:var(--fs-small);line-height:1.75}
+.info p{font-size:11.5px;line-height:1.65}
+.info h3{font-size:13px}
+.foot p{font-size:var(--fs-small);line-height:1.75}
+.big-cta p{font-size:var(--fs-small);line-height:1.8}
+.promo p{font-size:13px;line-height:1.8}
+.step span{font-size:10.5px}
+@media(min-width:560px){.card h3{font-size:14px}.price{font-size:14px}}
+@media(min-width:820px){.hero p,.p-desc{font-size:15.5px}.sec-head p{font-size:13.5px}}
+/* شريط متحرك أرفع + بيقف لو لمسته */
+.strip{padding:7px 0;margin:var(--sp-3) 0 var(--sp-2)}
+.strip-set span{font-size:11.5px;letter-spacing:0}
+.strip:hover .strip-track,.strip:focus-within .strip-track{animation-play-state:paused}
+/* أرقام بتعد */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;border:var(--line);border-radius:18px;background:var(--sky);padding:12px 6px;box-shadow:var(--shadow)}
+.stat{display:grid;justify-items:center;gap:2px;text-align:center;line-height:1.15}
+.stat b{font-size:21px;font-weight:900;color:var(--coral);line-height:1}
+.stat span{font-size:10px;font-weight:800;color:var(--muted);line-height:1.35}
+@media(min-width:560px){.stat b{font-size:26px}.stat span{font-size:11.5px}}
+/* إحنا مين */
+.about{margin-top:var(--sp-3);display:flex;gap:9px;align-items:flex-start;border:2px dashed rgba(29,42,87,.32);border-radius:16px;padding:12px 13px;background:#fff}
+.about>svg{width:19px;height:19px;color:var(--coral);flex:0 0 auto;margin-top:2px}
+.about b{display:block;font-size:12.5px;font-weight:900;margin-bottom:2px}
+.about p{margin:0;font-size:12px;line-height:1.7;color:var(--muted);font-weight:600}
+/* حركة دخول ناعمة بالسكرول */
+.card.reveal{animation:none}
+.card-art svg{transition:transform .35s ease}
+@media(hover:hover){
+  .card:hover .card-art svg{transform:scale(1.06)}
+  .card:hover{box-shadow:6px 7px 0 rgba(255,107,87,.3)}
+}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .55s cubic-bezier(.2,.7,.3,1),transform .55s cubic-bezier(.2,.7,.3,1);transition-delay:calc(var(--d,0) * 70ms)}
+.rv.in{opacity:1;transform:none}
+.card.bump{animation:bump .42s ease}
+@keyframes bump{0%{transform:none}35%{transform:translateY(-6px) scale(1.02)}70%{transform:none}100%{transform:none}}
+.cart-count.pop{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.45)}70%{transform:scale(.9)}100%{transform:scale(1)}}
+/* معرض صور المنتج */
+.p-gal-wrap{min-width:0}
+.p-gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 4px 8px;border-radius:24px}
+.p-gal::-webkit-scrollbar{display:none}
+.p-gal .p-art{flex:0 0 100%;scroll-snap-align:center;box-shadow:4px 4px 0 rgba(29,42,87,.12)}
+.gal-dots{display:flex;justify-content:center;gap:6px;margin-top:6px}
+.gal-dots i{width:7px;height:7px;border-radius:999px;background:rgba(29,42,87,.22);transition:width .22s ease,background .22s ease}
+.gal-dots i.on{width:20px;background:var(--coral)}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1!important;transform:none!important}
+}

@@ -433,3 +433,82 @@
   window.BOKS = { WA: WA, money: money, payLabel: payLabel, orderMessage: orderMessage, readOrders: readOrders, ORD: ORD };
   paintCount();
 })();
+
+/* ---------------- v3: حركة بالسكرول، أرقام، نبض السلة ---------------- */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* دخول ناعم للأقسام والكروت */
+  try {
+    if ('IntersectionObserver' in window && !reduce) {
+      var els = [].slice.call(document.querySelectorAll('.card, .review, .info, .promo, .big-cta, .about, .stats, .contents, .opts, .track-card, .confirm-card'));
+      els.forEach(function (el) {
+        el.classList.add('rv');
+        var host = el.parentElement;
+        var sibs = host ? [].slice.call(host.children).filter(function (c) { return c.classList && c.classList.contains('rv'); }) : [];
+        var i = sibs.indexOf(el);
+        el.style.setProperty('--d', Math.min(i > -1 ? i : 0, 5));
+      });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+      els.forEach(function (el) { io.observe(el); });
+    }
+  } catch (e) {}
+
+  /* أرقام بتعد لحد رقمها */
+  try {
+    var nums = [].slice.call(document.querySelectorAll('[data-count]'));
+    function run(el) {
+      var to = parseInt(el.getAttribute('data-count'), 10) || 0;
+      if (reduce || !window.requestAnimationFrame) { el.textContent = to; return; }
+      var t0 = null, dur = 850;
+      function step(ts) {
+        if (!t0) t0 = ts;
+        var k = Math.min((ts - t0) / dur, 1);
+        el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    if ('IntersectionObserver' in window) {
+      var io2 = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { run(e.target); io2.unobserve(e.target); } });
+      }, { threshold: 0.5 });
+      nums.forEach(function (n) { io2.observe(n); });
+    }
+  } catch (e) {}
+
+  /* نبضة الكارت وعداد السلة */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var btn = t.closest('[data-add],[data-add-qty]');
+    if (!btn) return;
+    var card = btn.closest('.card');
+    if (card && !reduce) {
+      card.classList.remove('bump');
+      void card.offsetWidth;
+      card.classList.add('bump');
+    }
+    document.querySelectorAll('[data-cart-count]').forEach(function (b) {
+      if (reduce) return;
+      b.classList.remove('pop');
+      void b.offsetWidth;
+      b.classList.add('pop');
+    });
+  }, true);
+
+  /* نقط معرض صور المنتج */
+  var gal = document.querySelector('[data-gal]');
+  if (gal) {
+    var dots = [].slice.call(document.querySelectorAll('[data-gal-dots] i'));
+    gal.addEventListener('scroll', function () {
+      var w = gal.clientWidth || 1;
+      var i = Math.round(Math.abs(gal.scrollLeft) / w);
+      dots.forEach(function (d, k) { d.classList.toggle('on', k === i); });
+    }, { passive: true });
+  }
+})();
