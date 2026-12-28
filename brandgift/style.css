@@ -372,6 +372,9 @@ a.fchip.on,a.fchip:hover{color:var(--cream)}
 .p-art{width:100%;height:100%;display:block}
 .card .art,.offer .art{background:#FFF6F4}
 
+/* منتجات: البلون العائم بيغطي زرار الشراء */
+body:has(.pdp-actions) .fab{display:none}
+
 
 /* ===== براند جيفت: هوية استوديو داكنة ===== */
 :root{--cocoa:#14101C;--cream:#F3F1EC;--milk:#FFFFFF;--pink:#6C4CF1;--lime:#C6F24E;--choco:#4B3E7A;}

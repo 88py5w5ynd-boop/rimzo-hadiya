@@ -239,6 +239,8 @@ h1,h2,h3,.brand span:last-child,.price{font-family:'Noto Kufi Arabic',sans-serif
 .hero-shot .boxart{border-radius:0}
 .hero-badge{background:#C8A96A;color:#121212;border:0;border-radius:0;letter-spacing:1px;font-size:11px}
 .sticker{background:transparent;border:1px solid #3A3A3A;color:#E6E1D6;border-radius:0;font-size:12px;letter-spacing:1px}
+.sticker:nth-child(2){background:#E8E2D2;color:#121212}
+.sticker:nth-child(3){background:#C8A96A;color:#121212}
 .btn{border-radius:0;font-family:'Noto Kufi Arabic';font-weight:700;letter-spacing:.5px;box-shadow:none}
 .btn.primary{background:#C8A96A;color:#121212}
 .btn.lime{background:#F6F4EF;color:#121212}

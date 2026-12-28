@@ -460,3 +460,5 @@ footer a{color:#F3D9C9}
   .burger{left:auto;right:14px;transform:translateY(-50%);border:1px solid var(--line-col);border-radius:12px;background:#fff}
   .nav{background:#fff;border:1px solid var(--line-col);box-shadow:var(--sh)}
 }
+
+body:has(.pdp-actions) .fab{display:none}
