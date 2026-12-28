@@ -224,9 +224,9 @@ input,select,textarea{font-family:inherit;font-size:16px;color:inherit}
 .p-info{padding-top:26px}
 .p-title{font-size:clamp(1.85rem,7vw,2.8rem);line-height:1.2}
 .p-price{display:block;margin-top:12px;color:var(--green)}
-.p-price b{display:flex;align-items:baseline;gap:7px;font-size:2rem;line-height:1.15;font-weight:700;white-space:nowrap;letter-spacing:0}
-.p-price b .amt{font-size:2rem;line-height:1.15}
-.p-price b .cur{font-size:.85rem;font-weight:600;color:var(--gold)}
+.p-price b{display:flex;align-items:baseline;gap:9px;font-size:2.45rem;line-height:1.1;font-weight:700;white-space:nowrap;letter-spacing:.02em}
+.p-price b .amt{font-size:2.45rem;line-height:1.1;letter-spacing:.03em}
+.p-price b .cur{font-size:1rem;font-weight:600;color:var(--gold);letter-spacing:0}
 .p-price small{display:block;margin-top:6px;font-size:12px;color:var(--gold);font-weight:600}
 .p-desc{margin-top:14px;font-size:15px;color:var(--muted)}
 .p-rule{border:0;border-top:1px solid var(--line);margin:26px 0}

@@ -9,11 +9,11 @@ function toAr(value) {
 }
 function money(n) {
   var s = Math.round(n).toLocaleString('en-US');
-  return toAr(s).replace(/,/g, '٬') + ' ج.م';
+  return toAr(s).replace(/,/g, '٬') + ' جنيه';
 }
 function moneyHTML(n) {
   var s = Math.round(n).toLocaleString('en-US');
-  return '<span class="amt">' + toAr(s).replace(/,/g, '٬') + '</span><span class="cur">ج.م</span>';
+  return '<span class="amt">' + toAr(s).replace(/,/g, '٬') + '</span><span class="cur">جنيه</span>';
 }
 function getProduct(id) {
   for (var i = 0; i < PRODUCTS.length; i++) {
