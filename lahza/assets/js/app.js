@@ -8,12 +8,10 @@ function toAr(value) {
   return String(value).replace(/[0-9]/g, function (d) { return AR_DIGITS[+d]; });
 }
 function money(n) {
-  var s = Math.round(n).toLocaleString('en-US');
-  return toAr(s).replace(/,/g, '٬') + ' جنيه';
+  return Math.round(n).toLocaleString('en-US') + ' جنيه';
 }
 function moneyHTML(n) {
-  var s = Math.round(n).toLocaleString('en-US');
-  return '<span class="amt">' + toAr(s).replace(/,/g, '٬') + '</span><span class="cur">جنيه</span>';
+  return '<span class="amt">' + Math.round(n).toLocaleString('en-US') + '</span><span class="cur">جنيه</span>';
 }
 function getProduct(id) {
   for (var i = 0; i < PRODUCTS.length; i++) {
