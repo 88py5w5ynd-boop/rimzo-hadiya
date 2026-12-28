@@ -60,7 +60,7 @@
     a.rel = 'noopener';
     a.setAttribute('aria-label', 'اطلب على ' + CH);
     if (!S.wa) {
-      a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"/><circle cx="12" cy="12" r="3.4"/><circle cx="17.5" cy="8.5" r="1" fill="currentColor" stroke="none"/></svg><span>اطلب على إنستجرام</span>';
+      a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"/><circle cx="12" cy="12" r="3.4"/><circle cx="17.5" cy="8.5" r="1" fill="currentColor" stroke="none"/></svg><span>اطلب على واتساب</span>';
       document.body.appendChild(a);
       return;
     }
@@ -163,7 +163,7 @@
         '<p class="pdp-blurb">' + esc(p.blurb) + '</p>' +
         '<div class="pdp-price">' + plabel(p) + '</div>' +
         (list ? '<div class="contents"><h2>إيه اللي جوه</h2><ul>' + list + '</ul></div>' : '') +
-        '<div class="pdp-actions"><button class="btn primary" id="add">ضيفه للسلة</button><a class="btn" style="background:var(--lime);box-shadow:var(--sh)" href="' + (S.wa ? ('https://wa.me/' + S.wa + '?text=' + encodeURIComponent('استفسار عن معاينة موقع لمتجر Meow — ' + p.name)) : (S.ig || '#')) + '" target="_blank" rel="noopener">' + (S.wa ? 'اطلبه على ' + CH : 'اطلبه على إنستجرام') + '</a><a class="btn" href="cart.html">السلة</a></div>' +
+        '<div class="pdp-actions"><button class="btn primary" id="add">ضيفه للسلة</button><a class="btn" style="background:var(--lime);box-shadow:var(--sh)" href="' + (S.wa ? ('https://wa.me/' + S.wa + '?text=' + encodeURIComponent('استفسار عن معاينة موقع لمتجر Meow — ' + p.name)) : (S.ig || '#')) + '" target="_blank" rel="noopener">' + (S.wa ? 'اطلبه على ' + CH : 'اطلبه على واتساب') + '</a><a class="btn" href="cart.html">السلة</a></div>' +
         '<p class="note">' + esc(S.orderNote || '') + '</p>' +
       '</div>';
 
@@ -258,7 +258,7 @@
       '</div>' +
       '<div class="pdp-actions" style="margin-top:14px"><button class="btn primary" id="send">ابعت الطلب على ' + CH + '</button><a class="btn" href="cart.html">رجوع للسلة</a></div>' +
       '<pre id="order-text" hidden style="white-space:pre-wrap;background:#fff;border:1px solid #EADBD6;border-radius:12px;padding:12px;font-family:inherit;font-size:13px"></pre>' +
-      '<p class="note">' + (S.wa ? 'هتفتحلك رسالة واتساب فيها الطلب والإجمالي وبياناتك، تبعتاها وبنرد عليك.' : 'هننسخلك الطلب، وتبعتهولنا في رسالة على إنستجرام.') + '</p></div>' +
+      '<p class="note">' + (S.wa ? 'هتفتحلك رسالة واتساب فيها الطلب والإجمالي وبياناتك، تبعتاها وبنرد عليك.' : 'هننسخلك الطلب، وتبعتهولنا في رسالة على واتساب.') + '</p></div>' +
     '</div>';
 
     $('#send').addEventListener('click', function () {
@@ -280,7 +280,7 @@
         try { navigator.clipboard.writeText(txt); } catch (e) {}
         var box = document.getElementById('order-text');
         if (box) { box.hidden = false; box.textContent = txt; }
-        toast('الطلب اتنسخ — ابعتهولنا على إنستجرام');
+        toast('الطلب اتنسخ — ابعتهولنا على واتساب');
         window.open(S.ig, '_blank');
       }
       toast('الطلب جاهز — كمّله على ' + CH);
