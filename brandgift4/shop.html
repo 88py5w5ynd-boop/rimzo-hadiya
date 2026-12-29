@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المتجر — براند جيفت</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex"><meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" content="#f3f6f1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="rz-prev" role="note">معاينة تصميم من رمزو — مش الموقع الرسمي</div>
+
+
+<header class="hd">
+  <button id="menuBtn" class="burger" aria-label="القائمة" aria-expanded="false">☰</button>
+  <a class="logo" href="index.html"><span class="mk">B</span><span>براند جيفت</span></a>
+  <a class="bag" href="cart.html" aria-label="السلة"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b class="js-count" hidden>0</b></a>
+</header>
+<nav id="menuView" class="mv" aria-hidden="true">
+  <small>هدايا مطبوعة ومخصّصة</small>
+  <a href="index.html">الرئيسية</a><a href="cart.html">السلة</a><a href="about.html">مين إحنا</a><a href="contact.html">اطلب مننا</a><a href="faq.html">أسئلة</a>
+  <small>مدينة السادات — المنوفية</small>
+</nav>
+
+<main>
+  <div class="shop-head">
+    <h1>كل المنتجات</h1>
+    <div class="search">⌕<input id="q" type="search" placeholder="دوّر على منتج..." aria-label="بحث"></div>
+  </div>
+  <div class="chips"><button class="chip on" data-cat="all">الكل</button><button class="chip" data-cat="grad">تخرج</button><button class="chip" data-cat="bridal">عرايس</button><button class="chip" data-cat="brand">براندنج</button><button class="chip" data-cat="custom">مخصّص</button></div>
+  <div class="grid2">
+<a class="card" href="p-grad-stick.html" data-card data-name="استيك تخرج" data-cat="grad" data-rv>
+  <div class="ph"><img src="img/p1.jpg" alt="استيك تخرج" loading="lazy"></div>
+  <div class="bd"><b>استيك تخرج</b><div class="prow"><strong>220 ج.م</strong></div>
+  <button class="add" data-add="grad-stick">ضيفه للسلة</button></div>
+</a>
+<a class="card" href="p-senior-tee.html" data-card data-name="تيشرت سينيور" data-cat="grad" data-rv>
+  <div class="ph"><img src="img/p2.jpg" alt="تيشرت سينيور" loading="lazy"><span class="bdg">وفّر 70</span></div>
+  <div class="bd"><b>تيشرت سينيور</b><div class="prow"><strong>450 ج.م</strong><s>520</s></div>
+  <button class="add" data-add="senior-tee">ضيفه للسلة</button></div>
+</a>
+<a class="card" href="p-friends-package.html" data-card data-name="باكدج الصحاب للتخرج" data-cat="grad" data-rv>
+  <div class="ph"><img src="img/p3.jpg" alt="باكدج الصحاب للتخرج" loading="lazy"><span class="bdg">وفّر 250</span></div>
+  <div class="bd"><b>باكدج الصحاب للتخرج</b><div class="prow"><strong>1،250 ج.م</strong><s>1،500</s></div>
+  <button class="add" data-add="friends-package">ضيفه للسلة</button></div>
+</a>
+<a class="card" href="p-bridal-gift.html" data-card data-name="هدايا العرايس" data-cat="bridal" data-rv>
+  <div class="ph"><img src="img/p4.jpg" alt="هدايا العرايس" loading="lazy"></div>
+  <div class="bd"><b>هدايا العرايس</b><div class="prow"><strong>900 ج.م</strong></div>
+  <button class="add" data-add="bridal-gift">ضيفه للسلة</button></div>
+</a>
+<a class="card" href="p-branding.html" data-card data-name="براندنج" data-cat="brand" data-rv>
+  <div class="ph"><img src="img/p5.jpg" alt="براندنج" loading="lazy"></div>
+  <div class="bd"><b>براندنج</b><div class="prow"><strong>1،400 ج.م</strong></div>
+  <button class="add" data-add="branding">ضيفه للسلة</button></div>
+</a>
+<a class="card" href="p-custom-gift.html" data-card data-name="هدية مخصّصة" data-cat="custom" data-rv>
+  <div class="ph"><img src="img/p6.jpg" alt="هدية مخصّصة" loading="lazy"></div>
+  <div class="bd"><b>هدية مخصّصة</b><div class="prow"><strong>350 ج.م</strong></div>
+  <button class="add" data-add="custom-gift">ضيفه للسلة</button></div>
+</a></div>
+  <p id="noRes" hidden>مفيش نتيجة بالاسم ده — جرّب كلمة تانية.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fl">
+      <b style="font-family:'Cairo';font-size:17px">براند جيفت</b>
+      <span>هدايا مطبوعة ومخصّصة — مدينة السادات — المنوفية</span>
+      <span>التجهيز للمجموعات من ١٠ قطع، والسعر بيتأكد على واتساب.</span>
+      <a href="https://wa.me/201285877968?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D8%B9%D8%A7%D9%8A%D9%86%D8%A9%20%D9%85%D9%88%D9%82%D8%B9%20%D9%84%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A8%D8%B1%D8%A7%D9%86%D8%AF%20%D8%AC%D9%8A%D9%81%D8%AA" target="_blank" rel="noopener" style="color:#ffd166;font-weight:700">اطلب على واتساب</a>
+    </div>
+    <div class="fbot">© براند جيفت — معاينة تصميم من رمزو</div>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
