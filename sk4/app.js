@@ -72,7 +72,7 @@ window.STORE = {"cartKey": "sk4_cart_v1", "wa_name": "إس إتش أكسسوار
       var lines = ['استفسار عن معاينة موقع لمتجر ' + S.wa_name, '', 'الطلب:'];
       c.forEach(function(x){ lines.push('• ' + x.n + ' × ' + x.q + ' = ' + money(x.p * x.q)); });
       lines.push('', 'الإجمالي: ' + money(total()));
-      wa.href = 'https://wa.me/201285877968?text=' + encodeURIComponent(lines.join('\n'));
+      wa.href = 'https://wa.me/201112112388?text=' + encodeURIComponent(lines.join('\n'));
     }
   }
 
