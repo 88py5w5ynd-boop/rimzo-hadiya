@@ -1,0 +1,38 @@
+<!doctype html><meta charset="utf-8"><title>live check</title>
+<body style="font:13px monospace"><pre id="out">running</pre>
+<iframe id="f" style="width:390px;height:800px;border:0"></iframe>
+<script>
+var out=[], f=document.getElementById('f'), OUT=document.getElementById('out');
+function log(s){out.push(s); OUT.textContent=out.join('\n');}
+function load(src){return new Promise(function(res){ f.onload=function(){ setTimeout(function(){res(f.contentWindow)},250); }; f.src=src; });}
+function ev(w,el,t){ el.dispatchEvent(new w.Event(t,{bubbles:true})); }
+(async function(){
+ try{
+  var w=await load('shop.html'), d=w.document;
+  log('A shop cards: '+d.querySelectorAll('#grid .p-card').length+' | '+d.querySelector('#count').textContent);
+  var q=d.querySelector('#q'); q.value='ورد'; ev(w,q,'input');
+  log('B search live: '+d.querySelectorAll('#grid .p-card').length+' | '+d.querySelector('#count').textContent);
+  d.querySelector('#clearFilters').click();
+  var r=d.querySelector('#maxPrice'); r.value=600; ev(w,r,'input');
+  log('C price<=600: '+d.querySelectorAll('#grid .p-card').length);
+  d.querySelector('#clearFilters').click();
+  w.localStorage.setItem('lz_pro_cart_v1','[]');
+  d.querySelector('#grid .add-btn').click();
+  log('D add live -> badge '+d.querySelector('.js-count').textContent+' | ls '+w.localStorage.getItem('lz_pro_cart_v1'));
+  w=await load('cart.html'); d=w.document;
+  log('E cart rows '+d.querySelectorAll('.crow').length+' | sub '+d.querySelector('#cartSub').textContent+' | fs '+d.querySelector('#fsMsg').textContent);
+  w=await load('checkout.html'); d=w.document;
+  var g=d.querySelector('#gov'); g.value='cairo'; ev(w,g,'change');
+  log('F gov cairo -> ship '+d.querySelector('#coShip').textContent+' | total '+d.querySelector('#coTotal').textContent);
+  d.querySelector('#cName').value='Ahmed'; d.querySelector('#cPhone').value='01285877968'; d.querySelector('#cAddr').value='Smouha, Fawzy Moaz st, bldg 14';
+  var done=new Promise(function(res){ f.onload=function(){ setTimeout(res,600); }; });
+  d.querySelector('#coForm').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
+  await done;
+  d=f.contentDocument;
+  log('G order: '+f.contentWindow.location.pathname+' | no '+(d.querySelector('.order-no')||{}).textContent+' | total '+(d.querySelector('.sum-row.total b')||{}).textContent);
+  w=await load('product.html?id=a-ring'); d=w.document;
+  log('H product: '+(d.querySelector('.pd-h1')||{}).textContent+' | '+(d.querySelector('.pd-price b')||{}).textContent+' | related '+d.querySelectorAll('#rel .p-card').length);
+  log('DONE');
+ }catch(e){ log('ERR '+e.message); }
+})();
+</script>
