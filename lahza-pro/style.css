@@ -124,10 +124,10 @@ h1.hero-h .hl::after{content:"";position:absolute;right:-2px;left:-2px;bottom:6p
 .cat-card .cb span{font-size:11px;font-weight:700;color:var(--muted);background:var(--cream);border:1.5px solid var(--ink);border-radius:999px;padding:1px 7px}
 
 /* شريط البراندات */
-.brands{display:flex;gap:10px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.brands{display:flex;gap:10px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none;margin-bottom:6px}
 .brands::-webkit-scrollbar{display:none}
 .brand-pill{
-  display:flex;align-items:center;gap:8px;background:#fff;border:2.5px solid var(--ink);
+  display:flex;align-items:center;gap:8px;min-width:0;background:#fff;border:2.5px solid var(--ink);
   border-radius:999px;padding:6px 14px 6px 8px;white-space:nowrap;box-shadow:var(--sh-sm);font-weight:700;font-size:13px;
 }
 .brand-pill .av{
@@ -370,7 +370,7 @@ footer .fbot{font-size:11px;color:#8B7FA3;border-top:1.5px dashed rgba(27,15,51,
 /* ديسكتوب */
 @media (min-width:640px){
   .wrap{max-width:720px;padding:0 22px}
-  .brands{flex-wrap:wrap;overflow:visible}
+  .brands{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));overflow:visible;gap:9px}
   .p-grid{grid-template-columns:1fr 1fr 1fr}
   .cat-grid{grid-template-columns:1fr 1fr 1fr}
   h1.hero-h{font-size:56px}
