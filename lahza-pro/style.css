@@ -124,10 +124,10 @@ h1.hero-h .hl::after{content:"";position:absolute;right:-2px;left:-2px;bottom:6p
 .cat-card .cb span{font-size:11px;font-weight:700;color:var(--muted);background:var(--cream);border:1.5px solid var(--ink);border-radius:999px;padding:1px 7px}
 
 /* شريط البراندات */
-.brands{display:flex;gap:10px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none;margin-bottom:6px}
+.brands{display:flex;flex-wrap:wrap;gap:9px;padding:4px 0 10px;margin-bottom:6px}
 .brands::-webkit-scrollbar{display:none}
 .brand-pill{
-  display:flex;align-items:center;gap:8px;min-width:0;background:#fff;border:2.5px solid var(--ink);
+  display:flex;align-items:center;gap:8px;flex:0 0 auto;background:#fff;border:2.5px solid var(--ink);
   border-radius:999px;padding:6px 14px 6px 8px;white-space:nowrap;box-shadow:var(--sh-sm);font-weight:700;font-size:13px;
 }
 .brand-pill .av{
